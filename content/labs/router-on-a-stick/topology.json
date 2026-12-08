@@ -1,0 +1,127 @@
+{
+  "nodes": [
+    {
+      "id": "rtr",
+      "type": "router",
+      "label": "MAIN-RTR",
+      "sublabel": "Cisco 2911 · gateway",
+      "x": 450,
+      "y": 70,
+      "details": {
+        "model": "Cisco 2911",
+        "role": "Inter-VLAN gateway",
+        "interfaces": ["Gig0/0.10 · 192.168.10.1/24", "Gig0/0.20 · 192.168.20.1/24"]
+      }
+    },
+    {
+      "id": "sw",
+      "type": "switch",
+      "label": "MAIN-SW",
+      "sublabel": "Cisco 2960 · trunk",
+      "x": 450,
+      "y": 275,
+      "details": {
+        "model": "Cisco 2960-24TT",
+        "role": "Layer 2 access switch",
+        "interfaces": ["Fa0/1–2 · VLAN 10", "Fa0/3–4 · VLAN 20", "Gig0/1 · 802.1Q trunk"]
+      }
+    },
+    {
+      "id": "sales1",
+      "type": "pc",
+      "label": "SALES-PC1",
+      "sublabel": "VLAN 10 · .10.10",
+      "x": 150,
+      "y": 145,
+      "details": {
+        "model": "PC-PT",
+        "role": "Sales workstation",
+        "interfaces": ["Fa0 · 192.168.10.10/24", "Gateway · 192.168.10.1"]
+      }
+    },
+    {
+      "id": "sales2",
+      "type": "pc",
+      "label": "SALES-PC2",
+      "sublabel": "VLAN 10 · .10.20",
+      "x": 150,
+      "y": 400,
+      "details": {
+        "model": "PC-PT",
+        "role": "Sales workstation",
+        "interfaces": ["Fa0 · 192.168.10.20/24", "Gateway · 192.168.10.1"]
+      }
+    },
+    {
+      "id": "eng1",
+      "type": "pc",
+      "label": "ENG-PC1",
+      "sublabel": "VLAN 20 · .20.30",
+      "x": 750,
+      "y": 145,
+      "details": {
+        "model": "PC-PT",
+        "role": "Engineering workstation",
+        "interfaces": ["Fa0 · 192.168.20.30/24", "Gateway · 192.168.20.1"]
+      }
+    },
+    {
+      "id": "eng2",
+      "type": "pc",
+      "label": "ENG-PC2",
+      "sublabel": "VLAN 20 · .20.40",
+      "x": 750,
+      "y": 400,
+      "details": {
+        "model": "PC-PT",
+        "role": "Engineering workstation",
+        "interfaces": ["Fa0 · 192.168.20.40/24", "Gateway · 192.168.20.1"]
+      }
+    }
+  ],
+  "links": [
+    { "id": "rtr-sw", "from": "rtr", "to": "sw", "label": "802.1Q trunk", "kind": "trunk" },
+    { "id": "sales1-sw", "from": "sales1", "to": "sw", "label": "VLAN 10", "kind": "access" },
+    { "id": "sales2-sw", "from": "sales2", "to": "sw", "label": "VLAN 10", "kind": "access" },
+    { "id": "eng1-sw", "from": "eng1", "to": "sw", "label": "VLAN 20", "kind": "access" },
+    { "id": "eng2-sw", "from": "eng2", "to": "sw", "label": "VLAN 20", "kind": "access" }
+  ],
+  "steps": [
+    {
+      "title": "Same subnet stays local",
+      "detail": "SALES-PC1 pings SALES-PC2. Both are in VLAN 10, so the switch forwards the frame directly. The router is not involved and the TTL stays at 128.",
+      "activeNodes": ["sales1", "sw", "sales2"],
+      "activeLinks": ["sales1-sw", "sales2-sw"],
+      "tone": "success",
+      "animate": true,
+      "output": "C:\\> ping 192.168.10.20\nReply from 192.168.10.20: bytes=32 time<1ms TTL=128\nReply from 192.168.10.20: bytes=32 time<1ms TTL=128"
+    },
+    {
+      "title": "Cross-VLAN: take the router",
+      "detail": "SALES-PC1 pings ENG-PC1. The frame reaches the switch, crosses the 802.1Q trunk, is routed by the Gig0/0.10 and Gig0/0.20 subinterfaces, and comes back tagged for VLAN 20.",
+      "activeNodes": ["sales1", "sw", "rtr", "eng1"],
+      "activeLinks": ["sales1-sw", "rtr-sw", "eng1-sw"],
+      "tone": "accent",
+      "animate": true,
+      "output": "C:\\> ping 192.168.20.30\nRequest timed out.\nReply from 192.168.20.30: bytes=32 time<1ms TTL=127\nReply from 192.168.20.30: bytes=32 time<1ms TTL=127\n\nPackets: Sent = 4, Received = 3, Lost = 1 (25% loss)"
+    },
+    {
+      "title": "The first timeout is ARP",
+      "detail": "The first ICMP packet timed out while the router resolved the destination MAC address. Replies two through four succeeded. The TTL of 127 reveals one routed hop — that is how the path confirmed itself.",
+      "activeNodes": ["sales1", "sw", "rtr", "eng1"],
+      "activeLinks": ["sales1-sw", "rtr-sw", "eng1-sw"],
+      "tone": "accent",
+      "animate": false,
+      "output": "Hop count check:\n  same VLAN  → TTL 128 (Layer 2)\n  routed VLAN → TTL 127 (one router hop)"
+    },
+    {
+      "title": "Subinterfaces are the gateways",
+      "detail": "Gig0/0.10 is the default gateway for VLAN 10 and Gig0/0.20 is the gateway for VLAN 20. The physical Gig0/0 link is a trunk carrying both VLAN tags.",
+      "activeNodes": ["rtr", "sw"],
+      "activeLinks": ["rtr-sw"],
+      "tone": "accent",
+      "animate": false,
+      "output": "MAIN-RTR# show ip int brief\nGig0/0       unassigned     up/up\nGig0/0.10    192.168.10.1   up/up\nGig0/0.20    192.168.20.1   up/up"
+    }
+  ]
+}

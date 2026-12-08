@@ -1,0 +1,198 @@
+{
+  "nodes": [
+    {
+      "id": "rtr",
+      "type": "router",
+      "label": "MAIN-RTR",
+      "sublabel": "Cisco 2911 · gateway",
+      "x": 450,
+      "y": 55,
+      "details": {
+        "model": "Cisco 2911",
+        "role": "Inter-VLAN gateway",
+        "interfaces": ["Gig0/0.10 · 192.168.10.1/24", "Gig0/0.20 · 192.168.20.1/24"]
+      }
+    },
+    {
+      "id": "main",
+      "type": "switch",
+      "label": "MAIN-SW",
+      "sublabel": "SSHv2 · RSA key",
+      "x": 450,
+      "y": 200,
+      "details": {
+        "model": "Cisco 2960-24TT",
+        "role": "SSH-managed access switch",
+        "interfaces": ["SVI Vlan10 · 192.168.10.2/24", "RSA key · 1024-bit", "VTY 0–4 · login local + SSH only"]
+      }
+    },
+    {
+      "id": "sub",
+      "type": "switch",
+      "label": "SUB-SW",
+      "sublabel": "SSHv2 · RSA key",
+      "x": 450,
+      "y": 395,
+      "details": {
+        "model": "Cisco 2960-24TT",
+        "role": "SSH-managed access switch, floor 2",
+        "interfaces": ["SVI Vlan10 · 192.168.10.3/24", "RSA key · 1024-bit", "VTY 0–4 · login local + SSH only"]
+      }
+    },
+    {
+      "id": "pc0",
+      "type": "pc",
+      "label": "PC0",
+      "sublabel": "VLAN 10 · .10.10",
+      "x": 140,
+      "y": 110,
+      "details": {
+        "model": "PC-PT",
+        "role": "Management workstation",
+        "interfaces": ["Fa0 · 192.168.10.10/24", "Gateway · 192.168.10.1"]
+      }
+    },
+    {
+      "id": "pc1",
+      "type": "pc",
+      "label": "PC1",
+      "sublabel": "VLAN 10 · .10.20",
+      "x": 140,
+      "y": 245,
+      "details": {
+        "model": "PC-PT",
+        "role": "Sales workstation",
+        "interfaces": ["Fa0 · 192.168.10.20/24", "Gateway · 192.168.10.1"]
+      }
+    },
+    {
+      "id": "pc2",
+      "type": "pc",
+      "label": "PC2",
+      "sublabel": "VLAN 20 · .20.10",
+      "x": 760,
+      "y": 110,
+      "details": {
+        "model": "PC-PT",
+        "role": "Engineering workstation",
+        "interfaces": ["Fa0 · 192.168.20.10/24", "Gateway · 192.168.20.1"]
+      }
+    },
+    {
+      "id": "pc3",
+      "type": "pc",
+      "label": "PC3",
+      "sublabel": "VLAN 20 · .20.20",
+      "x": 760,
+      "y": 245,
+      "details": {
+        "model": "PC-PT",
+        "role": "Engineering workstation",
+        "interfaces": ["Fa0 · 192.168.20.20/24", "Gateway · 192.168.20.1"]
+      }
+    },
+    {
+      "id": "pc4",
+      "type": "pc",
+      "label": "PC4",
+      "sublabel": "VLAN 10 · .10.30",
+      "x": 140,
+      "y": 360,
+      "details": {
+        "model": "PC-PT",
+        "role": "Sales workstation",
+        "interfaces": ["Fa0 · 192.168.10.30/24", "Gateway · 192.168.10.1"]
+      }
+    },
+    {
+      "id": "pc5",
+      "type": "pc",
+      "label": "PC5",
+      "sublabel": "VLAN 10 · .10.40",
+      "x": 140,
+      "y": 490,
+      "details": {
+        "model": "PC-PT",
+        "role": "Sales workstation",
+        "interfaces": ["Fa0 · 192.168.10.40/24", "Gateway · 192.168.10.1"]
+      }
+    },
+    {
+      "id": "pc6",
+      "type": "pc",
+      "label": "PC6",
+      "sublabel": "VLAN 20 · .20.30",
+      "x": 760,
+      "y": 360,
+      "details": {
+        "model": "PC-PT",
+        "role": "Engineering workstation",
+        "interfaces": ["Fa0 · 192.168.20.30/24", "Gateway · 192.168.20.1"]
+      }
+    },
+    {
+      "id": "pc7",
+      "type": "pc",
+      "label": "PC7",
+      "sublabel": "VLAN 20 · .20.40",
+      "x": 760,
+      "y": 490,
+      "details": {
+        "model": "PC-PT",
+        "role": "Engineering workstation",
+        "interfaces": ["Fa0 · 192.168.20.40/24", "Gateway · 192.168.20.1"]
+      }
+    }
+  ],
+  "links": [
+    { "id": "rtr-main", "from": "rtr", "to": "main", "label": "802.1Q trunk", "kind": "trunk" },
+    { "id": "main-sub", "from": "main", "to": "sub", "label": "802.1Q trunk", "kind": "trunk" },
+    { "id": "pc0-main", "from": "pc0", "to": "main", "label": "VLAN 10", "kind": "management" },
+    { "id": "pc1-main", "from": "pc1", "to": "main", "label": "VLAN 10", "kind": "access" },
+    { "id": "pc2-main", "from": "pc2", "to": "main", "label": "VLAN 20", "kind": "access" },
+    { "id": "pc3-main", "from": "pc3", "to": "main", "label": "VLAN 20", "kind": "access" },
+    { "id": "pc4-sub", "from": "pc4", "to": "sub", "label": "VLAN 10", "kind": "access" },
+    { "id": "pc5-sub", "from": "pc5", "to": "sub", "label": "VLAN 10", "kind": "access" },
+    { "id": "pc6-sub", "from": "pc6", "to": "sub", "label": "VLAN 20", "kind": "access" },
+    { "id": "pc7-sub", "from": "pc7", "to": "sub", "label": "VLAN 20", "kind": "access" }
+  ],
+  "steps": [
+    {
+      "title": "SSH session established",
+      "detail": "PC0 opens SSH to SUB-SW. The switch presents its RSA key, both sides negotiate SSHv2, and the session is encrypted. Credentials never cross the wire in cleartext.",
+      "activeNodes": ["pc0", "main", "sub"],
+      "activeLinks": ["pc0-main", "main-sub"],
+      "tone": "success",
+      "animate": true,
+      "output": "C:\\> ssh -l admin 192.168.10.3\nPassword: ********\nSUB-SW#\n\nSUB-SW# show ip ssh\nSSH Enabled - version 2.0"
+    },
+    {
+      "title": "Telnet is refused",
+      "detail": "The VTY lines now run login local and accept SSH only. A Telnet attempt is rejected by the switch itself — the path is reachable, but the management protocol is not allowed.",
+      "activeNodes": ["pc0", "main", "sub"],
+      "activeLinks": ["pc0-main", "main-sub"],
+      "blockedNodes": ["sub"],
+      "tone": "danger",
+      "animate": true,
+      "output": "C:\\> telnet 192.168.10.3\nTrying 192.168.10.3 ...\n% Connection refused by remote host"
+    },
+    {
+      "title": "Four pieces make SSH work",
+      "detail": "A local user, an ip domain-name, a generated RSA key pair, and VTY lines set to login local plus transport input ssh. Enabling SSH alone is not enough if Telnet is still accepted.",
+      "activeNodes": ["main", "sub"],
+      "activeLinks": [],
+      "tone": "accent",
+      "animate": false,
+      "output": "username admin privilege 15 secret ...\nip domain-name enterprise.local\ncrypto key generate rsa   → 1024 bits\nline vty 0 4\n login local\n transport input ssh"
+    },
+    {
+      "title": "Encrypted, authenticated, auditable",
+      "detail": "The active session is visible as an encrypted SSH connection authenticated as admin. Port security, ACLs, and DHCP snooping are the next layer of hardening.",
+      "activeNodes": ["pc0", "main", "sub"],
+      "activeLinks": ["pc0-main", "main-sub"],
+      "tone": "success",
+      "animate": false,
+      "output": "SUB-SW# show ssh\nConnection  Version  Encryption  Username\n0           2.0      aes128-cbc  admin\n0           2.0      aes128-cbc  admin\n\nSUB-SW# show users\n* 0 vty 0  admin  192.168.10.10"
+    }
+  ]
+}

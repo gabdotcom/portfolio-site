@@ -1,0 +1,17 @@
+{
+  "slug": "ssh-remote-management",
+  "title": "SSH Remote Management",
+  "summary": "Replaced cleartext Telnet with SSHv2, local authentication, and RSA keys on both switches — then proved Telnet was refused.",
+  "category": "Security",
+  "difficulty": "Intermediate",
+  "featured": true,
+  "featuredRank": 3,
+  "order": 5,
+  "date": "Oct 2026",
+  "tools": ["Cisco Packet Tracer", "Cisco 2911", "2 × Cisco 2960"],
+  "tags": ["SSHv2", "RSA Keys", "Device Hardening", "Security"],
+  "githubPath": "04-In-Band-Management/ssh-remote-management",
+  "pktFile": "lab.pkt",
+  "configFile": "configs.txt",
+  "screenshot": "topology.png"
+}

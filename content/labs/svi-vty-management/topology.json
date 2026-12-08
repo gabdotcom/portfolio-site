@@ -1,0 +1,198 @@
+{
+  "nodes": [
+    {
+      "id": "rtr",
+      "type": "router",
+      "label": "MAIN-RTR",
+      "sublabel": "Cisco 2911 · gateway",
+      "x": 450,
+      "y": 55,
+      "details": {
+        "model": "Cisco 2911",
+        "role": "Inter-VLAN gateway",
+        "interfaces": ["Gig0/0.10 · 192.168.10.1/24", "Gig0/0.20 · 192.168.20.1/24"]
+      }
+    },
+    {
+      "id": "main",
+      "type": "switch",
+      "label": "MAIN-SW",
+      "sublabel": "SVI · 192.168.10.2",
+      "x": 450,
+      "y": 200,
+      "details": {
+        "model": "Cisco 2960-24TT",
+        "role": "Managed access switch",
+        "interfaces": ["SVI Vlan10 · 192.168.10.2/24", "Default gateway · 192.168.10.1", "VTY 0–4 · Telnet"]
+      }
+    },
+    {
+      "id": "sub",
+      "type": "switch",
+      "label": "SUB-SW",
+      "sublabel": "SVI · 192.168.10.3",
+      "x": 450,
+      "y": 395,
+      "details": {
+        "model": "Cisco 2960-24TT",
+        "role": "Managed access switch, floor 2",
+        "interfaces": ["SVI Vlan10 · 192.168.10.3/24", "Default gateway · 192.168.10.1", "VTY 0–4 · Telnet"]
+      }
+    },
+    {
+      "id": "pc0",
+      "type": "pc",
+      "label": "PC0",
+      "sublabel": "VLAN 10 · .10.10",
+      "x": 140,
+      "y": 110,
+      "details": {
+        "model": "PC-PT",
+        "role": "Management workstation",
+        "interfaces": ["Fa0 · 192.168.10.10/24", "Gateway · 192.168.10.1"]
+      }
+    },
+    {
+      "id": "pc1",
+      "type": "pc",
+      "label": "PC1",
+      "sublabel": "VLAN 10 · .10.20",
+      "x": 140,
+      "y": 245,
+      "details": {
+        "model": "PC-PT",
+        "role": "Sales workstation",
+        "interfaces": ["Fa0 · 192.168.10.20/24", "Gateway · 192.168.10.1"]
+      }
+    },
+    {
+      "id": "pc2",
+      "type": "pc",
+      "label": "PC2",
+      "sublabel": "VLAN 20 · .20.10",
+      "x": 760,
+      "y": 110,
+      "details": {
+        "model": "PC-PT",
+        "role": "Engineering workstation",
+        "interfaces": ["Fa0 · 192.168.20.10/24", "Gateway · 192.168.20.1"]
+      }
+    },
+    {
+      "id": "pc3",
+      "type": "pc",
+      "label": "PC3",
+      "sublabel": "VLAN 20 · .20.20",
+      "x": 760,
+      "y": 245,
+      "details": {
+        "model": "PC-PT",
+        "role": "Engineering workstation",
+        "interfaces": ["Fa0 · 192.168.20.20/24", "Gateway · 192.168.20.1"]
+      }
+    },
+    {
+      "id": "pc4",
+      "type": "pc",
+      "label": "PC4",
+      "sublabel": "VLAN 10 · .10.30",
+      "x": 140,
+      "y": 360,
+      "details": {
+        "model": "PC-PT",
+        "role": "Sales workstation",
+        "interfaces": ["Fa0 · 192.168.10.30/24", "Gateway · 192.168.10.1"]
+      }
+    },
+    {
+      "id": "pc5",
+      "type": "pc",
+      "label": "PC5",
+      "sublabel": "VLAN 10 · .10.40",
+      "x": 140,
+      "y": 490,
+      "details": {
+        "model": "PC-PT",
+        "role": "Sales workstation",
+        "interfaces": ["Fa0 · 192.168.10.40/24", "Gateway · 192.168.10.1"]
+      }
+    },
+    {
+      "id": "pc6",
+      "type": "pc",
+      "label": "PC6",
+      "sublabel": "VLAN 20 · .20.30",
+      "x": 760,
+      "y": 360,
+      "details": {
+        "model": "PC-PT",
+        "role": "Engineering workstation",
+        "interfaces": ["Fa0 · 192.168.20.30/24", "Gateway · 192.168.20.1"]
+      }
+    },
+    {
+      "id": "pc7",
+      "type": "pc",
+      "label": "PC7",
+      "sublabel": "VLAN 20 · .20.40",
+      "x": 760,
+      "y": 490,
+      "details": {
+        "model": "PC-PT",
+        "role": "Engineering workstation",
+        "interfaces": ["Fa0 · 192.168.20.40/24", "Gateway · 192.168.20.1"]
+      }
+    }
+  ],
+  "links": [
+    { "id": "rtr-main", "from": "rtr", "to": "main", "label": "802.1Q trunk", "kind": "trunk" },
+    { "id": "main-sub", "from": "main", "to": "sub", "label": "802.1Q trunk", "kind": "trunk" },
+    { "id": "pc0-main", "from": "pc0", "to": "main", "label": "VLAN 10", "kind": "management" },
+    { "id": "pc1-main", "from": "pc1", "to": "main", "label": "VLAN 10", "kind": "access" },
+    { "id": "pc2-main", "from": "pc2", "to": "main", "label": "VLAN 20", "kind": "access" },
+    { "id": "pc3-main", "from": "pc3", "to": "main", "label": "VLAN 20", "kind": "access" },
+    { "id": "pc4-sub", "from": "pc4", "to": "sub", "label": "VLAN 10", "kind": "access" },
+    { "id": "pc5-sub", "from": "pc5", "to": "sub", "label": "VLAN 10", "kind": "access" },
+    { "id": "pc6-sub", "from": "pc6", "to": "sub", "label": "VLAN 20", "kind": "access" },
+    { "id": "pc7-sub", "from": "pc7", "to": "sub", "label": "VLAN 20", "kind": "access" }
+  ],
+  "steps": [
+    {
+      "title": "Reach the local switch SVI",
+      "detail": "PC0 pings MAIN-SW's management SVI at 192.168.10.2. The switch answers from its own control plane, so the TTL is 255 — a locally generated reply.",
+      "activeNodes": ["pc0", "main"],
+      "activeLinks": ["pc0-main"],
+      "tone": "success",
+      "animate": true,
+      "output": "C:\\> ping 192.168.10.2\nReply from 192.168.10.2: bytes=32 time<1ms TTL=255\nReply from 192.168.10.2: bytes=32 time<1ms TTL=255\n\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss)"
+    },
+    {
+      "title": "Reach the remote switch SVI",
+      "detail": "PC0 pings SUB-SW at 192.168.10.3. The management traffic crosses the inter-switch trunk because VLAN 10 is allowed on it. If the management VLAN were pruned, the switch would disappear.",
+      "activeNodes": ["pc0", "main", "sub"],
+      "activeLinks": ["pc0-main", "main-sub"],
+      "tone": "success",
+      "animate": true,
+      "output": "C:\\> ping 192.168.10.3\nReply from 192.168.10.3: bytes=32 time<1ms TTL=255\nReply from 192.168.10.3: bytes=32 time<1ms TTL=255\n\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss)"
+    },
+    {
+      "title": "Remote CLI over VTY",
+      "detail": "With the SVI reachable, PC0 opens a Telnet session to SUB-SW's VTY lines. No console cable, no trip to the wiring closet — this is in-band management.",
+      "activeNodes": ["pc0", "main", "sub"],
+      "activeLinks": ["pc0-main", "main-sub"],
+      "tone": "accent",
+      "animate": true,
+      "output": "C:\\> telnet 192.168.10.3\nTrying 192.168.10.3 ...\nConnected to 192.168.10.3.\nUser Access Verification\nPassword: ****\nSUB-SW> enable\nSUB-SW#"
+    },
+    {
+      "title": "The failure mode to remember",
+      "detail": "Teaching point: if VLAN 10 is pruned or missing from the trunk, the SVI stays up locally but the switch becomes unreachable from the other side. The physical link can be up while management is gone.",
+      "activeNodes": ["main", "sub"],
+      "activeLinks": [],
+      "blockedLinks": ["main-sub"],
+      "tone": "danger",
+      "animate": true,
+      "output": "C:\\> ping 192.168.10.3\nRequest timed out.\n\nSUB-SW# show ip int brief\nVlan10   192.168.10.3   up/up   ← still up locally"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "department-vlan-build",
+  "title": "Department VLAN Build",
+  "summary": "Split HR and Sales into separate VLANs on one switch, then proved that the Layer 2 boundary actually holds.",
+  "category": "Switching",
+  "difficulty": "Beginner",
+  "featured": false,
+  "order": 1,
+  "date": "Oct 2026",
+  "tools": ["Cisco Packet Tracer", "Cisco 2960"],
+  "tags": ["VLANs", "Access Ports", "Broadcast Domains"],
+  "githubPath": "01-Layer2-Switching/department-vlan-build",
+  "pktFile": "lab.pkt",
+  "configFile": "configs.txt",
+  "screenshot": "topology.png"
+}

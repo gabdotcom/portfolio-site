@@ -1,0 +1,17 @@
+{
+  "slug": "enterprise-multiswitch-trunking",
+  "title": "Enterprise Multi-Switch Trunking",
+  "summary": "Extended two departments across two switches with 802.1Q trunks and router-on-a-stick routing, then verified the path with TTLs.",
+  "category": "Switching",
+  "difficulty": "Intermediate",
+  "featured": true,
+  "featuredRank": 1,
+  "order": 3,
+  "date": "Oct 2026",
+  "tools": ["Cisco Packet Tracer", "Cisco 2911", "2 × Cisco 2960"],
+  "tags": ["Trunking", "VLANs", "Inter-VLAN Routing"],
+  "githubPath": "03-Multi-Switch-Trunking/enterprise-multiswitch-trunking",
+  "pktFile": "lab.pkt",
+  "configFile": "configs.txt",
+  "screenshot": "topology.png"
+}

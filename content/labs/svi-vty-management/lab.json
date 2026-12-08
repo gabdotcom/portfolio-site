@@ -1,0 +1,16 @@
+{
+  "slug": "svi-vty-management",
+  "title": "In-Band Switch Management",
+  "summary": "Gave two switches management IPs on an SVI and reached them remotely over the production network through VTY lines.",
+  "category": "Management",
+  "difficulty": "Intermediate",
+  "featured": false,
+  "order": 4,
+  "date": "Oct 2026",
+  "tools": ["Cisco Packet Tracer", "Cisco 2911", "2 × Cisco 2960"],
+  "tags": ["SVI", "VTY", "Telnet", "In-Band Management"],
+  "githubPath": "04-In-Band-Management/svi-vty-management",
+  "pktFile": "lab.pkt",
+  "configFile": "configs.txt",
+  "screenshot": "topology.png"
+}

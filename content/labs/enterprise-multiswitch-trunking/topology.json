@@ -1,0 +1,197 @@
+{
+  "nodes": [
+    {
+      "id": "rtr",
+      "type": "router",
+      "label": "MAIN-RTR",
+      "sublabel": "Cisco 2911 · gateway",
+      "x": 450,
+      "y": 55,
+      "details": {
+        "model": "Cisco 2911",
+        "role": "Inter-VLAN gateway",
+        "interfaces": ["Gig0/0.10 · 192.168.10.1/24", "Gig0/0.20 · 192.168.20.1/24"]
+      }
+    },
+    {
+      "id": "main",
+      "type": "switch",
+      "label": "MAIN-SW",
+      "sublabel": "Cisco 2960 · core",
+      "x": 450,
+      "y": 200,
+      "details": {
+        "model": "Cisco 2960-24TT",
+        "role": "Core access switch",
+        "interfaces": ["Gig0/1 · trunk to router", "Gig0/2 · trunk to SUB-SW", "Fa0/1–2 · VLAN 10", "Fa0/3–4 · VLAN 20"]
+      }
+    },
+    {
+      "id": "sub",
+      "type": "switch",
+      "label": "SUB-SW",
+      "sublabel": "Cisco 2960 · access",
+      "x": 450,
+      "y": 395,
+      "details": {
+        "model": "Cisco 2960-24TT",
+        "role": "Access switch, floor 2",
+        "interfaces": ["Gig0/1 · trunk to MAIN-SW", "Fa0/1–2 · VLAN 10", "Fa0/3–4 · VLAN 20"]
+      }
+    },
+    {
+      "id": "pc0",
+      "type": "pc",
+      "label": "PC0",
+      "sublabel": "VLAN 10 · .10.10",
+      "x": 140,
+      "y": 110,
+      "details": {
+        "model": "PC-PT",
+        "role": "Sales workstation, MAIN-SW",
+        "interfaces": ["Fa0 · 192.168.10.10/24", "Gateway · 192.168.10.1"]
+      }
+    },
+    {
+      "id": "pc1",
+      "type": "pc",
+      "label": "PC1",
+      "sublabel": "VLAN 10 · .10.20",
+      "x": 140,
+      "y": 245,
+      "details": {
+        "model": "PC-PT",
+        "role": "Sales workstation, MAIN-SW",
+        "interfaces": ["Fa0 · 192.168.10.20/24", "Gateway · 192.168.10.1"]
+      }
+    },
+    {
+      "id": "pc2",
+      "type": "pc",
+      "label": "PC2",
+      "sublabel": "VLAN 20 · .20.10",
+      "x": 760,
+      "y": 110,
+      "details": {
+        "model": "PC-PT",
+        "role": "Engineering workstation, MAIN-SW",
+        "interfaces": ["Fa0 · 192.168.20.10/24", "Gateway · 192.168.20.1"]
+      }
+    },
+    {
+      "id": "pc3",
+      "type": "pc",
+      "label": "PC3",
+      "sublabel": "VLAN 20 · .20.20",
+      "x": 760,
+      "y": 245,
+      "details": {
+        "model": "PC-PT",
+        "role": "Engineering workstation, MAIN-SW",
+        "interfaces": ["Fa0 · 192.168.20.20/24", "Gateway · 192.168.20.1"]
+      }
+    },
+    {
+      "id": "pc4",
+      "type": "pc",
+      "label": "PC4",
+      "sublabel": "VLAN 10 · .10.30",
+      "x": 140,
+      "y": 360,
+      "details": {
+        "model": "PC-PT",
+        "role": "Sales workstation, SUB-SW",
+        "interfaces": ["Fa0 · 192.168.10.30/24", "Gateway · 192.168.10.1"]
+      }
+    },
+    {
+      "id": "pc5",
+      "type": "pc",
+      "label": "PC5",
+      "sublabel": "VLAN 10 · .10.40",
+      "x": 140,
+      "y": 490,
+      "details": {
+        "model": "PC-PT",
+        "role": "Sales workstation, SUB-SW",
+        "interfaces": ["Fa0 · 192.168.10.40/24", "Gateway · 192.168.10.1"]
+      }
+    },
+    {
+      "id": "pc6",
+      "type": "pc",
+      "label": "PC6",
+      "sublabel": "VLAN 20 · .20.30",
+      "x": 760,
+      "y": 360,
+      "details": {
+        "model": "PC-PT",
+        "role": "Engineering workstation, SUB-SW",
+        "interfaces": ["Fa0 · 192.168.20.30/24", "Gateway · 192.168.20.1"]
+      }
+    },
+    {
+      "id": "pc7",
+      "type": "pc",
+      "label": "PC7",
+      "sublabel": "VLAN 20 · .20.40",
+      "x": 760,
+      "y": 490,
+      "details": {
+        "model": "PC-PT",
+        "role": "Engineering workstation, SUB-SW",
+        "interfaces": ["Fa0 · 192.168.20.40/24", "Gateway · 192.168.20.1"]
+      }
+    }
+  ],
+  "links": [
+    { "id": "rtr-main", "from": "rtr", "to": "main", "label": "802.1Q trunk", "kind": "trunk" },
+    { "id": "main-sub", "from": "main", "to": "sub", "label": "802.1Q trunk", "kind": "trunk" },
+    { "id": "pc0-main", "from": "pc0", "to": "main", "label": "VLAN 10", "kind": "access" },
+    { "id": "pc1-main", "from": "pc1", "to": "main", "label": "VLAN 10", "kind": "access" },
+    { "id": "pc2-main", "from": "pc2", "to": "main", "label": "VLAN 20", "kind": "access" },
+    { "id": "pc3-main", "from": "pc3", "to": "main", "label": "VLAN 20", "kind": "access" },
+    { "id": "pc4-sub", "from": "pc4", "to": "sub", "label": "VLAN 10", "kind": "access" },
+    { "id": "pc5-sub", "from": "pc5", "to": "sub", "label": "VLAN 10", "kind": "access" },
+    { "id": "pc6-sub", "from": "pc6", "to": "sub", "label": "VLAN 20", "kind": "access" },
+    { "id": "pc7-sub", "from": "pc7", "to": "sub", "label": "VLAN 20", "kind": "access" }
+  ],
+  "steps": [
+    {
+      "title": "VLAN 10 across the trunk",
+      "detail": "PC0 pings PC4. Both are in VLAN 10 but on different switches. The frame rides the inter-switch 802.1Q trunk tagged for VLAN 10. No router is involved, so the TTL stays at 128.",
+      "activeNodes": ["pc0", "main", "sub", "pc4"],
+      "activeLinks": ["pc0-main", "main-sub", "pc4-sub"],
+      "tone": "success",
+      "animate": true,
+      "output": "C:\\> ping 192.168.10.30\nReply from 192.168.10.30: bytes=32 time<1ms TTL=128\nReply from 192.168.10.30: bytes=32 time<1ms TTL=128\n\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss)"
+    },
+    {
+      "title": "Inter-VLAN across two switches",
+      "detail": "PC0 (VLAN 10) pings PC7 (VLAN 20). The packet crosses MAIN-SW, goes up to the router, returns tagged for VLAN 20, then crosses the trunk to SUB-SW. The TTL drops to 127 because one router hop occurred.",
+      "activeNodes": ["pc0", "main", "rtr", "sub", "pc7"],
+      "activeLinks": ["pc0-main", "rtr-main", "main-sub", "pc7-sub"],
+      "tone": "accent",
+      "animate": true,
+      "output": "C:\\> ping 192.168.20.40\nRequest timed out.\nReply from 192.168.20.40: bytes=32 time<1ms TTL=127\nReply from 192.168.20.40: bytes=32 time<1ms TTL=127\n\nPackets: Sent = 4, Received = 3, Lost = 1 (25% loss)"
+    },
+    {
+      "title": "Trunks carry both VLANs",
+      "detail": "Both ends of each trunk agree on 802.1Q. MAIN-SW has two trunks: one to the router and one to SUB-SW. VLANs 1, 10, and 20 are active across both.",
+      "activeNodes": ["main", "sub", "rtr"],
+      "activeLinks": ["rtr-main", "main-sub"],
+      "tone": "accent",
+      "animate": false,
+      "output": "MAIN-SW# show interfaces trunk\nPort      Mode   Encapsulation  Status      Native vlan\nGig0/1    on     802.1q         trunking    1\nGig0/2    on     802.1q         trunking    1\n\nVlans allowed and active: 1,10,20"
+    },
+    {
+      "title": "An unused port is not a trunk",
+      "detail": "Gig0/2 on SUB-SW appears in VLAN 1 in the VLAN table because only Gig0/1 was configured as the trunk. That is expected — not a fault. Reading the table carefully is the lesson.",
+      "activeNodes": ["sub"],
+      "activeLinks": [],
+      "tone": "accent",
+      "animate": false,
+      "output": "SUB-SW# show vlan brief\n1    default     active    Fa0/5... Gig0/2\n10   SALES       active    Fa0/1, Fa0/2\n20   ENGINEERING active    Fa0/3, Fa0/4"
+    }
+  ]
+}

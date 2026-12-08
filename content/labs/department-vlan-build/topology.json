@@ -1,0 +1,105 @@
+{
+  "nodes": [
+    {
+      "id": "hr1",
+      "type": "pc",
+      "label": "HR-PC1",
+      "sublabel": "VLAN 10 · .10.10",
+      "x": 150,
+      "y": 150,
+      "details": {
+        "model": "PC-PT",
+        "role": "HR workstation",
+        "interfaces": ["Fa0 · 192.168.10.10/24", "Gateway · 192.168.10.1"]
+      }
+    },
+    {
+      "id": "hr2",
+      "type": "pc",
+      "label": "HR-PC2",
+      "sublabel": "VLAN 10 · .10.20",
+      "x": 150,
+      "y": 400,
+      "details": {
+        "model": "PC-PT",
+        "role": "HR workstation",
+        "interfaces": ["Fa0 · 192.168.10.20/24", "Gateway · 192.168.10.1"]
+      }
+    },
+    {
+      "id": "sales1",
+      "type": "pc",
+      "label": "SALES-PC1",
+      "sublabel": "VLAN 20 · .20.10",
+      "x": 750,
+      "y": 150,
+      "details": {
+        "model": "PC-PT",
+        "role": "Sales workstation",
+        "interfaces": ["Fa0 · 192.168.20.10/24", "Gateway · 192.168.20.1"]
+      }
+    },
+    {
+      "id": "sales2",
+      "type": "pc",
+      "label": "SALES-PC2",
+      "sublabel": "VLAN 20 · .20.20",
+      "x": 750,
+      "y": 400,
+      "details": {
+        "model": "PC-PT",
+        "role": "Sales workstation",
+        "interfaces": ["Fa0 · 192.168.20.20/24", "Gateway · 192.168.20.1"]
+      }
+    },
+    {
+      "id": "sw",
+      "type": "switch",
+      "label": "SW1",
+      "sublabel": "Cisco 2960",
+      "x": 450,
+      "y": 272,
+      "details": {
+        "model": "Cisco 2960-24TT",
+        "role": "Layer 2 access switch",
+        "interfaces": ["Fa0/1–2 · VLAN 10", "Fa0/3–4 · VLAN 20"]
+      }
+    }
+  ],
+  "links": [
+    { "id": "hr1-sw", "from": "hr1", "to": "sw", "label": "VLAN 10", "kind": "access" },
+    { "id": "hr2-sw", "from": "hr2", "to": "sw", "label": "VLAN 10", "kind": "access" },
+    { "id": "sales1-sw", "from": "sales1", "to": "sw", "label": "VLAN 20", "kind": "access" },
+    { "id": "sales2-sw", "from": "sales2", "to": "sw", "label": "VLAN 20", "kind": "access" }
+  ],
+  "steps": [
+    {
+      "title": "Same VLAN, same switch",
+      "detail": "HR-PC1 pings HR-PC2. Both ports are access ports in VLAN 10, so the switch forwards the frame locally without ever leaving the broadcast domain.",
+      "activeNodes": ["hr1", "sw", "hr2"],
+      "activeLinks": ["hr1-sw", "hr2-sw"],
+      "tone": "success",
+      "animate": true,
+      "output": "C:\\> ping 192.168.10.20\nReply from 192.168.10.20: bytes=32 time<1ms TTL=128\nReply from 192.168.10.20: bytes=32 time<1ms TTL=128\n\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss)"
+    },
+    {
+      "title": "Cross-VLAN traffic is blocked",
+      "detail": "HR-PC1 pings SALES-PC1. The switch has no route between VLAN 10 and VLAN 20, so the frame is not forwarded across the VLAN boundary. This failure is the proof the design works.",
+      "activeNodes": ["hr1", "sw", "sales1"],
+      "activeLinks": ["hr1-sw"],
+      "blockedLinks": ["sales1-sw"],
+      "tone": "danger",
+      "animate": true,
+      "output": "C:\\> ping 192.168.20.10\nRequest timed out.\nRequest timed out.\n\nPackets: Sent = 4, Received = 0, Lost = 4 (100% loss)"
+    },
+    {
+      "title": "The VLAN plan",
+      "detail": "Two VLANs isolate the departments at Layer 2. To route between them, the next step is a router or Layer 3 switch — that is exactly what the Router-on-a-Stick lab adds.",
+      "activeNodes": ["hr1", "hr2", "sales1", "sales2", "sw"],
+      "activeLinks": ["hr1-sw", "hr2-sw", "sales1-sw", "sales2-sw"],
+      "tone": "accent",
+      "animate": false,
+      "output": "SW1# show vlan brief\n\nVLAN Name     Status    Ports\n10   HR       active    Fa0/1, Fa0/2\n20   SALES    active    Fa0/3, Fa0/4"
+    }
+  ]
+}
