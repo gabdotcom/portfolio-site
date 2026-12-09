@@ -5,8 +5,8 @@
   --foreground: #e6edf3;
   --muted: #8b9bb0;
   --line: rgba(148, 163, 184, 0.14);
-  --accent: #22d3ee;
-  --accent-soft: rgba(34, 211, 238, 0.12);
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.12);
   color-scheme: dark;
 }
 
@@ -34,7 +34,7 @@ body {
 }
 
 ::selection {
-  background: rgba(34, 211, 238, 0.28);
+  background: rgba(56, 189, 248, 0.28);
   color: #f0fdff;
 }
 
@@ -72,9 +72,9 @@ body {
 
 .bg-glow {
   background:
-    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(34, 211, 238, 0.13), transparent 65%),
+    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(56, 189, 248, 0.14), transparent 65%),
     radial-gradient(ellipse 45% 35% at 92% 8%, rgba(52, 211, 153, 0.07), transparent 65%),
-    radial-gradient(ellipse 45% 35% at 8% 28%, rgba(56, 189, 248, 0.05), transparent 65%);
+    radial-gradient(ellipse 45% 35% at 8% 28%, rgba(56, 189, 248, 0.055), transparent 65%);
 }
 
 .hero-scanline {
@@ -143,6 +143,194 @@ body {
 
 .animate-float {
   animation: float-y 7s ease-in-out infinite;
+}
+
+/* Hero entrance is CSS-only so content is never left invisible if JS fails. */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-rise {
+  animation: hero-rise 0.78s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.portrait-photo {
+  object-fit: cover;
+  object-position: 50% 50%;
+  transform: scale(1.52);
+  transform-origin: 82% 54%;
+  filter: grayscale(1) contrast(1.08) brightness(0.9);
+}
+
+.portrait-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    155deg,
+    rgba(56, 189, 248, 0.82) 0%,
+    rgba(14, 116, 144, 0.4) 45%,
+    rgba(5, 9, 14, 0.18) 72%
+  );
+  mix-blend-mode: color;
+  opacity: 0.84;
+}
+
+.portrait-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to top,
+      rgba(5, 9, 14, 0.95) 0%,
+      rgba(5, 9, 14, 0.3) 32%,
+      transparent 56%
+    ),
+    linear-gradient(to right, rgba(5, 9, 14, 0.4) 0%, transparent 40%);
+}
+
+.portrait-vignette {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 90px rgba(5, 9, 14, 0.62);
+}
+
+.section-anchor {
+  scroll-margin-top: 6rem;
+}
+
+/* CV document */
+.cv-shell {
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(56, 189, 248, 0.08), transparent 70%),
+    #05090e;
+}
+
+.cv-paper {
+  width: 100%;
+  max-width: 210mm;
+  min-height: 297mm;
+  background: #ffffff;
+  color: #172033;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.5;
+  box-shadow: 0 40px 120px -40px rgba(0, 0, 0, 0.85);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.cv-name {
+  font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #0b1526;
+}
+
+.cv-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #dbe4ef;
+  padding-bottom: 4px;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #0369a1;
+}
+
+.cv-kicker {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.cv-entry-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.cv-entry-meta {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: #64748b;
+}
+
+.cv-bullet {
+  position: relative;
+  padding-left: 10px;
+}
+
+.cv-bullet::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #0ea5e9;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #172033 !important;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .skip-link,
+  .site-header,
+  .site-footer,
+  .cv-toolbar,
+  .bg-grid,
+  .bg-glow {
+    display: none !important;
+  }
+
+  main#main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .cv-shell {
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+
+  .cv-paper {
+    width: 210mm !important;
+    max-width: 210mm !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
 }
 
 .corner-cut {

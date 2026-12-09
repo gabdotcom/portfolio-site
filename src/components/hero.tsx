@@ -1,159 +1,191 @@
-"use client";
-
-import { ArrowRight, ArrowUpRight, CornerDownRight, Terminal } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Download,
+  MapPin,
+  Network,
+} from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 
 import { ButtonLink } from "@/components/button-link";
-import { HeroTopology } from "@/components/hero-topology";
+import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { StatusPill } from "@/components/status-pill";
+import type { LabCardData } from "@/lib/lab-shared";
 import { site } from "@/lib/site";
 
-const stats = [
-  { value: "05", label: "labs documented" },
-  { value: "02", label: "VLANs routed" },
-  { value: "08", label: "PCs in the largest lab" },
-  { value: "2027", label: "CCNA target" },
-];
-
-export function Hero() {
-  const reduceMotion = useReducedMotion();
-
-  const enter = (delay: number) => ({
-    initial: reduceMotion ? false : { opacity: 0, y: 18 },
-    animate: { opacity: 1, y: 0 },
-    transition: {
-      duration: 0.65,
-      delay,
-      ease: [0.22, 1, 0.36, 1] as const,
-    },
-  });
-
+export function Hero({ labs }: { labs: LabCardData[] }) {
   return (
     <section className="relative overflow-hidden">
-      <div className="pointer-events-none absolute right-0 top-0 h-[600px] w-[600px] translate-x-1/3 -translate-y-1/3 rounded-full bg-cyan-400/[0.045] blur-3xl" />
-      <div className="mx-auto grid w-full max-w-[1240px] items-center gap-14 px-5 pb-20 pt-14 sm:px-8 lg:grid-cols-[1.04fr_0.96fr] lg:gap-16 lg:pb-28 lg:pt-20">
+      <div className="pointer-events-none absolute -right-40 -top-64 size-[760px] rounded-full bg-sky-400/[0.13] blur-3xl" />
+      <div className="pointer-events-none absolute -left-60 bottom-0 size-[560px] rounded-full bg-emerald-400/[0.045] blur-3xl" />
+
+      <div className="mx-auto grid w-full max-w-[1240px] items-center gap-12 px-5 pb-14 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-20 lg:pt-20">
         <div className="relative z-10">
-          <motion.div {...enter(0)} className="flex flex-wrap items-center gap-2.5">
+          <div className="hero-rise">
             <StatusPill>{site.status}</StatusPill>
-            <StatusPill tone="accent">{site.study}</StatusPill>
-          </motion.div>
+          </div>
 
-          <motion.div {...enter(0.08)} className="mt-8 flex items-center gap-3">
-            <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-slate-500">
-              {site.roleLine}
+          <h1 className="hero-rise mt-7 font-display text-[clamp(3.6rem,10.5vw,6.2rem)] font-semibold leading-[0.88] tracking-[-0.07em] text-slate-50 [animation-delay:60ms]">
+            Gabriel
+            <span className="block text-sky-400 [text-shadow:0_0_48px_rgba(56,189,248,0.22)]">
+              Reyes
             </span>
-          </motion.div>
+          </h1>
 
-          <motion.h1
-            {...enter(0.14)}
-            className="mt-4 max-w-2xl text-balance font-display text-[3.25rem] font-semibold leading-[0.95] tracking-[-0.055em] text-slate-100 sm:text-[4.4rem] lg:text-[4.9rem]"
-          >
-            I break networks
-            <br />
-            <span className="text-cyan-300">on purpose.</span>
-          </motion.h1>
+          <p className="hero-rise mt-7 max-w-[600px] text-pretty text-[21px] leading-[1.4] tracking-[-0.015em] text-slate-300 [animation-delay:120ms] sm:text-[25px]">
+            I build, break, and document{" "}
+            <span className="text-sky-300">Cisco networks</span> — and I&rsquo;m
+            looking for my first NOC role.
+          </p>
 
-          <motion.p
-            {...enter(0.22)}
-            className="mt-6 max-w-xl text-pretty text-[15px] leading-relaxed text-slate-400 sm:text-base"
-          >
-            Then I document how I fixed them. I&apos;m {site.name}, an IT
-            graduate moving from web development into network engineering —
-            building toward CCNA and cybersecurity, one Packet Tracer lab at a
-            time.
-          </motion.p>
+          <p className="hero-rise mt-4 max-w-[570px] text-pretty text-sm leading-relaxed text-slate-400 [animation-delay:180ms] sm:text-[15px]">
+            BSIT graduate based in Makati City. Five Packet Tracer labs with the
+            configs, verification output, and the failures left in. Currently
+            studying for CCNA 200-301.
+          </p>
 
-          <motion.div
-            {...enter(0.3)}
-            className="mt-8 flex flex-col gap-3 sm:flex-row"
-          >
+          <div className="hero-rise mt-7 flex flex-col gap-3 sm:flex-row [animation-delay:240ms]">
+            <ButtonLink
+              href={site.resumeUrl}
+              download
+              icon={<Download className="size-3.5" />}
+              ariaLabel="Download Gabriel Reyes's CV as a PDF"
+            >
+              Download CV
+            </ButtonLink>
             <ButtonLink
               href="/labs"
+              variant="secondary"
               icon={<ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />}
             >
-              Explore the labs
+              View labs
             </ButtonLink>
-            <ButtonLink
-              href="/about"
-              variant="secondary"
-              icon={<ArrowUpRight className="size-3.5" />}
-            >
-              Why networking
-            </ButtonLink>
-          </motion.div>
+          </div>
 
-          <motion.div
-            {...enter(0.38)}
-            className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500"
-          >
-            <span className="flex items-center gap-2">
+          <div className="hero-rise mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/[0.07] pt-5 font-mono text-[9px] uppercase tracking-[0.14em] text-slate-500 [animation-delay:300ms]">
+            <span className="inline-flex items-center gap-2">
+              <MapPin className="size-3 text-sky-400/80" />
+              {site.locationShort}
+            </span>
+            <span className="inline-flex items-center gap-2">
               <span className="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
-              Labs verified end to end
+              {site.study}
             </span>
-            <span className="flex items-center gap-2">
-              <Terminal className="size-3 text-cyan-400/70" />
-              Cisco Packet Tracer
+            <span className="inline-flex items-center gap-2">
+              <Network className="size-3 text-sky-400/70" />
+              5 documented labs
             </span>
-            <span className="flex items-center gap-2">
-              <CornerDownRight className="size-3 text-slate-600" />
-              Full archive on GitHub
-            </span>
-          </motion.div>
+          </div>
+
+          <div className="hero-rise mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[9px] tracking-[0.06em] text-slate-500 [animation-delay:340ms]">
+            <a
+              href={`mailto:${site.email}`}
+              className="inline-flex items-center gap-1.5 text-sky-300/90 transition-colors hover:text-sky-200"
+            >
+              {site.email}
+            </a>
+            <span className="text-slate-700">/</span>
+            <a
+              href={site.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-sky-300/90 transition-colors hover:text-sky-200"
+            >
+              <LinkedinIcon className="size-3" />
+              LinkedIn
+            </a>
+            <span className="text-slate-700">/</span>
+            <a
+              href={site.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-sky-300/90 transition-colors hover:text-sky-200"
+            >
+              <GithubIcon className="size-3" />
+              GitHub
+            </a>
+          </div>
         </div>
 
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.985 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-0"
-        >
-          <HeroTopology />
+        <div className="hero-rise relative mx-auto w-full max-w-[440px] [animation-delay:160ms] lg:justify-self-end">
+          <div className="pointer-events-none absolute -inset-8 -z-10 rounded-full bg-sky-400/[0.08] blur-3xl" />
 
-          <div className="animate-float absolute -bottom-8 -left-4 hidden w-[300px] rounded-sm border border-cyan-400/25 bg-[#04090d]/95 p-3.5 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur sm:block lg:-left-10">
-            <div className="mb-2.5 flex items-center justify-between border-b border-white/[0.07] pb-2">
-              <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-slate-500">
-                verification / pc0
+          <div className="portrait-frame relative aspect-[4/5] overflow-hidden rounded-[4px] border border-sky-400/30 bg-[#071019] shadow-[0_40px_120px_-46px_rgba(56,189,248,0.42)]">
+            <Image
+              src="/images/gabriel-reyes.jpg"
+              alt="Gabriel Reyes, BSIT graduate and aspiring network operations engineer"
+              fill
+              priority
+              sizes="(min-width: 1024px) 440px, (min-width: 640px) 70vw, 92vw"
+              className="portrait-photo"
+            />
+            <div className="portrait-tint" />
+            <div className="portrait-shade" />
+            <div className="portrait-vignette" />
+
+            <span className="pointer-events-none absolute left-3 top-3 size-6 border-l border-t border-sky-200/65" />
+            <span className="pointer-events-none absolute right-3 top-3 size-6 border-r border-t border-sky-200/65" />
+            <span className="pointer-events-none absolute bottom-3 left-3 size-6 border-b border-l border-sky-200/65" />
+            <span className="pointer-events-none absolute bottom-3 right-3 size-6 border-b border-r border-sky-200/65" />
+
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 px-5 pb-4 pt-16">
+              <div>
+                <span className="block font-mono text-[8px] uppercase tracking-[0.2em] text-sky-200/90">
+                  {site.locationShort}
+                </span>
+                <span className="mt-1 block font-mono text-[8px] uppercase tracking-[0.14em] text-slate-300/80">
+                  Network operations
+                </span>
+              </div>
+              <span className="rounded-sm border border-sky-300/30 bg-[#05090e]/60 px-2 py-1 font-mono text-[8px] uppercase tracking-[0.14em] text-sky-200/90 backdrop-blur">
+                CCNA track
               </span>
-              <span className="size-1.5 animate-pulse-dot rounded-full bg-emerald-400" />
             </div>
-            <pre className="font-mono text-[10px] leading-[1.7] text-slate-400">
-              <span className="text-cyan-300">C:\&gt;</span> ping 192.168.20.30{"\n"}
-              <span className="text-emerald-300">
-                Reply from 192.168.20.30: bytes=32 time&lt;1ms
-              </span>
-              {"\n"}
-              <span className="text-emerald-300">TTL=127</span>
-              <span className="text-slate-600"> · one routed hop</span>
-            </pre>
           </div>
-        </motion.div>
+
+          <a
+            href={site.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className="absolute -right-2 -top-3 hidden items-center gap-1.5 rounded-sm border border-white/10 bg-[#071019]/90 px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-[0.14em] text-slate-400 backdrop-blur transition-colors hover:border-sky-400/30 hover:text-sky-300 sm:inline-flex"
+          >
+            <LinkedinIcon className="size-3" />
+            LinkedIn
+            <ArrowUpRight className="size-2.5" />
+          </a>
+        </div>
       </div>
 
       <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          className="grid grid-cols-2 border-y border-white/[0.07] sm:grid-cols-4"
-        >
-          {stats.map((stat, index) => (
-            <div
-              key={stat.label}
-              className={`flex flex-col gap-1 px-4 py-5 sm:px-6 ${
-                index !== 0 ? "sm:border-l sm:border-white/[0.07]" : ""
-              } ${index % 2 !== 0 ? "border-l border-white/[0.07] sm:border-l" : ""} ${
-                index > 1 ? "border-t border-white/[0.07] sm:border-t-0" : ""
-              }`}
-            >
-              <span className="font-display text-2xl font-semibold tracking-[-0.03em] text-slate-100 sm:text-3xl">
-                {stat.value}
-              </span>
-              <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
-                {stat.label}
-              </span>
-            </div>
-          ))}
-        </motion.div>
+        <div className="flex flex-col gap-4 border-y border-white/[0.07] py-4 sm:flex-row sm:items-center sm:justify-between">
+          <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-sky-300/80">
+            Selected work · index
+          </span>
+
+          <div className="hidden flex-wrap items-center gap-x-7 gap-y-2 sm:flex">
+            {labs.slice(0, 3).map((lab) => (
+              <Link
+                key={lab.meta.slug}
+                href={`/labs/${lab.meta.slug}`}
+                className="group flex items-baseline gap-2 text-[13px] text-slate-300 transition-colors hover:text-sky-200"
+              >
+                <span>{lab.meta.title}</span>
+                <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-slate-600">
+                  {lab.meta.category}
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <Link
+            href="/labs"
+            className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-slate-400 transition-colors hover:text-sky-300"
+          >
+            All five labs
+            <ArrowRight className="size-3.5" />
+          </Link>
+        </div>
       </div>
     </section>
   );

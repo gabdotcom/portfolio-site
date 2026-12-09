@@ -20,14 +20,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/labs",
-    title: "Labs · Gabriel / Network Portfolio",
+    title: `Labs · ${site.name} / Network Portfolio`,
     description:
       "Five documented Cisco Packet Tracer labs covering VLANs, 802.1Q trunking, router-on-a-stick, in-band management, and SSH hardening.",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "GAB//NET lab archive" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Gabriel Reyes lab archive" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Labs · Gabriel / Network Portfolio",
+    title: `Labs · ${site.name} / Network Portfolio`,
     description:
       "Five documented Cisco Packet Tracer labs covering VLANs, 802.1Q trunking, router-on-a-stick, in-band management, and SSH hardening.",
     images: ["/og.png"],

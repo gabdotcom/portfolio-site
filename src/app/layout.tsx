@@ -29,40 +29,43 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Aspiring Network Engineer`,
+    default: `${site.name} — Entry-Level NOC & Network Operations`,
     template: `%s · ${site.name} / Network Portfolio`,
   },
   description: site.description,
+  applicationName: `${site.name} / Network Portfolio`,
   keywords: [
+    "entry-level NOC",
+    "network operations",
     "network engineer",
     "CCNA",
     "Cisco Packet Tracer",
     "networking portfolio",
     "VLAN",
     "inter-VLAN routing",
-    "network labs",
+    "Makati City",
   ],
-  authors: [{ name: site.name, url: site.github }],
-  creator: site.name,
+  authors: [{ name: site.fullName, url: site.linkedin }],
+  creator: site.fullName,
   openGraph: {
     type: "website",
     locale: "en_US",
     url: site.url,
     siteName: `${site.name} / Network Portfolio`,
-    title: `${site.name} — Aspiring Network Engineer`,
+    title: `${site.name} — Entry-Level NOC & Network Operations`,
     description: site.description,
     images: [
       {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "GAB//NET — a documented Packet Tracer lab portfolio by Gabriel",
+        alt: "Gabriel Reyes — BSIT graduate building toward entry-level NOC and network operations roles",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Aspiring Network Engineer`,
+    title: `${site.name} — Entry-Level NOC & Network Operations`,
     description: site.description,
     images: ["/og.png"],
   },
@@ -85,13 +88,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <a
           href="#main"
-          className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-sm border border-cyan-300/40 bg-[#05090e] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-300 transition-transform focus:translate-y-0"
+          className="skip-link fixed left-4 top-4 z-[100] -translate-y-24 rounded-sm border border-sky-300/40 bg-[#05090e] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-sky-300 transition-transform focus:translate-y-0"
         >
           Skip to content
         </a>
 
-        <div className="pointer-events-none fixed inset-0 -z-20 bg-grid" />
-        <div className="pointer-events-none fixed inset-0 -z-10 bg-glow" />
+        <div className="pointer-events-none fixed inset-0 -z-20 bg-grid print:hidden" />
+        <div className="pointer-events-none fixed inset-0 -z-10 bg-glow print:hidden" />
 
         <div className="flex min-h-screen flex-col">
           <SiteHeader />
