@@ -1,11 +1,39 @@
 # Revision 2 Brief
 
-Status: pending approval. Do not edit the website until Gabriel approves this plan.
+Status: implemented in the working tree. Pending final mobile visual check, review, and commit.
 Requested: 2026-12-09
+Implemented: 2026-12-10
 
 ## Goal
 
 Make the site feel like a person's portfolio instead of a generated template. Keep the dark cyber look and blue accent, but remove repetition, lab-count bragging, and copy that sounds generic or AI-written. Make the opening animation feel intentional. Put the experience in a clear path order.
+
+## Completion status (2026-12-10)
+
+Done in the working tree:
+
+- [x] Link-up opening animation with session storage, skip controls, reduced-motion skip, and a 3-second failsafe.
+- [x] One-line `Gabriel Reyes` name.
+- [x] Header and mobile nav availability status removed.
+- [x] Hero status pill removed. Hero meta row enlarged, lab count removed, grouped into location/study and contact links.
+- [x] Portrait overlay replaced with `LINK ACTIVE` and `GR / 2026`. LinkedIn button enlarged and visible on mobile.
+- [x] Tools marquee replaces the selected-work strip. Eight tools, local logos, hover pause, reduced-motion fallback.
+- [x] Em dashes removed from `src/` and `content/`.
+- [x] Lab counts removed from site copy, metadata, CV summary, and experience pills.
+- [x] AI-sounding headings and lines rewritten. Contact message template kept.
+- [x] Experience order is capstone, internship, graduation, independent study on Home and About.
+- [x] Internship title is `Full-Stack Developer · IT Intern`.
+- [x] CV PDF regenerated as one A4 page. OG image regenerated at 1200x630.
+- [x] `npm run lint`, `npm run typecheck`, and `npm run build` pass.
+- [x] No horizontal overflow at 1440px and 390px. Mobile menu and reduced-motion behavior checked.
+
+Still open:
+
+- [ ] Final mobile visual pass after the last tweaks. The previous screenshot folder was cleared when the environment restarted.
+- [ ] Commit revision 2.
+- [ ] Replace the temporary portrait.
+- [ ] GitHub/Vercel deployment, deferred by request.
+- [ ] Confirm whether functional `LabsExplorer` filter counts stay.
 
 ## 1. Opening animation
 
@@ -219,9 +247,13 @@ After the changes:
 - `npm run lint`, `npm run typecheck`, and `npm run build` pass.
 - All routes and the CV PDF return 200.
 
-## Open questions
+## Resolved decisions
 
-1. Opening animation: full-screen link-up intro, or hero-only reveal?
-2. Tool list: keep the default eight tools, or add/remove any?
-3. Portrait overlay: use `LINK ACTIVE` plus `GR / 2026`, or a different non-repetitive detail?
-4. Contact page message template: keep it, simplify it, or remove it?
+1. Opening animation: full-screen link-up intro overlay. Implemented.
+2. Tool list: networking-focused eight. Cisco Packet Tracer, Wireshark, Cisco IOS, Linux, Windows Server, Git, GitHub, MySQL. Implemented.
+3. Portrait overlay: `LINK ACTIVE` plus `GR / 2026`. Implemented.
+4. Contact page message template: keep it. Kept.
+5. Hero status pill: remove it. Removed.
+6. Experience order: capstone, internship, graduation, independent study. Implemented.
+7. Internship title: `Full-Stack Developer · IT Intern`. Implemented.
+8. Functional filter counts on `/labs`: keep for now, pending confirmation.

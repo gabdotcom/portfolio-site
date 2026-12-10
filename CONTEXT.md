@@ -1,9 +1,10 @@
 # Gabriel Reyes Portfolio - Project Context
 
-Last updated: 2026-12-09
+Last updated: 2026-12-10
 Repository: `/home/yel/Documents/portfolio-site`
-Current commit: `942cb45` - Rebuild portfolio as a CV-led NOC portfolio
-Dev server: `http://localhost:3000`
+Base commit: `9b30852` - Add project context and revision 2 brief
+Working tree: revision 2 implemented but not committed yet
+Dev server: not running at this checkpoint. Start with `npm run dev`.
 Stack: Next.js 16.5.1 (Turbopack, Cache Components), React 19.3.1, Tailwind CSS 4, Motion, React Flow, MDX
 
 ## What this is
@@ -21,6 +22,7 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
 - Never host the original `resume.pdf`. It is truncated, helpdesk-focused, and has bad metadata.
 - Target NOC and network operations. Do not position for helpdesk.
 - Keep changes consistent with the existing structure, naming, and visual language.
+- Do not reintroduce em dashes, lab counts, or the AI-sounding copy listed below.
 
 ## Identity and contact
 
@@ -52,13 +54,101 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
 - `/og.png` - 1200x630 social card
 - `/sitemap.xml`, `/robots.txt`
 
+## Revision 2 status
+
+### Done
+
+1. Opening animation
+   - Full-screen link-up intro on the first visit in a browser session.
+   - Three nodes, a drawing line, a traveling pulse, and a `LINK UP` status.
+   - Panels split and slide away. The hero name and content reveal after the overlay clears.
+   - `sessionStorage` key `gr-intro-seen` prevents replay.
+   - Click, Escape, Enter, or Space skips it.
+   - `prefers-reduced-motion: reduce` skips it entirely.
+   - A 3-second failsafe removes `data-intro` if hydration fails, so content cannot stay hidden.
+   - `suppressHydrationWarning` on `<html>` keeps the pre-hydration attribute from logging a mismatch.
+
+2. One-line hero name
+   - `Gabriel Reyes` renders on one line with a responsive `clamp(2.35rem, 7vw, 5.2rem)`.
+   - `Reyes` uses the blue accent.
+
+3. Header and nav
+   - Removed `Open to entry-level NOC roles` from desktop and mobile.
+   - Kept Labs, Experience, About, Contact, and Download CV.
+   - Removed the empty status row from the mobile menu.
+
+4. Hero meta row
+   - Removed `5 documented labs` and the Network icon.
+   - Increased from 9px to 11px with larger icons.
+   - Split into two groups: location and CCNA study, then email, LinkedIn, and GitHub.
+   - Removed the hero status pill. Availability remains in the positioning copy and final CTA.
+
+5. Portrait card
+   - Removed `Makati City, PH`, `Network operations`, and `CCNA track`.
+   - Added animated signal bars with `LINK ACTIVE`, plus `GR / 2026`.
+   - Kept corner brackets and added a subtle scan line.
+   - LinkedIn button is larger and visible on mobile.
+
+6. Tools marquee
+   - Replaced the `Selected work / index` lab strip with a right-to-left tools marquee.
+   - Tools: Cisco Packet Tracer, Wireshark, Cisco IOS, Linux, Windows Server, Git, GitHub, MySQL.
+   - Local SVGs live in `public/tools/`. Cisco IOS and Windows Server use Lucide line icons.
+   - Pauses on hover and focus, fades at the edges, shows a static scrollable row under reduced motion.
+   - Label reads `Tools I use`.
+
+7. Copy pass
+   - Removed all em dashes from `src/` and `content/`.
+   - Removed lab counts from hero, About, Contact, Experience, Labs, CV metadata and summary, and `site.description`.
+   - Removed the CCNA and lab-count pills from the experience section.
+   - Rewrote the AI-sounding headings and lines:
+     - `Proof of work, not just a certificate.` became `Selected labs.`
+     - `Real work, real systems, real constraints.` became `Experience.`
+     - `A lab is a small engineering deliverable.` became `How I document a lab.`
+     - `What is on the bench right now.` became `Current focus.`
+     - `The site is the tour. GitHub is the evidence.` became `Every lab maps to a GitHub folder.`
+     - Footer ending `All packets accounted for.` removed.
+   - Kept the contact page message template by request.
+
+8. Experience path
+   - Home and About now render a shared `timeline` from `src/lib/profile.ts`.
+   - Order: Full-Stack Developer - Capstone, Full-Stack Developer - IT Intern, BSIT graduation, Independent Network Study.
+   - Internship title is `Full-Stack Developer · IT Intern`, not Systems Analyst.
+   - Education sits between the internship and current study on Home and About.
+   - The CV keeps education in its own section after the work and network entries.
+
+9. Assets
+   - `public/resume/gabriel-reyes-resume.pdf` regenerated from `/cv`. Verified as one A4 page.
+   - `public/og.png` regenerated at 1200x630 with the one-line name, current positioning, `LINK ACTIVE / GR 2026`, and no lab count.
+
+10. Verification
+    - `npm run lint` passes.
+    - `npm run typecheck` passes.
+    - `npm run build` passes. All routes generate.
+    - No em dashes remain in `src/` or `content/`.
+    - No lab-count or banned-copy matches remain in `src/` or `content/`.
+    - No horizontal overflow at 1440px or 390px.
+    - Mobile menu opens, closes on Escape, and releases body scroll.
+    - Reduced-motion users skip the intro and see the name immediately.
+    - No hydration console errors after the `suppressHydrationWarning` fix.
+    - Desktop screenshots reviewed for Home, About, Labs, Contact, CV, and the PDF.
+    - Mobile layout checked for overflow at 390px. A final visual pass of the latest mobile meta row is still pending.
+
+### Still open
+
+1. Restart the dev server and take a final desktop and mobile visual pass. The previous screenshot folder was cleared when the environment restarted, so the last small tweaks were not re-reviewed on mobile.
+2. Commit revision 2. All website changes are currently uncommitted.
+3. Replace the temporary portrait with the final headshot when it exists.
+4. Create the GitHub repository, push, and deploy to Vercel when approved.
+5. Confirm whether the functional filter count on `/labs` stays. `LabsExplorer` currently shows `5 LABS SHOWN` and per-category counts. These are UI counts, not marketing claims. Decision so far: keep them.
+6. Optional editorial read-through. The broad AI-sounding copy pass is done, but a final human read is still worth doing.
+
 ## Homepage order
 
 1. Hero
 2. Featured labs
 3. Experience timeline
 4. Lab method
-5. Toolbox
+5. Tools and skills
 6. About preview
 7. Final contact CTA
 8. Footer
@@ -67,21 +157,23 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
 
 Current order in `src/lib/profile.ts`:
 
-1. IT Intern / Systems Analyst, Department of Education Regional Office V, Feb 2026 to May 2026
-2. Full-Stack Developer - Capstone, Barangay E-Serve, Jun 2025 to Mar 2026
-3. Independent Network Lab Practice, Cisco Packet Tracer public archive, 2025 to present
-4. Education: BS Information Technology, Divine Word College of Legazpi, graduated June 2026
+1. Full-Stack Developer - Capstone, Barangay E-Serve, Jun 2025 to Mar 2026
+2. Full-Stack Developer - IT Intern, Department of Education Regional Office V, Feb 2026 to May 2026
+3. BS Information Technology, Divine Word College of Legazpi, graduated June 2026
+4. Independent Network Study, Cisco Packet Tracer public archive, 2025 to present
 
-The next revision will reorder these into a path: capstone, internship, graduation, current independent study. The internship title will become Full-Stack Developer - IT Intern, not Systems Analyst.
+The `timeline` export inserts education between the internship and independent study for Home and About.
 
 ## Key files
 
 | File | Purpose |
 | --- | --- |
 | `src/lib/site.ts` | Identity, contact, availability, nav, CV URL |
-| `src/lib/profile.ts` | Experience, education, skills, certifications |
-| `src/components/hero.tsx` | Hero, portrait card, current selected-work strip |
-| `src/components/home-sections.tsx` | Featured labs, experience, method, toolbox, about preview, final CTA |
+| `src/lib/profile.ts` | Experience, education, skills, certifications, timeline |
+| `src/components/hero.tsx` | Hero, one-line name, portrait card, contact row, tools marquee |
+| `src/components/link-up-intro.tsx` | First-visit opening overlay and exit behavior |
+| `src/components/tool-marquee.tsx` | Right-to-left tools strip |
+| `src/components/home-sections.tsx` | Featured labs, experience timeline, method, tools, about preview, final CTA |
 | `src/components/site-header.tsx` | Brand, nav, CV button, mobile menu |
 | `src/components/site-footer.tsx` | Footer navigation and contact links |
 | `src/components/reveal.tsx` | Visibility wrapper. Content is always visible. |
@@ -90,40 +182,27 @@ The next revision will reorder these into a path: capstone, internship, graduati
 | `src/app/contact/page.tsx` | Contact page |
 | `src/app/labs/page.tsx` | Lab archive page |
 | `src/app/labs/[slug]/page.tsx` | Lab detail page |
-| `src/app/globals.css` | Theme, portrait treatment, motion, CV print styles |
+| `src/app/globals.css` | Theme, intro, marquee, portrait treatment, CV print styles |
+| `src/app/layout.tsx` | Intro script, global metadata, layout |
 | `content/labs/*` | Lab metadata, README, topology, copied from the source archive |
+| `public/tools/*.svg` | Local tool logos for the marquee |
 | `public/resume/gabriel-reyes-resume.pdf` | Generated one-page CV |
 | `public/og.png` | Generated social card |
 
-## Commands
+## Opening intro behavior
 
-```bash
-npm run dev
-npm run build
-npm run lint
-npm run typecheck
-```
+- The inline `beforeInteractive` script sets `document.documentElement.dataset.intro = "play"` when the session key is absent and reduced motion is not requested.
+- The same script sets a 3-second timeout that removes the attribute as a failsafe.
+- `LinkUpIntro` plays for 1050ms, then exits over 560ms and removes the attribute.
+- While `html[data-intro="play"]` is present, `.hero-name` and `.hero-rise` use `animation: none` so the reveal starts after the overlay clears.
+- The intro overlay is decorative and `aria-hidden="true"`.
+- On repeat visits, the hidden overlay markup remains in the layout but is `display: none`. It does not replay.
 
-The CV PDF was generated from `/cv` with headless Chrome print-to-PDF. The OG image was generated from a local HTML card in `/tmp/opencode/og-card.html`. If those source files are needed again, recreate them from the current design.
-
-## Current verified state
-
-- `npm run build` passes with the static `/cv` route.
-- `npm run lint` passes.
-- `npm run typecheck` passes.
-- `/`, `/about`, `/contact`, `/cv`, `/labs`, lab details, the CV PDF, the OG image, sitemap, and robots all return 200.
-- The CV PDF is one A4 page with the header included.
-- The OG image is 1200x630.
-- The mobile menu closes on navigation, Escape, and link click, and releases body scroll.
-- No content is hidden behind scroll-triggered opacity.
-
-## Copy and design rules for revision 2
-
-These rules apply to all new or edited site copy, metadata, and CV content.
+## Copy and design rules
 
 - No em dashes. Use periods, commas, or colons.
 - Do not state a lab count anywhere. No "five labs", "5 documented labs", "all five labs", or equivalent. Use "labs", "selected labs", or "the lab archive".
-- Do not count devices, VLANs, or other items as a headline metric.
+- Do not count devices, VLANs, or other items as a headline metric. Functional filter counts in `LabsExplorer` are the only exception.
 - Avoid AI-sounding constructions:
   - "not just a certificate"
   - "proof of work"
@@ -140,17 +219,37 @@ These rules apply to all new or edited site copy, metadata, and CV content.
   - "X, Y, and Z" triads used as slogans
 - Prefer short, plain, specific sentences. A hiring manager should understand each line on first read.
 - Keep one availability mention per page where possible. The header nav should not repeat it.
-- Avoid repeating the same fact in the hero pill, hero copy, photo overlay, and footer.
+- Avoid repeating the same fact in the hero copy, portrait overlay, and footer.
 - Keep the blue accent. Do not add new accent colors beyond the existing blue, cyan, and emerald.
 - Preserve reduced-motion support for any new animation.
+
+## Lab content sync note
+
+The copies under `content/labs/` were edited to remove em dashes from rendered README and topology copy. The source archive at `/home/yel/Documents/networking-labs-portfolio` was not touched. Any future sync from that archive must reapply the punctuation and copy rules, or the em dashes will return.
+
+## Commands and verification
+
+```bash
+npm run dev
+npm run build
+npm run lint
+npm run typecheck
+```
+
+The CV PDF is generated from `/cv` with headless Chrome print-to-PDF. The OG image is generated from a local 1200x630 HTML card. The previous temp assets were in `/tmp/opencode`, which was cleared when the environment restarted. Recreate the card from the current design if it needs another edit.
 
 ## Pending external items
 
 - Final professional headshot.
 - GitHub repository creation and push.
 - Vercel deployment.
-- Optional copy edit on availability timing.
+- Final mobile visual review after the last tweaks.
+- Revision 2 commit.
 
-## Next revision
+## Next move
 
-See `docs/revision-2-brief.md` for the full pending change list and acceptance criteria.
+1. Restart the dev server.
+2. Take final Home desktop and mobile screenshots, especially the hero meta row and intro.
+3. Review the `/labs` filter count decision.
+4. Commit revision 2 as one clean commit.
+5. Leave the final portrait and deployment for when those assets are ready.
