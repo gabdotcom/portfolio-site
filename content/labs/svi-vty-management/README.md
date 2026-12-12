@@ -29,7 +29,7 @@ Configured in-band management on two Cisco switches so they can be administered 
 Multi-switch topology mapping access ports, inter-switch trunks, management SVIs, and IP subnets.
 
 ## Real-World Context
-In a real enterprise, network equipment is housed in secured wiring closets across multiple floors or buildings. Engineers do not use a physical console cable for routine tasks. Instead, each switch is assigned a management IP address on an SVI and accessed remotely through VTY lines — this is called **in-band management** because management traffic travels over the production network. (Out-of-band management uses the console or AUX port instead.)
+In a real enterprise, network equipment is housed in secured wiring closets across multiple floors or buildings. Engineers do not use a physical console cable for routine tasks. Instead, each switch is assigned a management IP address on an SVI and accessed remotely through VTY lines. This is called **in-band management** because management traffic travels over the production network. (Out-of-band management uses the console or AUX port instead.)
 
 In this lab, VLAN 10 serves as the management VLAN: both switch SVIs sit in VLAN 10, and `ip default-gateway` points them at the router so they can be reached from other subnets. VTY lines 0–4 provide remote Telnet access to the switches.
 

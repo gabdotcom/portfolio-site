@@ -11,24 +11,9 @@ export type ProfileEntry = {
 
 export const experienceEntries: ProfileEntry[] = [
   {
-    role: "IT Intern / Systems Analyst",
-    org: "Department of Education · Regional Office V",
-    period: "Feb 2026 – May 2026",
-    location: "Legazpi City, Albay",
-    kind: "work",
-    summary:
-      "Worked with regional staff on a paperless transition for HR workflows and applicant evaluation.",
-    bullets: [
-      "Audited manual workflows and gathered technical requirements for a paperless system transition.",
-      "Designed SQL tables and ranking logic for applicant evaluation, including validation rules and access constraints.",
-      "Debugged execution issues during stakeholder reviews and documented fixes for the team.",
-    ],
-    tags: ["SQL", "Systems analysis", "Requirements", "Debugging"],
-  },
-  {
     role: "Full-Stack Developer · Capstone",
     org: "Barangay E-Serve",
-    period: "Jun 2025 – Mar 2026",
+    period: "Jun 2025 - Mar 2026",
     location: "Legazpi City, Albay",
     kind: "project",
     summary:
@@ -41,16 +26,31 @@ export const experienceEntries: ProfileEntry[] = [
     tags: ["Full-stack", "SQL", "Scheduling", "Analytics", "UX"],
   },
   {
-    role: "Independent Network Lab Practice",
+    role: "Full-Stack Developer · IT Intern",
+    org: "Department of Education · Regional Office V",
+    period: "Feb 2026 - May 2026",
+    location: "Legazpi City, Albay",
+    kind: "work",
+    summary:
+      "Built and debugged internal tools for a paperless HR workflow and applicant evaluation.",
+    bullets: [
+      "Built the paperless workflow screens and SQL tables used for applicant evaluation.",
+      "Added validation rules and access constraints for applicant records.",
+      "Debugged execution issues during stakeholder reviews and documented fixes for the team.",
+    ],
+    tags: ["Full-stack", "SQL", "Requirements", "Debugging"],
+  },
+  {
+    role: "Independent Network Study",
     org: "Cisco Packet Tracer · Public lab archive",
-    period: "2025 – present",
+    period: "Oct 2026 - present",
     location: "Remote",
     kind: "practice",
     summary:
-      "Five documented labs with topologies, configurations, verification output, and failure notes.",
+      "A public archive of Packet Tracer labs with topologies, configurations, verification output, and notes on what failed.",
     bullets: [
       "Built VLAN, 802.1Q trunking, router-on-a-stick, SVI/VTY management, and SSH hardening labs.",
-      "Verified each design with show output and ping tests, then kept the failures and fixes in the write-up.",
+      "Verified each design with show output and ping tests, then documented the failures and fixes.",
     ],
     tags: ["VLANs", "802.1Q", "Inter-VLAN routing", "SSH", "Packet Tracer"],
   },
@@ -64,6 +64,25 @@ export const education = {
   details:
     "Foundations in networking, database design, systems administration, and software development.",
 };
+
+export type TimelineItem =
+  | { type: "experience"; entry: ProfileEntry }
+  | { type: "education"; education: typeof education };
+
+const capstone = experienceEntries.find((entry) => entry.kind === "project");
+const internship = experienceEntries.find((entry) => entry.kind === "work");
+const practice = experienceEntries.find((entry) => entry.kind === "practice");
+
+if (!capstone || !internship || !practice) {
+  throw new Error("Experience timeline is missing an entry.");
+}
+
+export const timeline: TimelineItem[] = [
+  { type: "experience", entry: capstone },
+  { type: "experience", entry: internship },
+  { type: "education", education },
+  { type: "experience", entry: practice },
+];
 
 export const skillLines = [
   {
@@ -89,5 +108,5 @@ export const skillLines = [
 ];
 
 export const certifications = [
-  "CCNA 200-301 — in progress (target early 2027)",
+  "CCNA 200-301 in progress (target early 2027)",
 ];

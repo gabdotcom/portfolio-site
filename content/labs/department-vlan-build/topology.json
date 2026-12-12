@@ -84,7 +84,7 @@
     },
     {
       "title": "Cross-VLAN traffic is blocked",
-      "detail": "HR-PC1 pings SALES-PC1. The switch has no route between VLAN 10 and VLAN 20, so the frame is not forwarded across the VLAN boundary. This failure is the proof the design works.",
+      "detail": "HR-PC1 pings SALES-PC1. The switch has no route between VLAN 10 and VLAN 20, so the frame is not forwarded across the VLAN boundary. This failure confirms the VLAN boundary works.",
       "activeNodes": ["hr1", "sw", "sales1"],
       "activeLinks": ["hr1-sw"],
       "blockedLinks": ["sales1-sw"],
@@ -94,7 +94,7 @@
     },
     {
       "title": "The VLAN plan",
-      "detail": "Two VLANs isolate the departments at Layer 2. To route between them, the next step is a router or Layer 3 switch — that is exactly what the Router-on-a-Stick lab adds.",
+      "detail": "Two VLANs isolate the departments at Layer 2. To route between them, the next step is a router or Layer 3 switch. The Router-on-a-Stick lab adds exactly that.",
       "activeNodes": ["hr1", "hr2", "sales1", "sales2", "sw"],
       "activeLinks": ["hr1-sw", "hr2-sw", "sales1-sw", "sales2-sw"],
       "tone": "accent",

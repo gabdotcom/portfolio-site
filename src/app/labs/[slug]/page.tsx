@@ -69,7 +69,7 @@ export async function generateMetadata({
           url: "/og.png",
           width: 1200,
           height: 630,
-          alt: `${lab.meta.title} — ${site.name} / Network Portfolio`,
+          alt: `${lab.meta.title} | ${site.name} / Network Portfolio`,
         },
       ],
     },

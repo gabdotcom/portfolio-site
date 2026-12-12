@@ -107,7 +107,7 @@
     },
     {
       "title": "The first timeout is ARP",
-      "detail": "The first ICMP packet timed out while the router resolved the destination MAC address. Replies two through four succeeded. The TTL of 127 reveals one routed hop — that is how the path confirmed itself.",
+      "detail": "The first ICMP packet timed out while the router resolved the destination MAC address. Replies two through four succeeded. The TTL of 127 reveals one routed hop. That is how the path confirmed itself.",
       "activeNodes": ["sales1", "sw", "rtr", "eng1"],
       "activeLinks": ["sales1-sw", "rtr-sw", "eng1-sw"],
       "tone": "accent",

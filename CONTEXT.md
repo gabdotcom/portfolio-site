@@ -2,9 +2,9 @@
 
 Last updated: 2026-12-10
 Repository: `/home/yel/Documents/portfolio-site`
-Base commit: `9b30852` - Add project context and revision 2 brief
-Working tree: revision 2 implemented but not committed yet
-Dev server: not running at this checkpoint. Start with `npm run dev`.
+Base commit: `715377f` - Update revision 2 checkpoint
+Working tree: revision 2 implemented and the graduation portrait swapped in, not committed yet
+Dev server: running at `http://localhost:3000`
 Stack: Next.js 16.5.1 (Turbopack, Cache Components), React 19.3.1, Tailwind CSS 4, Motion, React Flow, MDX
 
 ## What this is
@@ -18,7 +18,7 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
 - Never modify `/home/yel/Documents/networking-labs-portfolio`. It is the clean source archive and must stay untouched on `main`.
 - Keep the dark neon/cyber direction, blue accent (`#38bdf8`), motion, interactive topology viewer, and walkthrough player.
 - Publish locally for now. GitHub and Vercel are deferred.
-- `public/images/gabriel-reyes.jpg` is a temporary portrait until a final headshot exists. Replacing the file should not require layout changes.
+- `public/images/gabriel-reyes-graduation.jpg` is the current portrait. The old `public/images/gabriel-reyes.jpg` is unused. Swapping the portrait again should not require layout changes.
 - Never host the original `resume.pdf`. It is truncated, helpdesk-focused, and has bad metadata.
 - Target NOC and network operations. Do not position for helpdesk.
 - Keep changes consistent with the existing structure, naming, and visual language.
@@ -61,7 +61,7 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
 1. Opening animation
    - Full-screen link-up intro on the first visit in a browser session.
    - Three nodes, a drawing line, a traveling pulse, and a `LINK UP` status.
-   - Panels split and slide away. The hero name and content reveal after the overlay clears.
+   - Panels split and slide away onto a settled hero, with no second entrance.
    - `sessionStorage` key `gr-intro-seen` prevents replay.
    - Click, Escape, Enter, or Space skips it.
    - `prefers-reduced-motion: reduce` skips it entirely.
@@ -76,6 +76,7 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
    - Removed `Open to entry-level NOC roles` from desktop and mobile.
    - Kept Labs, Experience, About, Contact, and Download CV.
    - Removed the empty status row from the mobile menu.
+   - The brand name and mark use a plain link to `/`, so clicking either one does a full refresh back to the homepage and resets scroll to the top.
 
 4. Hero meta row
    - Removed `5 documented labs` and the Network icon.
@@ -119,6 +120,7 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
 9. Assets
    - `public/resume/gabriel-reyes-resume.pdf` regenerated from `/cv`. Verified as one A4 page.
    - `public/og.png` regenerated at 1200x630 with the one-line name, current positioning, `LINK ACTIVE / GR 2026`, and no lab count.
+   - Hero and JSON-LD now use `public/images/gabriel-reyes-graduation.jpg` (`object-position: 50% 12%`, no zoom, original color with no filter). The OG card was rerendered with the same portrait. Verified at desktop and 390px widths.
 
 10. Verification
     - `npm run lint` passes.
@@ -131,16 +133,22 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
     - Reduced-motion users skip the intro and see the name immediately.
     - No hydration console errors after the `suppressHydrationWarning` fix.
     - Desktop screenshots reviewed for Home, About, Labs, Contact, CV, and the PDF.
-    - Mobile layout checked for overflow at 390px. A final visual pass of the latest mobile meta row is still pending.
+    - Mobile layout checked for overflow at 390px. Final visual pass of the mobile meta row and the graduation portrait is done.
+
+11. Motion polish
+    - The intro exit now sets `data-intro="done"` instead of removing the attribute. The hero stays settled while the panels split, with no second entrance.
+    - The 3-second failsafe only clears `data-intro="play"`, so it cannot restart the hero after a normal intro.
+    - The hero name uses a plain opacity and rise fade. The clip wipe was removed.
+    - `Reveal` tracks every wrapper with one passive scroll and resize listener. Content is visible by default, wrappers visible on load stay settled, below-the-fold wrappers arm after mount, and a wrapper re-arms once it has fully left the viewport so the fade and rise replays on the next entry in either scroll direction.
+    - Independent Network Study is now `Oct 2026 - present`. The CV PDF was regenerated and verified as one A4 page.
+    - Scroll reveal verified on Home, About, Labs, Contact, and a lab detail page at 1440px and 390px. Each wrapper animates again after scrolling down, up, and down again. No horizontal overflow and no console errors.
 
 ### Still open
 
-1. Restart the dev server and take a final desktop and mobile visual pass. The previous screenshot folder was cleared when the environment restarted, so the last small tweaks were not re-reviewed on mobile.
-2. Commit revision 2. All website changes are currently uncommitted.
-3. Replace the temporary portrait with the final headshot when it exists.
-4. Create the GitHub repository, push, and deploy to Vercel when approved.
-5. Confirm whether the functional filter count on `/labs` stays. `LabsExplorer` currently shows `5 LABS SHOWN` and per-category counts. These are UI counts, not marketing claims. Decision so far: keep them.
-6. Optional editorial read-through. The broad AI-sounding copy pass is done, but a final human read is still worth doing.
+1. Commit revision 2 after Gabriel's visual approval. All website changes are currently uncommitted.
+2. Create the GitHub repository, push, and deploy to Vercel when approved.
+3. Confirm whether the functional filter count on `/labs` stays. `LabsExplorer` currently shows `5 LABS SHOWN` and per-category counts. These are UI counts, not marketing claims. Decision so far: keep them.
+4. Optional editorial read-through. The broad AI-sounding copy pass is done, but a final human read is still worth doing.
 
 ## Homepage order
 
@@ -160,7 +168,7 @@ Current order in `src/lib/profile.ts`:
 1. Full-Stack Developer - Capstone, Barangay E-Serve, Jun 2025 to Mar 2026
 2. Full-Stack Developer - IT Intern, Department of Education Regional Office V, Feb 2026 to May 2026
 3. BS Information Technology, Divine Word College of Legazpi, graduated June 2026
-4. Independent Network Study, Cisco Packet Tracer public archive, 2025 to present
+4. Independent Network Study, Cisco Packet Tracer public archive, Oct 2026 to present
 
 The `timeline` export inserts education between the internship and independent study for Home and About.
 
@@ -176,7 +184,7 @@ The `timeline` export inserts education between the internship and independent s
 | `src/components/home-sections.tsx` | Featured labs, experience timeline, method, tools, about preview, final CTA |
 | `src/components/site-header.tsx` | Brand, nav, CV button, mobile menu |
 | `src/components/site-footer.tsx` | Footer navigation and contact links |
-| `src/components/reveal.tsx` | Visibility wrapper. Content is always visible. |
+| `src/components/reveal.tsx` | Repeatable scroll-reveal wrapper. Content is always visible without JS. |
 | `src/app/cv/page.tsx` | Print-ready CV page |
 | `src/app/about/page.tsx` | About page |
 | `src/app/contact/page.tsx` | Contact page |
@@ -192,9 +200,9 @@ The `timeline` export inserts education between the internship and independent s
 ## Opening intro behavior
 
 - The inline `beforeInteractive` script sets `document.documentElement.dataset.intro = "play"` when the session key is absent and reduced motion is not requested.
-- The same script sets a 3-second timeout that removes the attribute as a failsafe.
-- `LinkUpIntro` plays for 1050ms, then exits over 560ms and removes the attribute.
-- While `html[data-intro="play"]` is present, `.hero-name` and `.hero-rise` use `animation: none` so the reveal starts after the overlay clears.
+- The same script sets a 3-second timeout that clears `data-intro` only while it is still `play`, as a failsafe.
+- `LinkUpIntro` plays for 1050ms, then exits over 560ms and sets `data-intro="done"`.
+- While any `data-intro` value is present, `.hero-name` and `.hero-rise` use `animation: none` so the intro reveals a settled hero.
 - The intro overlay is decorative and `aria-hidden="true"`.
 - On repeat visits, the hidden overlay markup remains in the layout but is `display: none`. It does not replay.
 
@@ -236,20 +244,16 @@ npm run lint
 npm run typecheck
 ```
 
-The CV PDF is generated from `/cv` with headless Chrome print-to-PDF. The OG image is generated from a local 1200x630 HTML card. The previous temp assets were in `/tmp/opencode`, which was cleared when the environment restarted. Recreate the card from the current design if it needs another edit.
+The CV PDF is generated from `/cv` with headless Chrome print-to-PDF. The OG image is generated from a local 1200x630 HTML card. The current card source and assets live in `/tmp/opencode/og-card.html` and `/tmp/opencode/og-assets/`. If that temp folder is cleared, recreate the card from the current design.
 
 ## Pending external items
 
-- Final professional headshot.
 - GitHub repository creation and push.
 - Vercel deployment.
-- Final mobile visual review after the last tweaks.
-- Revision 2 commit.
+- Revision 2 commit after Gabriel's approval.
 
 ## Next move
 
-1. Restart the dev server.
-2. Take final Home desktop and mobile screenshots, especially the hero meta row and intro.
-3. Review the `/labs` filter count decision.
-4. Commit revision 2 as one clean commit.
-5. Leave the final portrait and deployment for when those assets are ready.
+1. Gabriel reviews the site at `http://localhost:3000`.
+2. After approval, commit revision 2 as one clean commit.
+3. Leave GitHub and Vercel for when deployment is approved.

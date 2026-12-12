@@ -29,7 +29,7 @@ Configured encrypted SSH remote management on two Cisco switches, replacing inse
 Multi-switch topology mapping access ports, inter-switch trunks, management SVIs, and IP subnets.
 
 ## Real-World Context
-Telnet sends every keystroke — including usernames and passwords — in cleartext. Anyone who can capture traffic on the path can read the whole session. SSH encrypts the session and authenticates both ends, which is why production networks disable Telnet and standardize on SSH.
+Telnet sends every keystroke, including usernames and passwords, in cleartext. Anyone who can capture traffic on the path can read the whole session. SSH encrypts the session and authenticates both ends, which is why production networks disable Telnet and standardize on SSH.
 
 This lab recreates the management SVIs and VTY lines from Lab 04, but changes the authentication model: instead of a single shared line password, VTY lines authenticate against a local user database, and only SSHv2 is accepted. The RSA key pair generated on each switch enables the encrypted session.
 

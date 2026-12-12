@@ -186,7 +186,7 @@
     },
     {
       "title": "An unused port is not a trunk",
-      "detail": "Gig0/2 on SUB-SW appears in VLAN 1 in the VLAN table because only Gig0/1 was configured as the trunk. That is expected — not a fault. Reading the table carefully is the lesson.",
+      "detail": "Gig0/2 on SUB-SW appears in VLAN 1 in the VLAN table because only Gig0/1 was configured as the trunk. That is expected and not a fault. Reading the table carefully is the lesson.",
       "activeNodes": ["sub"],
       "activeLinks": [],
       "tone": "accent",

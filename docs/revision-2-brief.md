@@ -1,6 +1,6 @@
 # Revision 2 Brief
 
-Status: implemented in the working tree. Pending final mobile visual check, review, and commit.
+Status: implemented in the working tree. Pending review and commit.
 Requested: 2026-12-09
 Implemented: 2026-12-10
 
@@ -23,15 +23,17 @@ Done in the working tree:
 - [x] AI-sounding headings and lines rewritten. Contact message template kept.
 - [x] Experience order is capstone, internship, graduation, independent study on Home and About.
 - [x] Internship title is `Full-Stack Developer · IT Intern`.
-- [x] CV PDF regenerated as one A4 page. OG image regenerated at 1200x630.
+- [x] CV PDF regenerated as one A4 page. OG image regenerated at 1200x630 with the graduation portrait.
 - [x] `npm run lint`, `npm run typecheck`, and `npm run build` pass.
 - [x] No horizontal overflow at 1440px and 390px. Mobile menu and reduced-motion behavior checked.
+- [x] Graduation portrait replaces the temporary headshot. Original color, no filter.
+- [x] Independent Network Study period set to `Oct 2026 - present` across Home, About, and the CV PDF.
+- [x] Intro handoff keeps the hero settled after the overlay clears. The refresh entrance uses an opacity and rise fade, with no clip wipe.
+- [x] Repeatable scroll reveal added for section content, with a visible-by-default fallback, fast-scroll catch-up, reduced-motion support, and a reset each time a wrapper fully leaves the viewport.
 
 Still open:
 
-- [ ] Final mobile visual pass after the last tweaks. The previous screenshot folder was cleared when the environment restarted.
 - [ ] Commit revision 2.
-- [ ] Replace the temporary portrait.
 - [ ] GitHub/Vercel deployment, deferred by request.
 - [ ] Confirm whether functional `LabsExplorer` filter counts stay.
 
@@ -46,7 +48,8 @@ Recommended implementation:
 - A short full-screen "link-up" intro on the first visit in a browser session, about 1.2 to 1.5 seconds.
 - Three network nodes draw a line from left to right. A pulse travels across the line and lands on each node. A small mono label reads `LINK UP`.
 - The overlay splits into horizontal panels and slides away.
-- The hero name reveals with a clip or mask, followed by the portrait and supporting copy in a short stagger.
+- The overlay splits into horizontal panels and slides away to reveal the hero already settled, with no second entrance.
+- On repeat visits, the hero uses a short opacity and rise fade. No clip wipe.
 - Store `gr-intro-seen` in `sessionStorage` so it does not replay on every route or refresh.
 - Skip the intro for `prefers-reduced-motion: reduce`, and provide a click or key skip.
 - Keep it decorative only. Do not block screen readers or delay access to content for more than 1.5 seconds.
@@ -55,7 +58,7 @@ Alternative if an overlay feels too heavy:
 
 - No overlay. Keep the entrance inside the hero: the name is revealed by a moving mask, a thin scan line sweeps across the portrait, and the topology line draws behind the text. Less risk, still more interesting than a fade.
 
-Open decision: overlay intro or hero-only reveal?
+Resolved: overlay intro. The hero stays settled after the panels clear. A subtle scroll reveal handles section entrances.
 
 ## 2. Hero name
 
@@ -172,7 +175,7 @@ New order on the homepage experience timeline:
 1. Full-Stack Developer - Capstone, Barangay E-Serve, Jun 2025 to Mar 2026
 2. Full-Stack Developer - IT Intern, Department of Education Regional Office V, Feb 2026 to May 2026
 3. BS Information Technology, Divine Word College of Legazpi, graduated June 2026
-4. Independent Network Study, Cisco Packet Tracer public archive, 2026 to present
+4. Independent Network Study, Cisco Packet Tracer public archive, Oct 2026 to present
 
 Details:
 
@@ -257,3 +260,5 @@ After the changes:
 6. Experience order: capstone, internship, graduation, independent study. Implemented.
 7. Internship title: `Full-Stack Developer · IT Intern`. Implemented.
 8. Functional filter counts on `/labs`: keep for now, pending confirmation.
+9. Portrait: graduation photo, original color with no filter. Implemented.
+10. Scroll motion: subtle fade and rise with a shared observer plus scroll fallback. Content is visible without JS. Implemented.

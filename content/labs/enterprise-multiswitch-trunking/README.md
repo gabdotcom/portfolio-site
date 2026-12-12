@@ -183,7 +183,7 @@ VLAN Name                             Status    Ports
 1004 fddinet-default                  active
 1005 trnet-default                    active
 ```
-Remote access ports match the same VLAN plan. Gig0/2 appears in VLAN 1 because it is an unused port left in the default VLAN — only Gig0/1 is configured as the trunk.
+Remote access ports match the same VLAN plan. Gig0/2 appears in VLAN 1 because it is an unused port left in the default VLAN; only Gig0/1 is configured as the trunk.
 
 ### 5. Intra-VLAN Cross-Switch Communication (VLAN 10)
 Pinged from PC0 (MAIN-SW) to PC4 (SUB-SW):

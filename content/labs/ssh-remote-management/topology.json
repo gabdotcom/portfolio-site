@@ -168,7 +168,7 @@
     },
     {
       "title": "Telnet is refused",
-      "detail": "The VTY lines now run login local and accept SSH only. A Telnet attempt is rejected by the switch itself — the path is reachable, but the management protocol is not allowed.",
+      "detail": "The VTY lines now run login local and accept SSH only. A Telnet attempt is rejected by the switch itself. The path is reachable, but the management protocol is not allowed.",
       "activeNodes": ["pc0", "main", "sub"],
       "activeLinks": ["pc0-main", "main-sub"],
       "blockedNodes": ["sub"],

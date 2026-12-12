@@ -25,7 +25,7 @@ export default function NotFound() {
               Request timed out.
             </h1>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
-              The path you asked for does not exist — or the next hop was never
+              The path you asked for does not exist, or the next hop was never
               configured. Either way, this is a documented failure, not a
               mystery.
             </p>

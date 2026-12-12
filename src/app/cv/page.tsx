@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "CV",
   description:
-    "Gabriel Cano Reyes — entry-level NOC and network operations CV. BSIT graduate, five documented Cisco Packet Tracer labs, CCNA 200-301 in progress.",
+    "Entry-level NOC and network operations CV for Gabriel Cano Reyes. BSIT graduate, Cisco Packet Tracer labs, CCNA 200-301 in progress.",
   alternates: {
     canonical: "/cv",
   },
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     url: "/cv",
     title: `CV · ${site.fullName}`,
     description:
-      "Entry-level NOC and network operations CV — BSIT graduate, documented Packet Tracer labs, CCNA 200-301 in progress.",
+      "Entry-level NOC and network operations CV. BSIT graduate, Packet Tracer labs, CCNA 200-301 in progress.",
     images: [
       {
         url: "/og.png",
@@ -118,9 +118,9 @@ export default function CvPage() {
             <section>
               <h2 className="cv-section-title">Professional Summary</h2>
               <p className="mt-2 text-[12.5px] leading-[1.55] text-[#334155]">
-                BSIT graduate (June 2026) with hands-on experience in systems
-                analysis, SQL database design, and full-stack development.
-                Documented five Cisco Packet Tracer labs covering VLANs, 802.1Q
+                BSIT graduate (June 2026) with hands-on experience in full-stack
+                development, SQL database design, and internal tools. Built a
+                public Cisco Packet Tracer lab archive covering VLANs, 802.1Q
                 trunking, inter-VLAN routing, SVI/VTY management, and SSH
                 hardening. CCNA 200-301 in progress. Seeking an entry-level NOC
                 or network operations role where fundamentals and documentation
@@ -226,7 +226,7 @@ export default function CvPage() {
             </section>
 
             <section className="mt-4">
-              <h2 className="cv-section-title">Selected Labs</h2>
+              <h2 className="cv-section-title">Lab Topics</h2>
               <ul className="mt-2 space-y-1.5">
                 {[
                   "Enterprise Multi-Switch Trunking",

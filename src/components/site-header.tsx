@@ -61,10 +61,13 @@ export function SiteHeader() {
     <header className="site-header sticky top-0 z-50 border-b border-white/[0.06] bg-[#05090e]/88 backdrop-blur-xl">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/55 to-transparent" />
       <div className="mx-auto flex h-[72px] w-full max-w-[1240px] items-center justify-between px-5 sm:px-8">
-        <Link
+        {/* A plain anchor is intentional: the brand does a full refresh and
+            always lands on the homepage, not the current route. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a
           href="/"
           className="group flex items-center gap-3"
-          aria-label={`${site.name} — home`}
+          aria-label={`${site.name} | home`}
           onClick={() => setOpen(false)}
         >
           <BrandMark className="transition-transform duration-300 group-hover:-translate-y-0.5" />
@@ -76,7 +79,7 @@ export function SiteHeader() {
               Network portfolio
             </span>
           </span>
-        </Link>
+        </a>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
           {site.nav.map((item) => (
@@ -99,10 +102,6 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">
-          <span className="hidden items-center gap-2 font-mono text-[8px] uppercase tracking-[0.14em] text-slate-500 lg:flex">
-            <span className="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]" />
-            {site.status}
-          </span>
           <ButtonLink
             href={site.resumeUrl}
             download
@@ -172,11 +171,7 @@ export function SiteHeader() {
             </ButtonLink>
           </div>
 
-          <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-4">
-            <span className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-slate-500">
-              <span className="size-1.5 rounded-full bg-emerald-400" />
-              {site.status}
-            </span>
+          <div className="mt-4 flex items-center justify-end border-t border-white/[0.06] pt-4">
             <span className="flex items-center gap-3">
               <a
                 href={site.linkedin}

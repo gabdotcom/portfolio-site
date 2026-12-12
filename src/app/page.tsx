@@ -24,7 +24,7 @@ export default function HomePage() {
     email: `mailto:${site.email}`,
     telephone: site.phone,
     url: site.url,
-    image: `${site.url}/images/gabriel-reyes.jpg`,
+    image: `${site.url}/images/gabriel-reyes-graduation.jpg`,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Makati City",
@@ -53,9 +53,7 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
-      <Hero
-        labs={featuredLabs.map(({ meta, topology }) => ({ meta, topology }))}
-      />
+      <Hero />
       <FeaturedLabs
         labs={featuredLabs.map(({ meta, topology }) => ({ meta, topology }))}
       />

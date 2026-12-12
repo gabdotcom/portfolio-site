@@ -18,7 +18,6 @@ import { ButtonLink } from "@/components/button-link";
 import { CopyEmail } from "@/components/copy-email";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
-import { StatusPill } from "@/components/status-pill";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -100,8 +99,8 @@ const roleCards = [
   },
   {
     icon: FileText,
-    title: "Handover",
-    body: "How the docs are structured, what to add next, or how I can help a team document better.",
+    title: "Documentation",
+    body: "Handover notes, documentation feedback, or suggestions for the lab archive.",
   },
 ];
 
@@ -120,19 +119,14 @@ export default function ContactPage() {
               <span className="text-slate-400">Contact</span>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-2">
-              <StatusPill>{site.status}</StatusPill>
-              <StatusPill tone="accent">{site.study}</StatusPill>
-            </div>
-
             <Reveal>
-              <h1 className="mt-5 max-w-2xl text-balance font-display text-4xl font-semibold tracking-[-0.045em] text-slate-100 sm:text-5xl lg:text-[3.6rem]">
+              <h1 className="mt-7 max-w-2xl text-balance font-display text-4xl font-semibold tracking-[-0.045em] text-slate-100 sm:text-5xl lg:text-[3.6rem]">
                 Let&apos;s talk{" "}
                 <span className="text-sky-400">networks.</span>
               </h1>
               <p className="mt-5 max-w-xl text-pretty text-sm leading-relaxed text-slate-400 sm:text-base">
                 I&apos;m open to entry-level NOC and network operations roles in
-                Metro Manila, happy to walk through any lab, and always up for
+                Metro Manila. Happy to walk through any lab, and always up for
                 feedback from people who do this work every day.
               </p>
             </Reveal>
@@ -282,8 +276,8 @@ export default function ContactPage() {
                   Response time
                 </div>
                 <p className="mt-2 text-[12px] leading-relaxed text-slate-400">
-                  Best effort — usually within a couple of days. If it is
-                  urgent, put the deadline in the subject line.
+                  Best effort. Usually within a couple of days. If it is urgent,
+                  put the deadline in the subject line.
                 </p>
               </div>
 
@@ -313,15 +307,14 @@ export default function ContactPage() {
               <div>
                 <div className="flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.24em] text-sky-300/80">
                   <span className="h-px w-6 bg-sky-400/40" />
-                  or start with the evidence
+                  or start with the labs
                 </div>
                 <h2 className="mt-4 max-w-2xl text-balance font-display text-3xl font-semibold tracking-[-0.035em] text-slate-100 sm:text-4xl">
-                  The labs are the fastest way to see how I work.
+                  See how I work in the lab archive.
                 </h2>
                 <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-400">
-                  Start with the multi-switch trunking lab if you want the
-                  widest view, or the SSH lab if security is the immediate
-                  focus.
+                  The multi-switch trunking lab gives the widest view. The SSH
+                  lab is the place to start if security is the focus.
                 </p>
               </div>
               <div className="flex flex-col gap-2.5 sm:flex-row lg:justify-end">

@@ -24,9 +24,8 @@ import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { LabCard } from "@/components/lab-card";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
-import { StatusPill } from "@/components/status-pill";
 import type { LabCardData } from "@/lib/lab-shared";
-import { education, experienceEntries } from "@/lib/profile";
+import { timeline } from "@/lib/profile";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -35,9 +34,9 @@ export function FeaturedLabs({ labs }: { labs: LabCardData[] }) {
     <section className="mx-auto w-full max-w-[1240px] px-5 py-20 sm:px-8 sm:py-24">
       <Reveal>
         <SectionHeading
-          eyebrow="01 / selected work"
-          title="Proof of work, not just a certificate."
-          description="Every lab has a topology, working configuration, verification output, and a write-up. Not screenshots and a vague description — the full path from design to proof."
+          eyebrow="01 / labs"
+          title="Selected labs."
+          description="Each lab includes the topology, device configs, verification output, and notes on what failed."
           action={
             <ButtonLink
               href="/labs"
@@ -52,8 +51,8 @@ export function FeaturedLabs({ labs }: { labs: LabCardData[] }) {
       </Reveal>
 
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {labs.map((lab) => (
-          <Reveal key={lab.meta.slug}>
+        {labs.map((lab, index) => (
+          <Reveal key={lab.meta.slug} delay={(index % 3) * 70}>
             <LabCard lab={lab} className="h-full" />
           </Reveal>
         ))}
@@ -78,19 +77,8 @@ export function ExperienceSection() {
         <Reveal>
           <SectionHeading
             eyebrow="02 / experience"
-            title="Real work, real systems, real constraints."
-            description="A government internship, a full-stack capstone, and a public lab practice — the short version of what I've actually shipped and supported."
-            action={
-              <ButtonLink
-                href={site.resumeUrl}
-                download
-                variant="secondary"
-                size="sm"
-                icon={<Download className="size-3.5" />}
-              >
-                Download CV
-              </ButtonLink>
-            }
+            title="Experience."
+            description="A capstone, an internship, and independent network study."
           />
         </Reveal>
 
@@ -109,19 +97,6 @@ export function ExperienceSection() {
                   Open to NOC, network operations, and junior network roles in
                   Metro Manila.
                 </p>
-
-                <div className="mt-5 border-t border-white/[0.06] pt-4">
-                  <div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-slate-500">
-                    <GraduationCap className="size-3.5 text-sky-400/70" />
-                    Education
-                  </div>
-                  <p className="mt-2 text-sm font-medium text-slate-200">
-                    {education.degree}
-                  </p>
-                  <p className="mt-1 text-[12px] text-slate-500">
-                    {education.school} · {education.period}
-                  </p>
-                </div>
 
                 <div className="mt-5 flex flex-col gap-2.5 border-t border-white/[0.06] pt-4 font-mono text-[9px] uppercase tracking-[0.12em]">
                   <a
@@ -151,11 +126,6 @@ export function ExperienceSection() {
                   </a>
                 </div>
               </div>
-
-              <div className="mt-4 flex flex-wrap gap-2">
-                <StatusPill>{site.study}</StatusPill>
-                <StatusPill tone="accent">5 documented labs</StatusPill>
-              </div>
             </div>
           </Reveal>
 
@@ -163,89 +133,103 @@ export function ExperienceSection() {
             <div className="absolute bottom-3 left-[7px] top-3 w-px bg-gradient-to-b from-sky-400/50 via-white/[0.08] to-transparent" />
 
             <div className="space-y-9">
-              {experienceEntries.map((entry) => (
-                <Reveal key={`${entry.org}-${entry.role}`}>
-                  <div className="relative pl-9">
-                    <span className="absolute left-0 top-1.5 grid size-[15px] place-items-center rounded-full border border-sky-300/60 bg-[#061019]">
-                      <span className="size-1.5 rounded-full bg-sky-300 shadow-[0_0_12px_rgba(56,189,248,0.65)]" />
-                    </span>
+              {timeline.map((item) => {
+                if (item.type === "education") {
+                  const education = item.education;
 
-                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-                      <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-sky-300/80">
-                        {entry.period}
-                      </span>
-                      <span className="rounded-sm border border-white/[0.08] bg-white/[0.025] px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-slate-500">
-                        {kindLabels[entry.kind]}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.025em] text-slate-100 sm:text-2xl">
-                      {entry.role}
-                    </h3>
-                    <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[13px] text-slate-400">
-                      {entry.kind === "work" ? (
-                        <Building2 className="size-3.5 text-slate-500" />
-                      ) : entry.kind === "project" ? (
-                        <Briefcase className="size-3.5 text-slate-500" />
-                      ) : (
-                        <Network className="size-3.5 text-slate-500" />
-                      )}
-                      {entry.org}
-                      <span className="text-slate-700">·</span>
-                      <span className="text-slate-500">{entry.location}</span>
-                    </p>
-
-                    <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400">
-                      {entry.summary}
-                    </p>
-
-                    <ul className="mt-3 max-w-2xl space-y-2">
-                      {entry.bullets.map((bullet) => (
-                        <li
-                          key={bullet}
-                          className="relative pl-4 text-[13px] leading-relaxed text-slate-400 before:absolute before:left-0 before:top-[0.62em] before:size-1 before:rotate-45 before:bg-sky-400/60"
-                        >
-                          {bullet}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {entry.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-sm border border-white/[0.06] bg-white/[0.02] px-2 py-1 font-mono text-[9px] text-slate-500"
-                        >
-                          {tag}
+                  return (
+                    <Reveal key="education">
+                      <div className="relative pl-9">
+                        <span className="absolute left-0 top-1.5 grid size-[15px] place-items-center rounded-full border border-emerald-400/50 bg-[#061019]">
+                          <span className="size-1.5 rounded-full bg-emerald-400/80" />
                         </span>
-                      ))}
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
+                        <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-emerald-300/80">
+                          {education.period}
+                        </span>
+                        <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.025em] text-slate-100 sm:text-2xl">
+                          {education.degree}
+                        </h3>
+                        <p className="mt-1 flex flex-wrap items-center gap-2 text-[13px] text-slate-400">
+                          <GraduationCap className="size-3.5 text-slate-500" />
+                          {education.school}
+                          <span className="text-slate-700">·</span>
+                          <span className="text-slate-500">
+                            {education.location}
+                          </span>
+                        </p>
+                        <p className="mt-3 max-w-2xl text-[13px] leading-relaxed text-slate-400">
+                          {education.details}
+                        </p>
+                      </div>
+                    </Reveal>
+                  );
+                }
 
-              <Reveal>
-                <div className="relative pl-9">
-                  <span className="absolute left-0 top-1.5 grid size-[15px] place-items-center rounded-full border border-emerald-400/50 bg-[#061019]">
-                    <span className="size-1.5 rounded-full bg-emerald-400/80" />
-                  </span>
-                  <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-emerald-300/80">
-                    {education.period}
-                  </span>
-                  <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.025em] text-slate-100 sm:text-2xl">
-                    {education.degree}
-                  </h3>
-                  <p className="mt-1 flex items-center gap-2 text-[13px] text-slate-400">
-                    <GraduationCap className="size-3.5 text-slate-500" />
-                    {education.school}
-                    <span className="text-slate-700">·</span>
-                    <span className="text-slate-500">{education.location}</span>
-                  </p>
-                  <p className="mt-3 max-w-2xl text-[13px] leading-relaxed text-slate-400">
-                    {education.details}
-                  </p>
-                </div>
-              </Reveal>
+                const entry = item.entry;
+
+                return (
+                  <Reveal key={`${entry.org}-${entry.role}`}>
+                    <div className="relative pl-9">
+                      <span className="absolute left-0 top-1.5 grid size-[15px] place-items-center rounded-full border border-sky-300/60 bg-[#061019]">
+                        <span className="size-1.5 rounded-full bg-sky-300 shadow-[0_0_12px_rgba(56,189,248,0.65)]" />
+                      </span>
+
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                        <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-sky-300/80">
+                          {entry.period}
+                        </span>
+                        <span className="rounded-sm border border-white/[0.08] bg-white/[0.025] px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-slate-500">
+                          {kindLabels[entry.kind]}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.025em] text-slate-100 sm:text-2xl">
+                        {entry.role}
+                      </h3>
+                      <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[13px] text-slate-400">
+                        {entry.kind === "work" ? (
+                          <Building2 className="size-3.5 text-slate-500" />
+                        ) : entry.kind === "project" ? (
+                          <Briefcase className="size-3.5 text-slate-500" />
+                        ) : (
+                          <Network className="size-3.5 text-slate-500" />
+                        )}
+                        {entry.org}
+                        <span className="text-slate-700">·</span>
+                        <span className="text-slate-500">
+                          {entry.location}
+                        </span>
+                      </p>
+
+                      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400">
+                        {entry.summary}
+                      </p>
+
+                      <ul className="mt-3 max-w-2xl space-y-2">
+                        {entry.bullets.map((bullet) => (
+                          <li
+                            key={bullet}
+                            className="relative pl-4 text-[13px] leading-relaxed text-slate-400 before:absolute before:left-0 before:top-[0.62em] before:size-1 before:rotate-45 before:bg-sky-400/60"
+                          >
+                            {bullet}
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {entry.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-sm border border-white/[0.06] bg-white/[0.02] px-2 py-1 font-mono text-[9px] text-slate-500"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </Reveal>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -259,23 +243,23 @@ export function LabMethod() {
     {
       number: "01",
       icon: Hammer,
-      title: "Build it",
+      title: "Build",
       description:
-        "Theory first, then reproduce the topology in Packet Tracer: devices, addressing, VLANs, trunks, routes. No copy-paste without understanding.",
+        "Reproduce the topology in Packet Tracer: devices, addressing, VLANs, trunks, and routes. No copy-paste without understanding.",
     },
     {
       number: "02",
       icon: Bug,
-      title: "Break it on purpose",
+      title: "Test",
       description:
-        "Misconfigure a trunk. Prune the management VLAN. Watch the first ping time out. Troubleshooting is the skill interviews actually test.",
+        "Check the design with ping, TTL, trunk, VLAN, and route output. Break it on purpose when that makes the failure easier to see.",
     },
     {
       number: "03",
       icon: FileText,
-      title: "Document it",
+      title: "Document",
       description:
-        "Configs, show output, verification, and what I'd do differently. If I can't explain it in writing, I don't know it yet.",
+        "Write down the config, the verification output, and the failure. If I cannot explain it, I keep working.",
     },
   ];
 
@@ -284,14 +268,14 @@ export function LabMethod() {
       <Reveal>
         <SectionHeading
           eyebrow="03 / method"
-          title="Build it. Break it. Document it."
-          description="A lab isn't finished when the ping succeeds. It's finished when the failure is understood."
+          title="How I work."
+          description="Each lab ends with verification output and notes on what failed."
         />
       </Reveal>
 
       <div className="mt-10 grid gap-px overflow-hidden rounded-md border border-white/[0.07] bg-white/[0.07] md:grid-cols-3">
-        {steps.map((step) => (
-          <Reveal key={step.number}>
+        {steps.map((step, index) => (
+          <Reveal key={step.number} delay={index * 80}>
             <div className="group relative h-full bg-[#060d14] p-6 sm:p-8">
               <div className="flex items-start justify-between">
                 <span className="grid size-10 place-items-center rounded-sm border border-sky-400/20 bg-sky-400/[0.06] text-sky-300">
@@ -349,16 +333,16 @@ export function Toolbox() {
       <div className="mx-auto w-full max-w-[1240px] px-5 py-20 sm:px-8 sm:py-24">
         <Reveal>
           <SectionHeading
-            eyebrow="04 / toolbox"
-            title="The stack behind the work."
-            description="Cisco fundamentals first, with a systems and full-stack background doing the quiet lifting."
+            eyebrow="04 / tools"
+            title="Tools and skills."
+            description="Networking fundamentals, systems, and full-stack development."
           />
         </Reveal>
 
         <div className="mt-10 grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="grid gap-4 sm:grid-cols-2">
-            {skillGroups.map((group) => (
-              <Reveal key={group.title}>
+            {skillGroups.map((group, index) => (
+              <Reveal key={group.title} delay={index * 60}>
                 <div className="h-full rounded-md border border-white/[0.07] bg-[#071019]/70 p-5 transition-colors hover:border-sky-400/20">
                   <div className="flex items-center gap-2.5">
                     <group.icon className={cn("size-4", group.accent)} />
@@ -435,21 +419,18 @@ export function AboutPreview() {
               05 / about
             </div>
             <h2 className="mt-4 max-w-2xl text-balance font-display text-3xl font-semibold tracking-[-0.035em] text-slate-100 sm:text-4xl">
-              I like systems that can be explained, tested, and handed over
-              cleanly.
+              I document what I build.
             </h2>
             <div className="mt-5 max-w-2xl space-y-3 text-sm leading-relaxed text-slate-400 sm:text-[15px]">
               <p>
-                I started on the application side — building interfaces,
-                shipping features, and learning how much work hides behind a
-                simple request. That background still shapes how I approach
-                infrastructure.
+                I started on the application side, building interfaces and
+                learning how much work sits behind a simple request. That
+                background still shapes how I approach infrastructure.
               </p>
               <p>
-                Networking is where the pieces connect. I&rsquo;m building the
-                foundation now: CCNA topics, Packet Tracer labs, and the habit
-                of writing down what broke and why. Long term, I want to defend
-                networks from the inside.
+                Networking is where the pieces connect. I&rsquo;m studying CCNA
+                topics, building Packet Tracer labs, and writing down what broke
+                and why. Long term, I want to work in network security.
               </p>
             </div>
             <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
@@ -490,7 +471,7 @@ export function AboutPreview() {
               Long-term direction
             </p>
             <p className="mt-2 text-[13px] leading-relaxed text-slate-400">
-              Network security and infrastructure — understanding exactly how
+              Network security and infrastructure. I want to understand how
               systems are built, configured, and broken before defending them.
             </p>
           </div>
@@ -517,13 +498,10 @@ export function FinalCta() {
                 06 / contact
               </div>
               <h2 className="mt-4 max-w-2xl text-balance font-display text-3xl font-semibold tracking-[-0.035em] text-slate-100 sm:text-4xl">
-                Looking for someone who will show up, learn the network, and
-                document the fix?
+                Open to entry-level NOC roles in Metro Manila.
               </h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-400">
-                I&rsquo;m open to entry-level NOC and network operations roles in
-                Metro Manila. The CV is the short version; the labs are the
-                evidence.
+                Download the CV or review the labs.
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[9px] uppercase tracking-[0.12em] text-slate-500">
                 <span className="inline-flex items-center gap-2">

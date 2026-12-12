@@ -159,7 +159,7 @@
   "steps": [
     {
       "title": "Reach the local switch SVI",
-      "detail": "PC0 pings MAIN-SW's management SVI at 192.168.10.2. The switch answers from its own control plane, so the TTL is 255 — a locally generated reply.",
+      "detail": "PC0 pings MAIN-SW's management SVI at 192.168.10.2. The switch answers from its own control plane, so the TTL is 255, which indicates a locally generated reply.",
       "activeNodes": ["pc0", "main"],
       "activeLinks": ["pc0-main"],
       "tone": "success",
@@ -177,7 +177,7 @@
     },
     {
       "title": "Remote CLI over VTY",
-      "detail": "With the SVI reachable, PC0 opens a Telnet session to SUB-SW's VTY lines. No console cable, no trip to the wiring closet — this is in-band management.",
+      "detail": "With the SVI reachable, PC0 opens a Telnet session to SUB-SW's VTY lines. No console cable, no trip to the wiring closet. This is in-band management.",
       "activeNodes": ["pc0", "main", "sub"],
       "activeLinks": ["pc0-main", "main-sub"],
       "tone": "accent",

@@ -23,9 +23,8 @@ export function SiteFooter() {
               </span>
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-500">
-              A networking portfolio built around documented Packet Tracer labs,
-              real systems work, and the road to CCNA — with the configs, the
-              verification output, and the failures left in.
+              A networking portfolio by Gabriel Reyes. Packet Tracer labs,
+              systems work, and CCNA study.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[9px] uppercase tracking-[0.14em] text-slate-500">
               <span className="inline-flex items-center gap-2">
@@ -128,8 +127,8 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-white/[0.06] pt-6 font-mono text-[9px] uppercase tracking-[0.16em] text-slate-600 sm:flex-row sm:items-center sm:justify-between">
-          <span>© 2026 {site.fullName}. All packets accounted for.</span>
-          <span>Makati City · CCNA track · Packet Tracer</span>
+          <span>© 2026 {site.fullName}.</span>
+          <span>Makati City · Packet Tracer · CCNA study</span>
         </div>
       </div>
     </footer>

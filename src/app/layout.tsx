@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import Script from "next/script";
 import type { ReactNode } from "react";
 
+import { LinkUpIntro } from "@/components/link-up-intro";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/lib/site";
@@ -29,7 +31,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Entry-Level NOC & Network Operations`,
+    default: `${site.name} | Entry-Level NOC & Network Operations`,
     template: `%s · ${site.name} / Network Portfolio`,
   },
   description: site.description,
@@ -52,20 +54,20 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: site.url,
     siteName: `${site.name} / Network Portfolio`,
-    title: `${site.name} — Entry-Level NOC & Network Operations`,
+    title: `${site.name} | Entry-Level NOC & Network Operations`,
     description: site.description,
     images: [
       {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Gabriel Reyes — BSIT graduate building toward entry-level NOC and network operations roles",
+        alt: "Gabriel Reyes, BSIT graduate building toward entry-level NOC and network operations roles",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Entry-Level NOC & Network Operations`,
+    title: `${site.name} | Entry-Level NOC & Network Operations`,
     description: site.description,
     images: ["/og.png"],
   },
@@ -83,9 +85,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
+        <Script id="intro-check" strategy="beforeInteractive">
+          {`try{if(!sessionStorage.getItem("gr-intro-seen")&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.intro="play";setTimeout(function(){if(document.documentElement.dataset.intro==="play"){document.documentElement.removeAttribute("data-intro")}},3000);}}catch(e){}`}
+        </Script>
+
+        <LinkUpIntro />
+
         <a
           href="#main"
           className="skip-link fixed left-4 top-4 z-[100] -translate-y-24 rounded-sm border border-sky-300/40 bg-[#05090e] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-sky-300 transition-transform focus:translate-y-0"
