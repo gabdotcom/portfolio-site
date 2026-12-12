@@ -1,8 +1,10 @@
-# GAB//NET — Networking Portfolio
+# GAB//NET - Networking Portfolio
 
-A curated portfolio for Gabriel's Cisco Packet Tracer labs. Five documented labs, each with an interactive topology walkthrough, the configuration, verification output, and the original `.pkt` file.
+A curated portfolio for Gabriel Reyes, a BSIT graduate in Makati City targeting entry-level NOC and network operations roles. The site presents Cisco Packet Tracer labs with topology walkthroughs, configurations, verification output, and the original `.pkt` files.
 
-This site is the **curated front door**. The raw evidence — READMEs, configs, Packet Tracer saves, and commit history — lives in the separate [networking-labs-portfolio](https://github.com/gabdotcom/networking-labs-portfolio) archive.
+Live site: [gabriel-reyes.vercel.app](https://gabriel-reyes.vercel.app)
+
+This site is the curated front door. The raw evidence, including READMEs, configs, Packet Tracer saves, and commit history, lives in the separate [networking-labs-portfolio](https://github.com/gabdotcom/networking-labs-portfolio) archive.
 
 ## Stack
 
@@ -11,6 +13,7 @@ This site is the **curated front door**. The raw evidence — READMEs, configs, 
 - **Motion** for page and interface animation
 - **React Flow** (`@xyflow/react`) for the interactive topology viewer
 - **MDX** (`next-mdx-remote`) + **Zod** for the lab write-ups and content validation
+- **PDFKit** for the downloadable ATS resume
 
 ## Running locally
 
@@ -21,9 +24,12 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Useful scripts:
+Open [http://localhost:3000](http://localhost:3000).
+
+Useful scripts:
 
 ```bash
+npm run resume      # regenerate the ATS PDF from content/resume/ats.json
 npm run typecheck   # tsc --noEmit
 npm run lint        # eslint
 npm run build       # production build
@@ -33,43 +39,55 @@ npm run start       # serve the production build
 ## Project structure
 
 ```text
-content/labs/<slug>/      Lab content: lab.json, topology.json, README.md
-public/labs/<slug>/       Lab artifacts: topology.png, configs, .pkt
-src/app/                  Routes: /, /labs, /labs/[slug], /about, /contact
-src/components/           UI, MDX renderer, React Flow viewer and nodes
-src/components/topology/  Interactive topology viewer, device nodes, edges
-src/lib/labs.ts           Server-only loader, Zod schemas, adjacent-lab logic
-src/lib/lab-shared.ts     Client-safe lab types and category styles
-src/lib/site.ts           Identity, contact links, navigation, canonical URL
+content/labs/<slug>/       Lab content: lab.json, topology.json, README.md
+content/resume/ats.json    Source content for the ATS resume PDF
+public/labs/<slug>/        Lab artifacts: topology.png, configs, .pkt
+public/resume/             Generated ATS PDF served at /resume/gabriel-reyes-resume.pdf
+scripts/generate-resume.mjs PDFKit generator for the one-page ATS resume
+src/app/                   Routes: /, /labs, /labs/[slug], /about, /contact, /cv, /cv/target
+src/components/            UI, MDX renderer, React Flow viewer and nodes
+src/components/topology/   Interactive topology viewer, device nodes, edges
+src/lib/labs.ts            Server-only loader, Zod schemas, adjacent-lab logic
+src/lib/lab-shared.ts      Client-safe lab types and category styles
+src/lib/profile.ts         Experience, education, skills, certifications, timeline
+src/lib/career.ts          2027 target resume, planned projects, roadmap
+src/lib/site.ts            Identity, contact links, navigation, canonical URL
 ```
 
 ## Content model
 
 Every lab is a folder in `content/labs/<slug>/` with three files:
 
-- **`lab.json`** — title, slug, category, difficulty, summary, date, tools, tags, `featured` flag, and the source folder in the GitHub archive.
-- **`topology.json`** — devices, links, step-by-step walkthrough text, active/blocked paths, verification CLI output, and device facts for the inspector.
-- **`README.md`** — the full write-up. It is rendered as MDX, so GFM tables, code blocks, and images all work.
+- **`lab.json`** - title, slug, category, difficulty, summary, date, tools, tags, `featured` flag, and the source folder in the GitHub archive.
+- **`topology.json`** - devices, links, step-by-step walkthrough text, active/blocked paths, verification CLI output, and device facts for the inspector.
+- **`README.md`** - the full write-up. It is rendered as MDX, so GFM tables, code blocks, and images all work.
 
 The loader in `src/lib/labs.ts` validates each lab with Zod at build time. Adding a new lab is a content operation: create the three files, copy the assets into `public/labs/<slug>/`, and the listing, filters, sitemap, homepage (if `featured` is true), and routes pick it up automatically.
 
-## Environment
+## Resume
 
-The only optional variable is the canonical origin:
+The downloadable resume is built for ATS parsing, not for visual design:
 
-```bash
-NEXT_PUBLIC_SITE_URL=https://your-domain.com
-```
+- One A4 page, single column, black text on white.
+- Standard fonts and headings, no photo, icons, tables, columns, or text boxes.
+- Generated from `content/resume/ats.json` with `npm run resume`.
+- The PDF is text-only and should be checked with `pdfinfo` and `pdftotext`.
 
-It is used for metadata, Open Graph URLs, JSON-LD, `sitemap.xml`, and `robots.txt`. On Vercel it falls back to the automatically provided production deployment URL, so the site works without configuration; set it when a custom domain is attached.
+The `/cv` page is the visual web version for humans. It has the ATS PDF download and links to `/cv/target`.
 
-## Deploying
+`/cv/target` is a 2027 planning draft. It shows the CCNA target and the projects Gabriel plans to build. It is marked as planned, not completed, and is excluded from search engines with `noindex, nofollow`. Do not treat it as a current resume.
 
-The app is a standard Next.js project and can be imported into Vercel with no extra configuration. Build command `npm run build`, output handled automatically. For a custom domain later, add it in Vercel and update `NEXT_PUBLIC_SITE_URL`.
+## Deployment
+
+The repository is connected to Vercel. Pushes to `main` deploy to production. Other branches get preview URLs, so larger changes can be tested on a phone before merging.
+
+No environment variables are required. The site falls back to Vercel's production URL for metadata, Open Graph, the sitemap, and `robots.txt`. Set `NEXT_PUBLIC_SITE_URL` only when a custom domain is attached.
+
+The lab archive is a separate public repository. Keep `/home/yel/Documents/networking-labs-portfolio` untouched as the clean source archive.
 
 ## Notes
 
 - Packet Tracer labs are original practice artifacts. This site is not affiliated with Cisco.
 - The topology viewer is built with React Flow and keeps its attribution visible.
-- The resume and LinkedIn actions in `src/lib/site.ts` are conditional placeholders until those assets are available.
-- Social previews use the static card at `public/og.png` (1200×630).
+- The ATS PDF is generated locally and committed. The old headless Chrome print-to-PDF process is retired.
+- Social previews use the static card at `public/og.png` (1200x630).

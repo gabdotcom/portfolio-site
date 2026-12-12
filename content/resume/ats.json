@@ -1,0 +1,112 @@
+{
+  "name": "GABRIEL CANO REYES",
+  "title": "ENTRY-LEVEL NOC / NETWORK OPERATIONS",
+  "contact": {
+    "line1": [
+      "Makati City, Philippines",
+      "+63 962 530 1194",
+      "gabreyes.tech@gmail.com"
+    ],
+    "links": [
+      {
+        "label": "linkedin.com/in/gabriel-reyes-a7643a41a",
+        "url": "https://www.linkedin.com/in/gabriel-reyes-a7643a41a/"
+      },
+      {
+        "label": "github.com/gabdotcom",
+        "url": "https://github.com/gabdotcom"
+      },
+      {
+        "label": "gabriel-reyes.vercel.app",
+        "url": "https://gabriel-reyes.vercel.app/"
+      }
+    ]
+  },
+  "summary": "BSIT graduate (June 2026) with hands-on Cisco Packet Tracer experience in VLANs, 802.1Q trunking, inter-VLAN routing, SVI and VTY management, and SSH hardening. Maintain a public lab archive with topologies, configurations, verification output, and documented fixes. CCNA 200-301 in progress (target early 2027). Seeking an entry-level NOC or network operations role. Open to shifting and night schedules.",
+  "certifications": [
+    "CCNA 200-301, Cisco - In progress (target early 2027)"
+  ],
+  "skills": [
+    {
+      "label": "Networking",
+      "value": "TCP/IP, subnetting, VLANs, 802.1Q trunking, router-on-a-stick, SVI/VTY, SSH, ACLs, DHCP, DNS, Cisco IOS, Cisco Packet Tracer"
+    },
+    {
+      "label": "Troubleshooting",
+      "value": "ping, traceroute, show commands, connectivity verification, root-cause analysis, documentation"
+    },
+    {
+      "label": "Systems",
+      "value": "Fedora Linux (CLI), Windows 10/11, Windows Server"
+    },
+    {
+      "label": "Data and development",
+      "value": "SQL, MySQL, database design, full-stack web development"
+    },
+    {
+      "label": "Documentation",
+      "value": "topology diagrams, runbooks, verification output, technical writing"
+    }
+  ],
+  "projects": [
+    {
+      "title": "Independent Network Study",
+      "subtitle": "Cisco Packet Tracer | Public lab archive",
+      "period": "Oct 2026 - Present",
+      "bullets": [
+        "Built a public lab archive covering department VLANs, 802.1Q trunking, router-on-a-stick inter-VLAN routing, in-band switch management with SVI and VTY, and SSHv2 remote management.",
+        "Verified each design with show commands and ping tests, then documented what failed, why it failed, and how it was fixed.",
+        "Published topologies, configurations, and verification output at github.com/gabdotcom/networking-labs-portfolio."
+      ]
+    },
+    {
+      "title": "Enterprise Multi-Switch Trunking and Inter-VLAN Routing",
+      "subtitle": "Cisco Packet Tracer",
+      "period": "2026",
+      "bullets": [
+        "Configured 802.1Q trunks between two switches and router subinterfaces to route between VLAN 10 (Sales) and VLAN 20 (Engineering).",
+        "Verified trunk status, subinterface state, and end-to-end inter-VLAN connectivity with show commands and ping tests."
+      ]
+    },
+    {
+      "title": "SSH Remote Management and In-Band Switch Access",
+      "subtitle": "Cisco Packet Tracer",
+      "period": "2026",
+      "bullets": [
+        "Configured management SVIs, default gateways, local user accounts, RSA keys, and SSHv2-only VTY lines on two switches.",
+        "Verified encrypted login from a VLAN 10 host and confirmed Telnet access was rejected."
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "title": "Full-Stack Developer (IT Intern)",
+      "org": "Department of Education, Regional Office V",
+      "location": "Legazpi City, Albay",
+      "period": "Feb 2026 - May 2026",
+      "bullets": [
+        "Built the paperless workflow screens and SQL tables used for applicant evaluation.",
+        "Added validation rules and access constraints for applicant records.",
+        "Debugged execution issues during stakeholder reviews and documented fixes for the team."
+      ]
+    },
+    {
+      "title": "Full-Stack Developer (Capstone)",
+      "org": "Barangay E-Serve",
+      "location": "Legazpi City, Albay",
+      "period": "Jun 2025 - Mar 2026",
+      "bullets": [
+        "Built an online document requisition and appointment scheduling platform from the database up.",
+        "Added analytics on the busiest request days and months so staff could plan for signature bottlenecks.",
+        "Built a resident progress tracker that replaced status guesses with a visible timeline."
+      ]
+    }
+  ],
+  "education": {
+    "degree": "Bachelor of Science in Information Technology",
+    "school": "Divine Word College of Legazpi",
+    "location": "Legazpi City, Albay",
+    "period": "Graduated June 2026",
+    "details": "Coursework in networking, database design, systems administration, and software development."
+  }
+}

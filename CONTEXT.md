@@ -1,11 +1,12 @@
 # Gabriel Reyes Portfolio - Project Context
 
-Last updated: 2026-12-10
+Last updated: 2026-12-12
 Repository: `/home/yel/Documents/portfolio-site`
-Base commit: `715377f` - Update revision 2 checkpoint
-Working tree: revision 2 implemented and the graduation portrait swapped in, not committed yet
-Dev server: running at `http://localhost:3000`
-Stack: Next.js 16.5.1 (Turbopack, Cache Components), React 19.3.1, Tailwind CSS 4, Motion, React Flow, MDX
+Remote: `https://github.com/gabdotcom/portfolio-site.git`
+Live site: `https://gabriel-reyes.vercel.app`
+Branch: `main`, tracking `origin/main`
+Dev server: not running
+Stack: Next.js 16.5.1 (Turbopack, Cache Components), React 19.3.1, Tailwind CSS 4, Motion, React Flow, MDX, PDFKit
 
 ## What this is
 
@@ -17,7 +18,7 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
 
 - Never modify `/home/yel/Documents/networking-labs-portfolio`. It is the clean source archive and must stay untouched on `main`.
 - Keep the dark neon/cyber direction, blue accent (`#38bdf8`), motion, interactive topology viewer, and walkthrough player.
-- Publish locally for now. GitHub and Vercel are deferred.
+- GitHub is the source of truth. Vercel auto-deploys pushes to `main`; use branches for larger changes and test the preview URL before merging.
 - `public/images/gabriel-reyes-graduation.jpg` is the current portrait. The old `public/images/gabriel-reyes.jpg` is unused. Swapping the portrait again should not require layout changes.
 - Never host the original `resume.pdf`. It is truncated, helpdesk-focused, and has bad metadata.
 - Target NOC and network operations. Do not position for helpdesk.
@@ -36,8 +37,10 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
 | LinkedIn | https://www.linkedin.com/in/gabriel-reyes-a7643a41a/ |
 | GitHub | https://github.com/gabdotcom |
 | Lab archive | https://github.com/gabdotcom/networking-labs-portfolio |
-| CV PDF | `/resume/gabriel-reyes-resume.pdf` |
+| Live site | https://gabriel-reyes.vercel.app |
+| CV PDF | `/resume/gabriel-reyes-resume.pdf` (ATS-friendly, generated with PDFKit) |
 | CV page | `/cv` |
+| Target resume | `/cv/target` (noindex planning draft for 2027) |
 | Availability | Open to entry-level NOC and network operations roles |
 | Certification | CCNA 200-301 in progress, target early 2027 |
 | Education | BS Information Technology, Divine Word College of Legazpi, graduated June 2026 |
@@ -49,8 +52,9 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
 - `/labs/[slug]` - lab detail with topology viewer and walkthrough player
 - `/about` - background, experience, process, current focus
 - `/contact` - contact channels
-- `/cv` - print-ready CV page
-- `/resume/gabriel-reyes-resume.pdf` - one-page A4 CV
+- `/cv` - visual CV page with the ATS PDF download
+- `/cv/target` - 2027 target resume and roadmap, `noindex, nofollow`
+- `/resume/gabriel-reyes-resume.pdf` - one-page A4 ATS PDF
 - `/og.png` - 1200x630 social card
 - `/sitemap.xml`, `/robots.txt`
 
@@ -118,7 +122,7 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
    - The CV keeps education in its own section after the work and network entries.
 
 9. Assets
-   - `public/resume/gabriel-reyes-resume.pdf` regenerated from `/cv`. Verified as one A4 page.
+   - `public/resume/gabriel-reyes-resume.pdf` was originally regenerated from `/cv`. That approach was retired in revision 3 because it captured the intro overlay.
    - `public/og.png` regenerated at 1200x630 with the one-line name, current positioning, `LINK ACTIVE / GR 2026`, and no lab count.
    - Hero and JSON-LD now use `public/images/gabriel-reyes-graduation.jpg` (`object-position: 50% 12%`, no zoom, original color with no filter). The OG card was rerendered with the same portrait. Verified at desktop and 390px widths.
 
@@ -143,12 +147,48 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
     - Independent Network Study is now `Oct 2026 - present`. The CV PDF was regenerated and verified as one A4 page.
     - Scroll reveal verified on Home, About, Labs, Contact, and a lab detail page at 1440px and 390px. Each wrapper animates again after scrolling down, up, and down again. No horizontal overflow and no console errors.
 
+## Revision 3 status
+
+### Done
+
+1. ATS resume
+   - `content/resume/ats.json` is the source of truth for the downloadable resume.
+   - `scripts/generate-resume.mjs` uses PDFKit to generate `public/resume/gabriel-reyes-resume.pdf`.
+   - The PDF is one A4 page, single column, black text on white, standard fonts, and no intro overlay.
+   - The old headless Chrome print-to-PDF path is retired. It captured the `LINK UP` intro and produced a two-column text layer.
+   - `npm run resume` regenerates the PDF. Verify with `pdfinfo` and `pdftotext`.
+
+2. Web CV
+   - `/cv` summary now leads with networking, mentions shifting schedules, and matches the ATS resume.
+   - The toolbar links to the 2027 target page.
+   - LinkedIn, GitHub, lab archive, and portfolio links are clickable.
+   - Skills now list Fedora Linux (CLI), matching the main OS.
+
+3. 2027 target resume
+   - `/cv/target` is live but `noindex, nofollow`.
+   - Clearly marked as a planning draft. It does not claim CCNA or planned projects are complete.
+   - Includes target skills, planned projects, current experience, roadmap, and target roles.
+   - `src/lib/career.ts` holds the target content so it is easy to update as milestones are completed.
+
+4. Deployment
+   - GitHub site repo: `gabdotcom/portfolio-site`, public, default branch `main`.
+   - Lab archive: `gabdotcom/networking-labs-portfolio`, public, `main` at `89d651b`.
+   - Vercel production: `https://gabriel-reyes.vercel.app`.
+   - Vercel auto-deploys pushes to `main`. No environment variables are required.
+
+5. Verification
+   - `npm run lint`, `npm run typecheck`, and `npm run build` pass.
+   - PDF download verified on desktop and mobile: valid `%PDF-` file, one page, 5.5 KB text-only.
+   - `pdftotext` reads sections in order and contains no intro text.
+   - `/cv` and `/cv/target` checked at 1440px and 390px with no horizontal overflow and no console errors.
+   - `/cv/target` emits `noindex, nofollow`.
+
 ### Still open
 
-1. Commit revision 2 after Gabriel's visual approval. All website changes are currently uncommitted.
-2. Create the GitHub repository, push, and deploy to Vercel when approved.
-3. Confirm whether the functional filter count on `/labs` stays. `LabsExplorer` currently shows `5 LABS SHOWN` and per-category counts. These are UI counts, not marketing claims. Decision so far: keep them.
-4. Optional editorial read-through. The broad AI-sounding copy pass is done, but a final human read is still worth doing.
+1. Rotate the GitHub token used for the first push. It was entered manually and should be replaced with a fresh token or an SSH key.
+2. Optional: attach a custom domain and set `NEXT_PUBLIC_SITE_URL`.
+3. Keep adding labs and update the target page as CCNA and each planned project is completed.
+4. Confirm whether the functional filter count on `/labs` stays. `LabsExplorer` currently shows `5 LABS SHOWN` and per-category counts. These are UI counts, not marketing claims. Decision so far: keep them.
 
 ## Homepage order
 
@@ -178,6 +218,9 @@ The `timeline` export inserts education between the internship and independent s
 | --- | --- |
 | `src/lib/site.ts` | Identity, contact, availability, nav, CV URL |
 | `src/lib/profile.ts` | Experience, education, skills, certifications, timeline |
+| `src/lib/career.ts` | 2027 target resume, planned projects, roadmap |
+| `content/resume/ats.json` | Source content for the downloadable ATS resume |
+| `scripts/generate-resume.mjs` | PDFKit generator for the one-page ATS PDF |
 | `src/components/hero.tsx` | Hero, one-line name, portrait card, contact row, tools marquee |
 | `src/components/link-up-intro.tsx` | First-visit opening overlay and exit behavior |
 | `src/components/tool-marquee.tsx` | Right-to-left tools strip |
@@ -185,7 +228,8 @@ The `timeline` export inserts education between the internship and independent s
 | `src/components/site-header.tsx` | Brand, nav, CV button, mobile menu |
 | `src/components/site-footer.tsx` | Footer navigation and contact links |
 | `src/components/reveal.tsx` | Repeatable scroll-reveal wrapper. Content is always visible without JS. |
-| `src/app/cv/page.tsx` | Print-ready CV page |
+| `src/app/cv/page.tsx` | Visual CV page with the ATS PDF download |
+| `src/app/cv/target/page.tsx` | Noindex 2027 target resume and roadmap |
 | `src/app/about/page.tsx` | About page |
 | `src/app/contact/page.tsx` | Contact page |
 | `src/app/labs/page.tsx` | Lab archive page |
@@ -194,7 +238,7 @@ The `timeline` export inserts education between the internship and independent s
 | `src/app/layout.tsx` | Intro script, global metadata, layout |
 | `content/labs/*` | Lab metadata, README, topology, copied from the source archive |
 | `public/tools/*.svg` | Local tool logos for the marquee |
-| `public/resume/gabriel-reyes-resume.pdf` | Generated one-page CV |
+| `public/resume/gabriel-reyes-resume.pdf` | Generated one-page ATS PDF |
 | `public/og.png` | Generated social card |
 
 ## Opening intro behavior
@@ -242,18 +286,21 @@ npm run dev
 npm run build
 npm run lint
 npm run typecheck
+npm run resume
 ```
 
-The CV PDF is generated from `/cv` with headless Chrome print-to-PDF. The OG image is generated from a local 1200x630 HTML card. The current card source and assets live in `/tmp/opencode/og-card.html` and `/tmp/opencode/og-assets/`. If that temp folder is cleared, recreate the card from the current design.
+The ATS resume PDF is generated with PDFKit from `content/resume/ats.json` by `npm run resume`. Do not edit the PDF by hand. Verify the result with `pdfinfo` and `pdftotext`. The web CV at `/cv` is the visual version. The old headless Chrome print-to-PDF process is retired.
+
+The OG image is generated from a local 1200x630 HTML card. The current card source and assets live in `/tmp/opencode/og-card.html` and `/tmp/opencode/og-assets/`. If that temp folder is cleared, recreate the card from the current design.
 
 ## Pending external items
 
-- GitHub repository creation and push.
-- Vercel deployment.
-- Revision 2 commit after Gabriel's approval.
+- Rotate the GitHub token used for the first push.
+- Optional: attach a custom domain and set `NEXT_PUBLIC_SITE_URL`.
+- Continue lab write-ups and complete the projects on `/cv/target`.
 
 ## Next move
 
-1. Gabriel reviews the site at `http://localhost:3000`.
-2. After approval, commit revision 2 as one clean commit.
-3. Leave GitHub and Vercel for when deployment is approved.
+1. Verify the live routes after the next push.
+2. Rotate the GitHub token and store the replacement.
+3. Add the next lab or complete the first planned project, then update `/cv/target`.

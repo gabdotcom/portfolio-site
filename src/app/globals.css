@@ -644,6 +644,7 @@ html[data-intro="play"] body {
   .site-header,
   .site-footer,
   .cv-toolbar,
+  .link-up-intro,
   .bg-grid,
   .bg-glow {
     display: none !important;

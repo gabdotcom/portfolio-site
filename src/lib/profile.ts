@@ -93,7 +93,7 @@ export const skillLines = [
   {
     label: "Systems",
     value:
-      "Windows 10/11, Windows Server, Linux (Fedora / Ubuntu CLI), troubleshooting, access constraints",
+      "Fedora Linux (CLI), Windows 10/11, Windows Server, troubleshooting, access constraints",
   },
   {
     label: "Data & development",

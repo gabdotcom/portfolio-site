@@ -1,5 +1,14 @@
 import type { Metadata } from "next";
-import { ArrowLeft, Download, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Download,
+  ExternalLink,
+  Mail,
+  MapPin,
+  Phone,
+} from "lucide-react";
+import Link from "next/link";
 
 import { ButtonLink } from "@/components/button-link";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
@@ -42,8 +51,15 @@ export default function CvPage() {
             Curriculum vitae
           </p>
           <p className="mt-1 text-sm text-slate-400">
-            One page. Updated December 2026.
+            One page. ATS-friendly PDF. Updated December 2026.
           </p>
+          <Link
+            href="/cv/target"
+            className="mt-2 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.15em] text-amber-300/80 transition-colors hover:text-amber-200"
+          >
+            2027 target resume
+            <ArrowUpRight className="size-3" />
+          </Link>
         </div>
         <div className="flex flex-wrap gap-2">
           <ButtonLink
@@ -102,14 +118,33 @@ export default function CvPage() {
               <LinkedinIcon className="size-3 text-[#0ea5e9]" />
               linkedin.com/in/gabriel-reyes-a7643a41a
             </a>
-            <span className="inline-flex items-center gap-1.5">
+            <a
+              href={site.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5"
+            >
               <GithubIcon className="size-3 text-[#0ea5e9]" />
               github.com/{site.githubHandle}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
+            </a>
+            <a
+              href={site.labRepo}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5"
+            >
               <ExternalLink className="size-3 text-[#0ea5e9]" />
               networking-labs-portfolio
-            </span>
+            </a>
+            <a
+              href={site.url}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5"
+            >
+              <ExternalLink className="size-3 text-[#0ea5e9]" />
+              gabriel-reyes.vercel.app
+            </a>
           </div>
         </header>
 
@@ -118,13 +153,13 @@ export default function CvPage() {
             <section>
               <h2 className="cv-section-title">Professional Summary</h2>
               <p className="mt-2 text-[12.5px] leading-[1.55] text-[#334155]">
-                BSIT graduate (June 2026) with hands-on experience in full-stack
-                development, SQL database design, and internal tools. Built a
-                public Cisco Packet Tracer lab archive covering VLANs, 802.1Q
-                trunking, inter-VLAN routing, SVI/VTY management, and SSH
-                hardening. CCNA 200-301 in progress. Seeking an entry-level NOC
-                or network operations role where fundamentals and documentation
-                matter.
+                BSIT graduate (June 2026) with hands-on Cisco Packet Tracer
+                experience in VLANs, 802.1Q trunking, inter-VLAN routing, SVI
+                and VTY management, and SSH hardening. Maintain a public lab
+                archive with topologies, configurations, verification output,
+                and documented fixes. CCNA 200-301 in progress (target early
+                2027). Seeking an entry-level NOC or network operations role.
+                Open to shifting and night schedules.
               </p>
             </section>
 
@@ -248,11 +283,38 @@ export default function CvPage() {
             <section className="mt-4">
               <h2 className="cv-section-title">Links</h2>
               <div className="mt-2 space-y-1.5 font-mono text-[9px] leading-[1.5] text-[#475569]">
-                <p className="break-all">linkedin.com/in/gabriel-reyes-a7643a41a</p>
-                <p className="break-all">github.com/{site.githubHandle}</p>
-                <p className="break-all">
+                <a
+                  href={site.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="block break-all transition-colors hover:text-[#0369a1]"
+                >
+                  linkedin.com/in/gabriel-reyes-a7643a41a
+                </a>
+                <a
+                  href={site.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="block break-all transition-colors hover:text-[#0369a1]"
+                >
+                  github.com/{site.githubHandle}
+                </a>
+                <a
+                  href={site.labRepo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="block break-all transition-colors hover:text-[#0369a1]"
+                >
                   github.com/{site.githubHandle}/networking-labs-portfolio
-                </p>
+                </a>
+                <a
+                  href={site.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="block break-all transition-colors hover:text-[#0369a1]"
+                >
+                  gabriel-reyes.vercel.app
+                </a>
               </div>
             </section>
           </aside>
