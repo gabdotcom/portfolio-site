@@ -157,7 +157,8 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
    - `npm run resume` regenerated the one-page ATS PDF: content ends at 792.6pt, 5,778 bytes.
    - `npm run lint`, `npm run typecheck`, and `npm run build` pass. Playwright route sweep passes with no console errors. Rendered routes and built output contain `Legazpi City` and no leftover old-city text.
 2. Deployment
-   - Revision 4 (`4e7069c`) and revision 5 were pushed to `origin/main`. Vercel auto-deploys `main`.
+   - Revision 4 (`4e7069c`) and revision 5 (`4ff8c64`) were pushed to `origin/main`. Vercel auto-deploys `main`.
+   - Live verified after deploy: home, `/labs`, the four new lab pages, `/about`, `/contact`, `/cv` and `/cv/target` all return 200 and contain `Legazpi City` with no leftover old-city text. Live PDF is one page and reads `Legazpi City, Philippines`. New lab `.pkt`, `configs.txt` and `topology.png` assets return 200.
 
 ## Revision 4 status
 
@@ -389,6 +390,5 @@ The OG image is generated from a local 1200x630 HTML card. The current card sour
 
 ## Next move
 
-1. Verify the live routes after the revision 5 deployment and confirm the location reads Legazpi City.
-2. Rotate the GitHub token and store the replacement.
-3. Add the next lab or complete the first planned project, then update `/cv/target`.
+1. Rotate the GitHub token and store the replacement.
+2. Add the next lab or complete the first planned project, then update `/cv/target`.
