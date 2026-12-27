@@ -5,12 +5,12 @@ Repository: `/home/yel/Documents/portfolio-site`
 Remote: `https://github.com/gabdotcom/portfolio-site.git`
 Live site: `https://gabriel-reyes.vercel.app`
 Branch: `main`, tracking `origin/main`
-Dev server: local review server on `http://localhost:3000` (`npm run start -- -p 3000`), served from the revision 4 build
+Dev server: local review server on `http://localhost:3000` (`npm run start -- -p 3000`), served from the revision 5 build
 Stack: Next.js 16.5.1 (Turbopack, Cache Components), React 19.3.1, Tailwind CSS 4, Motion, React Flow, MDX, PDFKit
 
 ## What this is
 
-A personal portfolio for Gabriel Reyes, a BSIT graduate in Makati City targeting entry-level NOC and network operations roles in Metro Manila.
+A personal portfolio for Gabriel Reyes, a BSIT graduate in Legazpi City targeting entry-level NOC and network operations roles in Metro Manila.
 
 The homepage leads with a portrait, name, positioning, and CV download. The documented Cisco Packet Tracer labs are the proof of work. The site should feel like a working engineer's portfolio, not a generic template.
 
@@ -33,7 +33,7 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
 | Legal name | Gabriel Cano Reyes |
 | Email | gabreyes.tech@gmail.com |
 | Phone | +63 962 530 1194 |
-| Location | Makati City, Philippines |
+| Location | Legazpi City, Philippines |
 | LinkedIn | https://www.linkedin.com/in/gabriel-reyes-a7643a41a/ |
 | GitHub | https://github.com/gabdotcom |
 | Lab archive | https://github.com/gabdotcom/networking-labs-portfolio |
@@ -89,7 +89,7 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
    - Removed the hero status pill. Availability remains in the positioning copy and final CTA.
 
 5. Portrait card
-   - Removed `Makati City, PH`, `Network operations`, and `CCNA track`.
+   - Removed the location chip, `Network operations`, and `CCNA track`.
    - Added animated signal bars with `LINK ACTIVE`, plus `GR / 2026`.
    - Kept corner brackets and added a subtle scan line.
    - LinkedIn button is larger and visible on mobile.
@@ -146,6 +146,18 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
     - `Reveal` tracks every wrapper with one passive scroll and resize listener. Content is visible by default, wrappers visible on load stay settled, below-the-fold wrappers arm after mount, and a wrapper re-arms once it has fully left the viewport so the fade and rise replays on the next entry in either scroll direction.
     - Independent Network Study is now `Oct 2026 - present`. The CV PDF was regenerated and verified as one A4 page.
     - Scroll reveal verified on Home, About, Labs, Contact, and a lab detail page at 1440px and 390px. Each wrapper animates again after scrolling down, up, and down again. No horizontal overflow and no console errors.
+
+## Revision 5 status
+
+### Done
+
+1. Location corrected to Legazpi City
+   - Changed every occurrence of the old city name to `Legazpi City` across the site, metadata keywords, homepage JSON-LD address, About, CV, target CV, footer, ATS resume source and regenerated PDF, README, CONTEXT, and docs.
+   - Job-target copy that says `Metro Manila` was left unchanged.
+   - `npm run resume` regenerated the one-page ATS PDF: content ends at 792.6pt, 5,778 bytes.
+   - `npm run lint`, `npm run typecheck`, and `npm run build` pass. Playwright route sweep passes with no console errors. Rendered routes and built output contain `Legazpi City` and no leftover old-city text.
+2. Deployment
+   - Revision 4 (`4e7069c`) and revision 5 were pushed to `origin/main`. Vercel auto-deploys `main`.
 
 ## Revision 4 status
 
@@ -205,7 +217,7 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
 
 ### Still open
 
-1. Revision 4 is committed locally on `main` only. It has not been pushed. Pushing `main` auto-deploys to Vercel, so push only after user approval.
+1. Committed locally first, then pushed to `origin/main` together with revision 5. Vercel auto-deploys `main`.
 2. Rotate the GitHub token used for the first push. It was entered manually and should be replaced with a fresh token or an SSH key.
 3. Optional: attach a custom domain and set `NEXT_PUBLIC_SITE_URL`.
 4. Keep adding labs and update the target page as CCNA and each planned project is completed. Next topics: EtherChannel, OSPF, ACLs and port security.
@@ -377,7 +389,6 @@ The OG image is generated from a local 1200x630 HTML card. The current card sour
 
 ## Next move
 
-1. User reviews the local site at `http://localhost:3000`.
-2. After approval, push `main` to origin, which auto-deploys Vercel, and verify the live routes and PDF.
-3. Rotate the GitHub token and store the replacement.
-4. Add the next lab or complete the first planned project, then update `/cv/target`.
+1. Verify the live routes after the revision 5 deployment and confirm the location reads Legazpi City.
+2. Rotate the GitHub token and store the replacement.
+3. Add the next lab or complete the first planned project, then update `/cv/target`.

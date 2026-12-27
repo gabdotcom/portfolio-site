@@ -92,7 +92,7 @@ export default function TargetCvPage() {
             <div className="flex flex-col items-start gap-1 pt-1 text-[10.5px] text-[#475569] sm:items-end">
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="size-3 text-[#0ea5e9]" />
-                Makati City, Philippines
+                Legazpi City, Philippines
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Phone className="size-3 text-[#0ea5e9]" />

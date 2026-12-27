@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     "STP",
     "inter-VLAN routing",
     "network troubleshooting",
-    "Makati City",
+    "Legazpi City",
   ],
   authors: [{ name: site.fullName, url: site.linkedin }],
   creator: site.fullName,

@@ -15,8 +15,8 @@ export const site = {
   email: "gabreyes.tech@gmail.com",
   phone: "+63 962 530 1194",
   phoneHref: "+639625301194",
-  location: "Makati City, Philippines",
-  locationShort: "Makati City, PH",
+  location: "Legazpi City, Philippines",
+  locationShort: "Legazpi City, PH",
   github: "https://github.com/gabdotcom",
   githubHandle: "gabdotcom",
   labRepo: "https://github.com/gabdotcom/networking-labs-portfolio",
@@ -30,7 +30,7 @@ export const site = {
   school: "Divine Word College of Legazpi",
   degree: "BS Information Technology",
   description:
-    "Gabriel Reyes is a BSIT graduate in Makati City building toward entry-level NOC and network operations work. His portfolio includes a public Cisco Packet Tracer lab archive with topologies, configurations, verification output, and failure notes.",
+    "Gabriel Reyes is a BSIT graduate in Legazpi City building toward entry-level NOC and network operations work. His portfolio includes a public Cisco Packet Tracer lab archive with topologies, configurations, verification output, and failure notes.",
   nav: [
     { href: "/labs", label: "Labs" },
     { href: "/#experience", label: "Experience" },

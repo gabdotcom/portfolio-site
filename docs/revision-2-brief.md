@@ -83,14 +83,14 @@ Implementation notes:
 
 ## 4. Hero meta and contact row
 
-Current row: `Makati City, PH` / `CCNA 200-301 in progress` / `5 documented labs` / email / LinkedIn / GitHub, set at 9px.
+Current row: `Legazpi City, PH` / `CCNA 200-301 in progress` / `5 documented labs` / email / LinkedIn / GitHub, set at 9px.
 
 New:
 
 - Remove `5 documented labs` and the Network icon.
 - Remove the lab count from all hero copy.
 - Make the row larger and easier to read: 11px to 12px, larger icons, more vertical space.
-- Keep `Makati City, PH`, `CCNA 200-301 in progress`, email, LinkedIn, and GitHub.
+- Keep `Legazpi City, PH`, `CCNA 200-301 in progress`, email, LinkedIn, and GitHub.
 - Allow the row to wrap cleanly on mobile without shrinking the type back to 9px.
 - Reduce repeated availability copy. The hero already says Gabriel is looking for a first NOC role, so the separate status pill can be removed if the copy stays.
 
@@ -98,7 +98,7 @@ New:
 
 Remove from the photo overlay:
 
-- `Makati City, PH`
+- `Legazpi City, PH`
 - `Network operations`
 - `CCNA track`
 

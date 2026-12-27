@@ -128,7 +128,7 @@ export function SiteFooter() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-white/[0.06] pt-6 font-mono text-[9px] uppercase tracking-[0.16em] text-slate-600 sm:flex-row sm:items-center sm:justify-between">
           <span>© 2026 {site.fullName}.</span>
-          <span>Makati City · Packet Tracer · CCNA study</span>
+          <span>Legazpi City · Packet Tracer · CCNA study</span>
         </div>
       </div>
     </footer>

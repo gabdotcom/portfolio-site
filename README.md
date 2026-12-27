@@ -1,6 +1,6 @@
 # GAB//NET - Networking Portfolio
 
-A curated portfolio for Gabriel Reyes, a BSIT graduate in Makati City targeting entry-level NOC and network operations roles. The site presents Cisco Packet Tracer labs with topology walkthroughs, configurations, verification output, and the original `.pkt` files.
+A curated portfolio for Gabriel Reyes, a BSIT graduate in Legazpi City targeting entry-level NOC and network operations roles. The site presents Cisco Packet Tracer labs with topology walkthroughs, configurations, verification output, and the original `.pkt` files.
 
 Live site: [gabriel-reyes.vercel.app](https://gabriel-reyes.vercel.app)
 

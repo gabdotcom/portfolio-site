@@ -93,7 +93,7 @@ export default function CvPage() {
             <div className="flex flex-col items-start gap-1 pt-1 text-[10.5px] text-[#475569] sm:items-end">
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="size-3 text-[#0ea5e9]" />
-                Makati City, Philippines
+                Legazpi City, Philippines
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Phone className="size-3 text-[#0ea5e9]" />
@@ -325,7 +325,7 @@ export default function CvPage() {
         </div>
 
         <footer className="mt-5 border-t border-[#dbe4ef] pt-2 font-mono text-[8px] uppercase tracking-[0.12em] text-[#94a3b8]">
-          Gabriel Cano Reyes · Entry-level NOC / network operations · Makati
+          Gabriel Cano Reyes · Entry-level NOC / network operations · Legazpi
           City, Philippines
         </footer>
       </article>

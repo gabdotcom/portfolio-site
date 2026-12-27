@@ -27,7 +27,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Gabriel Reyes is a BSIT graduate in Makati City building toward entry-level NOC and network operations work. He has a government internship, a full-stack capstone, and a public Packet Tracer lab archive.",
+    "Gabriel Reyes is a BSIT graduate in Legazpi City building toward entry-level NOC and network operations work. He has a government internship, a full-stack capstone, and a public Packet Tracer lab archive.",
   alternates: {
     canonical: "/about",
   },
@@ -154,7 +154,7 @@ export default function AboutPage() {
                 <span className="text-sky-400">study the network.</span>
               </h1>
               <p className="mt-5 max-w-2xl text-pretty text-sm leading-relaxed text-slate-400 sm:text-base">
-                I&apos;m {site.name}, a BSIT graduate based in Makati City. I
+                I&apos;m {site.name}, a BSIT graduate based in Legazpi City. I
                 spent my final year building applications, supporting users, and
                 documenting network labs. Now I&apos;m looking for my first NOC
                 or network operations role.
@@ -203,7 +203,7 @@ export default function AboutPage() {
                 {"\n  "}
                 <span className="text-sky-300">&quot;based&quot;</span>
                 <span className="text-slate-600">: </span>
-                <span className="text-emerald-300">&quot;Makati City, PH&quot;</span>
+                <span className="text-emerald-300">&quot;Legazpi City, PH&quot;</span>
                 <span className="text-slate-600">,</span>
                 {"\n  "}
                 <span className="text-sky-300">&quot;education&quot;</span>

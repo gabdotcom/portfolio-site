@@ -408,7 +408,7 @@ export function Toolbox() {
 }
 
 const quickFacts = [
-  { label: "Based in", value: "Makati City, PH" },
+  { label: "Based in", value: "Legazpi City, PH" },
   { label: "Education", value: "BSIT · June 2026" },
   { label: "Target", value: "Entry-level NOC" },
   { label: "Studying", value: "CCNA 200-301" },

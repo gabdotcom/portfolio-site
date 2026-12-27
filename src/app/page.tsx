@@ -27,7 +27,7 @@ export default function HomePage() {
     image: `${site.url}/images/gabriel-reyes-graduation.jpg`,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Makati City",
+      addressLocality: "Legazpi City",
       addressCountry: "PH",
     },
     alumniOf: {
