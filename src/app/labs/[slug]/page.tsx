@@ -98,7 +98,7 @@ export default async function LabPage({ params }: LabPageProps) {
     "@type": "TechArticle",
     headline: lab.meta.title,
     description: lab.meta.summary,
-    datePublished: "2026-10-26",
+    datePublished: lab.meta.dateISO,
     author: {
       "@type": "Person",
       name: site.name,

@@ -1,0 +1,149 @@
+{
+  "nodes": [
+    {
+      "id": "sw1",
+      "type": "switch",
+      "label": "SW1",
+      "sublabel": "VTP server",
+      "x": 190,
+      "y": 250,
+      "details": {
+        "model": "Cisco 2960-24TT",
+        "role": "VTP server",
+        "interfaces": [
+          "Gig0/1 · trunk to SW2",
+          "VLANs 10 SALES, 20 ENGINEERING, 30 GUEST",
+          "Domain ENTERPRISE · version 2"
+        ]
+      }
+    },
+    {
+      "id": "sw2",
+      "type": "switch",
+      "label": "SW2",
+      "sublabel": "VTP client",
+      "x": 450,
+      "y": 250,
+      "details": {
+        "model": "Cisco 2960-24TT",
+        "role": "VTP client",
+        "interfaces": [
+          "Gig0/1 · trunk to SW1",
+          "Gig0/2 · trunk to SW3",
+          "Learns VLANs 10, 20, 30 from SW1"
+        ]
+      }
+    },
+    {
+      "id": "sw3",
+      "type": "switch",
+      "label": "SW3",
+      "sublabel": "Transparent",
+      "x": 710,
+      "y": 250,
+      "details": {
+        "model": "Cisco 2960-24TT",
+        "role": "VTP transparent",
+        "interfaces": [
+          "Gig0/1 · trunk to SW2",
+          "VLAN 40 LOCAL-ONLY · kept local",
+          "Forwards advertisements, does not sync"
+        ]
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "sw1-sw2",
+      "from": "sw1",
+      "to": "sw2",
+      "label": "802.1Q trunk",
+      "kind": "trunk"
+    },
+    {
+      "id": "sw2-sw3",
+      "from": "sw2",
+      "to": "sw3",
+      "label": "802.1Q trunk",
+      "kind": "trunk"
+    }
+  ],
+  "steps": [
+    {
+      "title": "SW1 owns the VLAN database",
+      "detail": "SW1 is the VTP server for domain ENTERPRISE on version 2. VLANs 10 SALES, 20 ENGINEERING, and 30 GUEST are created here, and the server advertises them across the trunks.",
+      "activeNodes": [
+        "sw1"
+      ],
+      "activeLinks": [],
+      "blockedLinks": [],
+      "blockedNodes": [],
+      "tone": "accent",
+      "animate": true,
+      "output": "SW1# show vtp status\nVTP version : 2\nVTP domain  : ENTERPRISE\nVTP mode    : Server\n\nSW1# show vlan brief\n10 SALES, 20 ENGINEERING, 30 GUEST"
+    },
+    {
+      "title": "Client learns the VLANs",
+      "detail": "SW2 is a VTP client in the same domain. It receives the advertisements from SW1 and installs VLANs 10, 20, and 30 in its own database. VTP synchronizes VLAN definitions, not port assignments.",
+      "activeNodes": [
+        "sw1",
+        "sw2"
+      ],
+      "activeLinks": [
+        "sw1-sw2"
+      ],
+      "blockedLinks": [],
+      "blockedNodes": [],
+      "tone": "success",
+      "animate": true,
+      "output": "SW2# show vtp status\nVTP version : 2\nVTP domain  : ENTERPRISE\nVTP mode    : Client\n\nSW2# show vlan brief\n10 SALES, 20 ENGINEERING, 30 GUEST"
+    },
+    {
+      "title": "A client cannot create VLANs",
+      "detail": "Creating VLAN 50 on SW2 is rejected because VTP clients cannot modify the VLAN database. VLAN changes have to be made on the server.",
+      "activeNodes": [
+        "sw2"
+      ],
+      "activeLinks": [],
+      "blockedLinks": [],
+      "blockedNodes": [],
+      "tone": "danger",
+      "animate": true,
+      "output": "SW2(config)# vlan 50\n%VTP VLAN configuration not allowed when device is in CLIENT mode."
+    },
+    {
+      "title": "Transparent keeps VLAN 40 local",
+      "detail": "SW3 was put in transparent mode before VLAN 40 LOCAL-ONLY was created. It forwards VTP advertisements through the chain but keeps its own VLAN database, so VLAN 40 never reaches SW1 or SW2 and VLANs 10, 20, and 30 are not installed on SW3.",
+      "activeNodes": [
+        "sw2",
+        "sw3"
+      ],
+      "activeLinks": [
+        "sw2-sw3"
+      ],
+      "blockedLinks": [],
+      "blockedNodes": [],
+      "tone": "accent",
+      "animate": true,
+      "output": "SW3# show vtp status\nVTP mode : Transparent\n\nSW3# show vlan brief\n40 LOCAL-ONLY active\n\nSW3# show interfaces trunk\nGig0/1 trunking  Vlans allowed: 1,40"
+    },
+    {
+      "title": "No sync in either direction",
+      "detail": "Creating VLAN 50 on SW3 did not add it to SW1 or SW2, and the test VLAN was removed afterward. VTP advertisements use VLAN 1, so VLAN 1 has to stay allowed on every trunk in the path.",
+      "activeNodes": [
+        "sw1",
+        "sw2",
+        "sw3"
+      ],
+      "activeLinks": [
+        "sw1-sw2",
+        "sw2-sw3"
+      ],
+      "blockedLinks": [],
+      "blockedNodes": [],
+      "tone": "accent",
+      "animate": false,
+      "output": "SW1# show vlan brief\n10 SALES, 20 ENGINEERING, 30 GUEST\n\nSW2# show vlan brief\n10 SALES, 20 ENGINEERING, 30 GUEST\n\nSW3# show vlan brief\n40 LOCAL-ONLY"
+    }
+  ]
+}

@@ -58,6 +58,7 @@ export type LabMeta = {
   featuredRank?: number;
   order: number;
   date: string;
+  dateISO: string;
   tools: string[];
   tags: string[];
   githubPath: string;

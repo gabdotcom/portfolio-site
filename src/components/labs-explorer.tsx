@@ -89,7 +89,7 @@ export function LabsExplorer({ labs }: { labs: LabCardData[] }) {
                     )}
                   />
                 ) : null}
-                {item}
+                {item}{" "}
                 <span className="text-[8px] text-slate-600">
                   {counts[item] ?? 0}
                 </span>

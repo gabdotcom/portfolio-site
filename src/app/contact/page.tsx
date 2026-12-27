@@ -313,8 +313,9 @@ export default function ContactPage() {
                   See how I work in the lab archive.
                 </h2>
                 <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-400">
-                  The multi-switch trunking lab gives the widest view. The SSH
-                  lab is the place to start if security is the focus.
+                  The VLAN and trunk troubleshooting lab gives the clearest
+                  look at how I diagnose faults. The SSH lab is the place to
+                  start if security is the focus.
                 </p>
               </div>
               <div className="flex flex-col gap-2.5 sm:flex-row lg:justify-end">

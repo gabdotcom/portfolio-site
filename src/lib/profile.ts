@@ -49,10 +49,10 @@ export const experienceEntries: ProfileEntry[] = [
     summary:
       "A public archive of Packet Tracer labs with topologies, configurations, verification output, and notes on what failed.",
     bullets: [
-      "Built VLAN, 802.1Q trunking, router-on-a-stick, SVI/VTY management, and SSH hardening labs.",
-      "Verified each design with show output and ping tests, then documented the failures and fixes.",
+      "Built labs on VLANs, 802.1Q trunking, VTP, router-on-a-stick, STP, PortFast and BPDU Guard, in-band management, and SSH hardening.",
+      "Broke a working trunk four ways, diagnosed each fault from show output, and tested STP failover and BPDU Guard err-disable behavior.",
     ],
-    tags: ["VLANs", "802.1Q", "Inter-VLAN routing", "SSH", "Packet Tracer"],
+    tags: ["VLANs", "802.1Q", "VTP", "STP", "Troubleshooting", "SSH", "Packet Tracer"],
   },
 ];
 
@@ -88,7 +88,7 @@ export const skillLines = [
   {
     label: "Networking",
     value:
-      "TCP/IP, DNS, DHCP, subnetting, VLANs, 802.1Q trunking, router-on-a-stick, SVI/VTY, SSH, basic ACLs, Cisco Packet Tracer",
+      "TCP/IP, DNS, DHCP, subnetting, VLANs, 802.1Q trunking, VTP, STP/PVST+, PortFast and BPDU Guard, router-on-a-stick, SVI/VTY, SSH, basic ACLs, Cisco Packet Tracer",
   },
   {
     label: "Systems",

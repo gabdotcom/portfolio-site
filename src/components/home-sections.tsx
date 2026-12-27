@@ -74,18 +74,15 @@ export function ExperienceSection() {
       className="scroll-mt-24 border-y border-white/[0.06] bg-[#040a0f]/60"
     >
       <div className="mx-auto w-full max-w-[1240px] px-5 py-20 sm:px-8 sm:py-24">
-        <Reveal>
-          <SectionHeading
-            eyebrow="02 / experience"
-            title="Experience."
-            description="A capstone, an internship, and independent network study."
-          />
-        </Reveal>
-
-        <div className="mt-12 grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
           <Reveal>
             <div className="lg:sticky lg:top-28">
-              <div className="rounded-md border border-sky-400/15 bg-[#060d14]/80 p-5">
+              <SectionHeading
+                eyebrow="02 / experience"
+                title="Experience."
+                description="A capstone, an internship, and independent network study."
+              />
+              <div className="mt-7 rounded-md border border-sky-400/15 bg-[#060d14]/80 p-5">
                 <div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-slate-500">
                   <MapPin className="size-3.5 text-sky-400/70" />
                   Based in
@@ -252,7 +249,7 @@ export function LabMethod() {
       icon: Bug,
       title: "Test",
       description:
-        "Check the design with ping, TTL, trunk, VLAN, and route output. Break it on purpose when that makes the failure easier to see.",
+        "Check the design with ping, TTL, trunk, VLAN, spanning-tree, and route output. Break it on purpose when that makes the failure easier to see.",
     },
     {
       number: "03",
@@ -305,7 +302,16 @@ const skillGroups = [
     title: "Switching",
     icon: Network,
     accent: "text-sky-300",
-    tags: ["VLANs", "802.1Q", "Access / trunk", "Native VLAN", "SVIs"],
+    tags: [
+      "VLANs",
+      "802.1Q",
+      "Native VLAN",
+      "SVIs",
+      "STP / PVST+",
+      "VTP",
+      "PortFast / BPDU Guard",
+      "Trunk troubleshooting",
+    ],
   },
   {
     title: "Routing",
@@ -378,19 +384,19 @@ export function Toolbox() {
                 <p>
                   <span className="text-sky-400">&gt;</span> cat roadmap/next
                 </p>
-                <p className="text-slate-500">STP &amp; EtherChannel</p>
+                <p className="text-slate-500">EtherChannel</p>
                 <p className="text-slate-500">OSPF &amp; dynamic routing</p>
                 <p className="text-slate-500">ACLs &amp; port security</p>
                 <p className="text-slate-500">DHCP, NAT, IPv6</p>
                 <p className="mt-2 text-emerald-300/80">status: building toward CCNA</p>
               </div>
               <Link
-                href={`${site.labRepo}/blob/main/ROADMAP.md`}
+                href={`${site.labRepo}/blob/main/README.md`}
                 target="_blank"
                 rel="noreferrer"
                 className="mt-5 inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500 transition-colors hover:text-sky-300"
               >
-                Open the public roadmap
+                Browse the lab index
                 <ArrowUpRight className="size-3" />
               </Link>
             </div>

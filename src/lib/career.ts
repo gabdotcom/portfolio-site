@@ -1,5 +1,5 @@
 export const targetSummary =
-  "BSIT graduate (June 2026) targeting CCNA certification in early 2027. Building hands-on experience in VLANs, 802.1Q trunking, inter-VLAN routing, SVI and VTY management, SSH hardening, network monitoring, Linux network services, and automation. Maintains a public lab archive and is building a home lab with documented incidents and runbooks. Seeking an entry-level NOC or network operations role. Open to shifting and night schedules.";
+  "BSIT graduate (June 2026) targeting CCNA certification in early 2027. Building hands-on experience in VLANs, 802.1Q trunking, VTP, STP, inter-VLAN routing, SVI and VTY management, SSH hardening, and trunk troubleshooting. Maintains a public lab archive and is building a home lab with documented incidents and runbooks. Seeking an entry-level NOC or network operations role. Open to shifting and night schedules.";
 
 export const targetCertifications = [
   {
@@ -13,7 +13,7 @@ export const targetSkills = [
   {
     label: "Networking",
     value:
-      "TCP/IP, subnetting, VLANs, 802.1Q trunking, inter-VLAN routing, STP, EtherChannel, OSPF, ACLs, NAT, DHCP, DNS, SSH, SNMP, Cisco IOS",
+      "TCP/IP, subnetting, VLANs, 802.1Q trunking, VTP, STP/PVST+, PortFast and BPDU Guard, inter-VLAN routing, EtherChannel, OSPF, ACLs, NAT, DHCP, DNS, SSH, SNMP, Cisco IOS",
   },
   {
     label: "Monitoring",
@@ -109,16 +109,16 @@ export const roadmap = [
   {
     period: "Dec 2026 - Feb 2027",
     focus:
-      "Finish CCNA study and pass the exam. Focus on IP connectivity, IP services, security fundamentals, and automation.",
+      "Finish CCNA 200-301 study and sit v1.1 by its last test day, Feb 2, 2027. If that date passes, switch to v2.0, which adds AI and operations topics and more troubleshooting. Apply for entry-level NOC roles in parallel while studying.",
     evidence:
-      "Practice exam scores, exam pass, updated resume, and a short write-up of weak areas and fixes.",
+      "Practice exam scores, exam pass (v1.1 or v2.0), applications sent, and a short write-up of weak areas and fixes.",
   },
   {
     period: "Mar - Apr 2027",
     focus:
-      "Build the home lab and the monitoring and incident response lab.",
+      "Build the home lab and the monitoring and incident response lab. If the exam moved to v2.0, finish and pass it in this window. Keep applying for NOC roles every week.",
     evidence:
-      "Topology, configurations, SNMP dashboard, alert screenshots, osTicket incidents, and runbooks.",
+      "Topology, configurations, SNMP dashboard, alert screenshots, osTicket incidents, runbooks, and the v2.0 pass if needed.",
   },
   {
     period: "May - Jun 2027",

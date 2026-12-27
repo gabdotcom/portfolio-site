@@ -1,0 +1,17 @@
+{
+  "slug": "vtp-server-client-transparent",
+  "title": "VTP Server, Client, and Transparent Modes",
+  "summary": "Shared VLAN definitions across three switches with VTP, then tested what a client cannot change and what a transparent switch keeps local.",
+  "category": "Switching",
+  "difficulty": "Intermediate",
+  "featured": false,
+  "order": 4,
+  "date": "Dec 2026",
+  "dateISO": "2026-12-15",
+  "tools": ["Cisco Packet Tracer", "3 × Cisco 2960"],
+  "tags": ["VTP", "VLANs", "Trunking", "VLAN Database"],
+  "githubPath": "01-Layer2-Switching/vtp-server-client-transparent",
+  "pktFile": "lab.pkt",
+  "configFile": "configs.txt",
+  "screenshot": "topology.png"
+}

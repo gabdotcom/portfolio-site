@@ -4,7 +4,7 @@ A curated portfolio for Gabriel Reyes, a BSIT graduate in Makati City targeting 
 
 Live site: [gabriel-reyes.vercel.app](https://gabriel-reyes.vercel.app)
 
-This site is the curated front door. The raw evidence, including READMEs, configs, Packet Tracer saves, and commit history, lives in the separate [networking-labs-portfolio](https://github.com/gabdotcom/networking-labs-portfolio) archive.
+This site is the curated front door. The raw evidence, including lab READMEs, configs, topology diagrams, and commit history, lives in the separate [networking-labs-portfolio](https://github.com/gabdotcom/networking-labs-portfolio) archive. The `.pkt` downloads are hosted on this site under `public/labs/` because the archive does not store binary saves.
 
 ## Stack
 
@@ -58,11 +58,11 @@ src/lib/site.ts            Identity, contact links, navigation, canonical URL
 
 Every lab is a folder in `content/labs/<slug>/` with three files:
 
-- **`lab.json`** - title, slug, category, difficulty, summary, date, tools, tags, `featured` flag, and the source folder in the GitHub archive.
+- **`lab.json`** - title, slug, category, difficulty, summary, display date, ISO date for JSON-LD, tools, tags, `featured` flag, and the source folder in the GitHub archive.
 - **`topology.json`** - devices, links, step-by-step walkthrough text, active/blocked paths, verification CLI output, and device facts for the inspector.
-- **`README.md`** - the full write-up. It is rendered as MDX, so GFM tables, code blocks, and images all work.
+- **`README.md`** - the full write-up, synced from the archive. It is rendered as MDX, so GFM tables, images, and code blocks all work. The loader rewrites `topology.png`, `configs.txt`, `lab.pkt`, and sibling `../<slug>/` links to site routes.
 
-The loader in `src/lib/labs.ts` validates each lab with Zod at build time. Adding a new lab is a content operation: create the three files, copy the assets into `public/labs/<slug>/`, and the listing, filters, sitemap, homepage (if `featured` is true), and routes pick it up automatically.
+The loader in `src/lib/labs.ts` validates each lab with Zod at build time. Adding a new lab is a content operation: create the three files, copy the assets into `public/labs/<slug>/`, and the listing, filters, sitemap, homepage (if `featured` is true), and routes pick it up automatically. READMEs are copied from the archive and re-checked against the punctuation and copy rules in `CONTEXT.md`.
 
 ## Resume
 
@@ -75,7 +75,7 @@ The downloadable resume is built for ATS parsing, not for visual design:
 
 The `/cv` page is the visual web version for humans. It has the ATS PDF download and links to `/cv/target`.
 
-`/cv/target` is a 2027 planning draft. It shows the CCNA target and the projects Gabriel plans to build. It is marked as planned, not completed, and is excluded from search engines with `noindex, nofollow`. Do not treat it as a current resume.
+`/cv/target` is a 2027 planning draft. It shows the CCNA target, the projects Gabriel plans to build, and the roadmap: sit CCNA v1.1 by its last test day on Feb 2, 2027, fall back to v2.0 after that, and apply for NOC roles in parallel. It is marked as planned, not completed, and is excluded from search engines with `noindex, nofollow`. Do not treat it as a current resume.
 
 ## Deployment
 

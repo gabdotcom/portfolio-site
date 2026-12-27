@@ -1,0 +1,335 @@
+{
+  "nodes": [
+    {
+      "id": "sw1",
+      "type": "switch",
+      "label": "SW1",
+      "sublabel": "Root 10 · 4096",
+      "x": 350,
+      "y": 260,
+      "details": {
+        "model": "Cisco 2960-24TT",
+        "role": "Root for VLAN 10, secondary for VLAN 20",
+        "interfaces": [
+          "Fa0/1 · VLAN 10, PortFast + BPDU Guard",
+          "Fa0/2 · VLAN 20, PortFast + BPDU Guard",
+          "Gig0/1 · trunk to SW2",
+          "Gig0/2 · trunk to SW3",
+          "priority 4096 (VLAN 10), 8192 (VLAN 20)"
+        ]
+      }
+    },
+    {
+      "id": "sw2",
+      "type": "switch",
+      "label": "SW2",
+      "sublabel": "Root 20 · 4096",
+      "x": 600,
+      "y": 120,
+      "details": {
+        "model": "Cisco 2960-24TT",
+        "role": "Root for VLAN 20, secondary for VLAN 10",
+        "interfaces": [
+          "Fa0/1 · VLAN 10, PortFast + BPDU Guard",
+          "Gig0/1 · trunk to SW1",
+          "Gig0/2 · trunk to SW3",
+          "priority 4096 (VLAN 20), 8192 (VLAN 10)"
+        ]
+      }
+    },
+    {
+      "id": "sw3",
+      "type": "switch",
+      "label": "SW3",
+      "sublabel": "Priority 32768",
+      "x": 600,
+      "y": 410,
+      "details": {
+        "model": "Cisco 2960-24TT",
+        "role": "Access switch, default priority",
+        "interfaces": [
+          "Fa0/1 · VLAN 20, PortFast + BPDU Guard",
+          "Fa0/2 · VLAN 20, PortFast + BPDU Guard (spare)",
+          "Gig0/1 · trunk to SW2",
+          "Gig0/2 · trunk to SW1",
+          "priority 32768"
+        ]
+      }
+    },
+    {
+      "id": "sw4",
+      "type": "switch",
+      "label": "SW4",
+      "sublabel": "Test switch",
+      "x": 600,
+      "y": 580,
+      "details": {
+        "model": "Cisco 2960-24TT",
+        "role": "Temporary unconfigured test switch",
+        "interfaces": [
+          "Connected to SW3 Fa0/2 during the BPDU Guard test",
+          "No configuration"
+        ]
+      }
+    },
+    {
+      "id": "pc1",
+      "type": "pc",
+      "label": "PC1",
+      "sublabel": "VLAN 10 · .10.10",
+      "x": 120,
+      "y": 120,
+      "details": {
+        "model": "PC-PT",
+        "role": "VLAN 10 host on SW1 Fa0/1",
+        "interfaces": [
+          "Fa0 · 192.168.10.10/24",
+          "Gateway · none"
+        ]
+      }
+    },
+    {
+      "id": "pc2",
+      "type": "pc",
+      "label": "PC2",
+      "sublabel": "VLAN 20 · .20.10",
+      "x": 120,
+      "y": 400,
+      "details": {
+        "model": "PC-PT",
+        "role": "VLAN 20 host on SW1 Fa0/2",
+        "interfaces": [
+          "Fa0 · 192.168.20.10/24",
+          "Gateway · none"
+        ]
+      }
+    },
+    {
+      "id": "pc3",
+      "type": "pc",
+      "label": "PC3",
+      "sublabel": "VLAN 10 · .10.20",
+      "x": 830,
+      "y": 120,
+      "details": {
+        "model": "PC-PT",
+        "role": "VLAN 10 host on SW2 Fa0/1",
+        "interfaces": [
+          "Fa0 · 192.168.10.20/24",
+          "Gateway · none"
+        ]
+      }
+    },
+    {
+      "id": "pc4",
+      "type": "pc",
+      "label": "PC4",
+      "sublabel": "VLAN 20 · .20.20",
+      "x": 830,
+      "y": 410,
+      "details": {
+        "model": "PC-PT",
+        "role": "VLAN 20 host on SW3 Fa0/1",
+        "interfaces": [
+          "Fa0 · 192.168.20.20/24",
+          "Gateway · none"
+        ]
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "pc1-sw1",
+      "from": "pc1",
+      "to": "sw1",
+      "label": "VLAN 10 · edge",
+      "kind": "access"
+    },
+    {
+      "id": "pc2-sw1",
+      "from": "pc2",
+      "to": "sw1",
+      "label": "VLAN 20 · edge",
+      "kind": "access"
+    },
+    {
+      "id": "sw1-sw2",
+      "from": "sw1",
+      "to": "sw2",
+      "label": "Trunk · native 99",
+      "kind": "trunk"
+    },
+    {
+      "id": "sw1-sw3",
+      "from": "sw1",
+      "to": "sw3",
+      "label": "Trunk · native 99",
+      "kind": "trunk"
+    },
+    {
+      "id": "sw2-sw3",
+      "from": "sw2",
+      "to": "sw3",
+      "label": "Trunk · native 99",
+      "kind": "trunk"
+    },
+    {
+      "id": "pc3-sw2",
+      "from": "pc3",
+      "to": "sw2",
+      "label": "VLAN 10 · edge",
+      "kind": "access"
+    },
+    {
+      "id": "pc4-sw3",
+      "from": "pc4",
+      "to": "sw3",
+      "label": "VLAN 20 · edge",
+      "kind": "access"
+    },
+    {
+      "id": "sw3-sw4",
+      "from": "sw3",
+      "to": "sw4",
+      "label": "Fa0/2 · edge",
+      "kind": "access"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Baseline pings pass",
+      "detail": "PC1 pings PC3 in VLAN 10 and PC2 pings PC4 in VLAN 20. Both pass across the triangle. All trunks use native VLAN 99 and allow VLANs 10, 20, and 99. SW4 is not connected yet.",
+      "activeNodes": [
+        "pc1",
+        "pc2",
+        "pc3",
+        "pc4",
+        "sw1",
+        "sw2",
+        "sw3"
+      ],
+      "activeLinks": [
+        "pc1-sw1",
+        "pc2-sw1",
+        "pc3-sw2",
+        "pc4-sw3",
+        "sw1-sw2",
+        "sw1-sw3",
+        "sw2-sw3"
+      ],
+      "blockedLinks": [],
+      "blockedNodes": [],
+      "tone": "success",
+      "animate": true,
+      "output": "PC1> ping 192.168.10.20\nReply from 192.168.10.20: bytes=32 time<1ms TTL=128\n\nPC2> ping 192.168.20.20\nReply from 192.168.20.20: bytes=32 time<1ms TTL=128"
+    },
+    {
+      "title": "Explicit priorities set the roots",
+      "detail": "SW1 gets priority 4096 for VLAN 10 and 8192 for VLAN 20. SW2 gets priority 4096 for VLAN 20 and 8192 for VLAN 10. SW3 stays at 32768. Setting explicit values gives direct control over which switch wins each election.",
+      "activeNodes": [
+        "sw1",
+        "sw2",
+        "sw3"
+      ],
+      "activeLinks": [],
+      "blockedLinks": [],
+      "blockedNodes": [],
+      "tone": "accent",
+      "animate": false,
+      "output": "SW1(config)# spanning-tree vlan 10 priority 4096\nSW1(config)# spanning-tree vlan 20 priority 8192\nSW2(config)# spanning-tree vlan 10 priority 8192\nSW2(config)# spanning-tree vlan 20 priority 4096"
+    },
+    {
+      "title": "VLAN 10 blocks SW3 Gig0/1",
+      "detail": "For VLAN 10 the root is SW1. SW3's root port is Gig0/2 to SW1, and its alternate port is Gig0/1 to SW2, so SW3 Gig0/1 is blocking. The priority shown includes the VLAN ID in the extended system ID: 4096 on VLAN 10 appears as 4106.",
+      "activeNodes": [
+        "sw1",
+        "sw2",
+        "sw3"
+      ],
+      "activeLinks": [
+        "sw1-sw3",
+        "sw1-sw2"
+      ],
+      "blockedLinks": [
+        "sw2-sw3"
+      ],
+      "blockedNodes": [],
+      "tone": "accent",
+      "animate": false,
+      "output": "SW1# show spanning-tree vlan 10\nRoot ID  Priority 4106  This bridge is the root\n\nSW3# show spanning-tree vlan 10\nGig0/2  Role Root       Forwarding\nGig0/1  Role Alternate  Blocking"
+    },
+    {
+      "title": "VLAN 20 blocks SW3 Gig0/2",
+      "detail": "For VLAN 20 the root is SW2. SW3's root port is Gig0/1 to SW2, and its alternate port is Gig0/2 to SW1, so SW3 Gig0/2 is blocking. Priority 4096 on VLAN 20 appears as 4116. The two VLANs now use different paths through the triangle.",
+      "activeNodes": [
+        "sw1",
+        "sw2",
+        "sw3"
+      ],
+      "activeLinks": [
+        "sw1-sw2",
+        "sw2-sw3"
+      ],
+      "blockedLinks": [
+        "sw1-sw3"
+      ],
+      "blockedNodes": [],
+      "tone": "accent",
+      "animate": false,
+      "output": "SW2# show spanning-tree vlan 20\nRoot ID  Priority 4116  This bridge is the root\n\nSW3# show spanning-tree vlan 20\nGig0/1  Role Root       Forwarding\nGig0/2  Role Alternate  Blocking"
+    },
+    {
+      "title": "PortFast and BPDU Guard on edge ports",
+      "detail": "Every access port runs PortFast and BPDU Guard: SW1 Fa0/1 and Fa0/2, SW2 Fa0/1, and SW3 Fa0/1 and Fa0/2. PortFast skips listening and learning so a PC forwards right away. Neither command is configured on a trunk port.",
+      "activeNodes": [
+        "sw1",
+        "sw2",
+        "sw3",
+        "pc1",
+        "pc2",
+        "pc3",
+        "pc4"
+      ],
+      "activeLinks": [
+        "pc1-sw1",
+        "pc2-sw1",
+        "pc3-sw2",
+        "pc4-sw3"
+      ],
+      "blockedLinks": [],
+      "blockedNodes": [],
+      "tone": "success",
+      "animate": false,
+      "output": "SW1# show spanning-tree interface fa0/1\nPort   Role  State       Type\nFa0/1  Desg  Forwarding  Edge\n\nSW1# show running-config interface fa0/1\n spanning-tree portfast\n spanning-tree bpduguard enable"
+    },
+    {
+      "title": "BPDU Guard err-disables SW3 Fa0/2",
+      "detail": "A temporary unconfigured 2960, SW4, is connected to SW3 Fa0/2. The PortFast edge port receives BPDUs and immediately goes err-disabled. The rogue switch is cut off, and VLAN 10 and VLAN 20 pings still pass.",
+      "activeNodes": [
+        "sw3",
+        "sw4"
+      ],
+      "activeLinks": [],
+      "blockedLinks": [
+        "sw3-sw4"
+      ],
+      "blockedNodes": [],
+      "tone": "danger",
+      "animate": true,
+      "output": "SW3# show interfaces status\nFa0/2  err-disabled  VLAN 20  PortFast + BPDU Guard\n\nSW3# show interfaces status err-disabled\nFa0/2  bpduguard\n\nPC1> ping 192.168.10.20\nReply from 192.168.10.20: bytes=32 time<1ms TTL=128"
+    },
+    {
+      "title": "Recover the err-disabled port",
+      "detail": "SW4 is removed, then SW3 Fa0/2 is recovered with shutdown and no shutdown. The port must be recovered manually after the cause is gone; it clears err-disabled and returns to forwarding with PortFast. No issues came up during the lab.",
+      "activeNodes": [
+        "sw3"
+      ],
+      "activeLinks": [],
+      "blockedLinks": [],
+      "blockedNodes": [],
+      "tone": "success",
+      "animate": true,
+      "output": "SW3(config)# interface fastEthernet 0/2\nSW3(config-if)# shutdown\nSW3(config-if)# no shutdown\n\nSW3# show interfaces status\nFa0/2  connected  VLAN 20  PortFast + BPDU Guard"
+    }
+  ]
+}

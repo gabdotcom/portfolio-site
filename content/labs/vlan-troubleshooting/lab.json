@@ -1,0 +1,18 @@
+{
+  "slug": "vlan-troubleshooting",
+  "title": "VLAN and Trunk Troubleshooting",
+  "summary": "Broke a working two-switch trunk four different ways, then diagnosed and fixed each fault from show output.",
+  "category": "Switching",
+  "difficulty": "Intermediate",
+  "featured": true,
+  "featuredRank": 1,
+  "order": 5,
+  "date": "Dec 2026",
+  "dateISO": "2026-12-16",
+  "tools": ["Cisco Packet Tracer", "2 × Cisco 2960"],
+  "tags": ["Troubleshooting", "802.1Q", "Native VLAN", "Allowed VLANs"],
+  "githubPath": "01-Layer2-Switching/vlan-troubleshooting",
+  "pktFile": "lab.pkt",
+  "configFile": "configs.txt",
+  "screenshot": "topology.png"
+}

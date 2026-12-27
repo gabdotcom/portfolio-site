@@ -1,0 +1,262 @@
+{
+  "nodes": [
+    {
+      "id": "sw1",
+      "type": "switch",
+      "label": "SW1",
+      "sublabel": "SVI 99 · .99.1",
+      "x": 330,
+      "y": 340,
+      "details": {
+        "model": "Cisco 2960-24TT",
+        "role": "Access switch, VLAN 10 and 20",
+        "interfaces": [
+          "Gig0/1 · 802.1Q trunk to SW2",
+          "Trunk native VLAN 99 · allowed 10,20,99",
+          "Fa0/1 · VLAN 10, Fa0/2 · VLAN 20",
+          "SVI Vlan99 · 192.168.99.1/24"
+        ]
+      }
+    },
+    {
+      "id": "sw2",
+      "type": "switch",
+      "label": "SW2",
+      "sublabel": "SVI 99 · .99.2",
+      "x": 630,
+      "y": 340,
+      "details": {
+        "model": "Cisco 2960-24TT",
+        "role": "Access switch, VLAN 10 and 20",
+        "interfaces": [
+          "Gig0/1 · 802.1Q trunk to SW1",
+          "Trunk native VLAN 99 · allowed 10,20,99",
+          "Fa0/1 · VLAN 10, Fa0/2 · VLAN 20",
+          "SVI Vlan99 · 192.168.99.2/24"
+        ]
+      }
+    },
+    {
+      "id": "pc0",
+      "type": "pc",
+      "label": "PC0",
+      "sublabel": "VLAN 10 · .10.10",
+      "x": 110,
+      "y": 220,
+      "details": {
+        "model": "PC-PT",
+        "role": "VLAN 10 host on SW1 Fa0/1",
+        "interfaces": [
+          "Fa0 · 192.168.10.10/24",
+          "Gateway · none"
+        ]
+      }
+    },
+    {
+      "id": "pc1",
+      "type": "pc",
+      "label": "PC1",
+      "sublabel": "VLAN 20 · .20.10",
+      "x": 330,
+      "y": 150,
+      "details": {
+        "model": "PC-PT",
+        "role": "VLAN 20 host on SW1 Fa0/2",
+        "interfaces": [
+          "Fa0 · 192.168.20.10/24",
+          "Gateway · none"
+        ]
+      }
+    },
+    {
+      "id": "pc2",
+      "type": "pc",
+      "label": "PC2",
+      "sublabel": "VLAN 10 · .10.20",
+      "x": 630,
+      "y": 150,
+      "details": {
+        "model": "PC-PT",
+        "role": "VLAN 10 host on SW2 Fa0/1",
+        "interfaces": [
+          "Fa0 · 192.168.10.20/24",
+          "Gateway · none"
+        ]
+      }
+    },
+    {
+      "id": "pc3",
+      "type": "pc",
+      "label": "PC3",
+      "sublabel": "VLAN 20 · .20.20",
+      "x": 850,
+      "y": 220,
+      "details": {
+        "model": "PC-PT",
+        "role": "VLAN 20 host on SW2 Fa0/2",
+        "interfaces": [
+          "Fa0 · 192.168.20.20/24",
+          "Gateway · none"
+        ]
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "pc0-sw1",
+      "from": "pc0",
+      "to": "sw1",
+      "label": "VLAN 10",
+      "kind": "access"
+    },
+    {
+      "id": "pc1-sw1",
+      "from": "pc1",
+      "to": "sw1",
+      "label": "VLAN 20",
+      "kind": "access"
+    },
+    {
+      "id": "sw1-sw2",
+      "from": "sw1",
+      "to": "sw2",
+      "label": "Trunk · native 99",
+      "kind": "trunk"
+    },
+    {
+      "id": "pc2-sw2",
+      "from": "pc2",
+      "to": "sw2",
+      "label": "VLAN 10",
+      "kind": "access"
+    },
+    {
+      "id": "pc3-sw2",
+      "from": "pc3",
+      "to": "sw2",
+      "label": "VLAN 20",
+      "kind": "access"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Baseline: same-VLAN pings pass",
+      "detail": "PC0 and PC2 are both in VLAN 10 on different switches, and the ping passes across the trunk. PC1 and PC3 also pass in VLAN 20. PC0 to PC1 fails as expected because there is no router, and the VLAN 99 SVIs can reach each other.",
+      "activeNodes": [
+        "pc0",
+        "sw1",
+        "sw2",
+        "pc2"
+      ],
+      "activeLinks": [
+        "pc0-sw1",
+        "sw1-sw2",
+        "pc2-sw2"
+      ],
+      "blockedLinks": [],
+      "blockedNodes": [],
+      "tone": "success",
+      "animate": true,
+      "output": "PC0> ping 192.168.10.20\nReply from 192.168.10.20: bytes=32 time<1ms TTL=128\n\nSW1> ping 192.168.99.2\nReply from 192.168.99.2: bytes=32 time<1ms TTL=255\n\nPC0> ping 192.168.20.10\nRequest timed out."
+    },
+    {
+      "title": "Drill 1: trunk set to access mode",
+      "detail": "SW1 Gig0/1 is changed to access VLAN 10. Every cross-switch ping fails because the link no longer carries tagged VLANs. show interfaces trunk stops listing Gig0/1, and show interfaces gig0/1 switchport shows access mode. Restoring trunk mode, native VLAN 99, and allowed VLANs 10, 20, 99 fixes it.",
+      "activeNodes": [
+        "pc0",
+        "sw1",
+        "sw2",
+        "pc2"
+      ],
+      "activeLinks": [
+        "pc0-sw1",
+        "pc2-sw2"
+      ],
+      "blockedLinks": [
+        "sw1-sw2"
+      ],
+      "blockedNodes": [],
+      "tone": "danger",
+      "animate": true,
+      "output": "SW1# show interfaces trunk\n(no trunk ports listed)\n\nSW1# show interfaces gig0/1 switchport\nAdministrative Mode: static access\nAccess Mode VLAN: 10"
+    },
+    {
+      "title": "Drill 2: VLAN 20 removed from allowed list",
+      "detail": "VLAN 20 is removed from SW1's allowed list. VLAN 10 still passes and the VLAN 99 SVI ping still works, but VLAN 20 fails. show interfaces trunk on SW1 lists allowed VLANs 10, 99 while SW2 still allows 10, 20, 99. Adding VLAN 20 back to the allowed list fixes it.",
+      "activeNodes": [
+        "pc1",
+        "sw1",
+        "sw2",
+        "pc3"
+      ],
+      "activeLinks": [
+        "pc1-sw1",
+        "pc3-sw2"
+      ],
+      "blockedLinks": [
+        "sw1-sw2"
+      ],
+      "blockedNodes": [],
+      "tone": "danger",
+      "animate": true,
+      "output": "SW1# show interfaces trunk\nVlans allowed on trunk: 10,99\n\nSW2# show interfaces trunk\nVlans allowed on trunk: 10,20,99"
+    },
+    {
+      "title": "Drill 3: native VLAN mismatch",
+      "detail": "SW2's trunk native VLAN is changed to 1. VLAN 10 and VLAN 20 pings still pass because tagged traffic is unaffected, but the VLAN 99 SVI ping fails. show interfaces trunk shows native VLAN 99 on SW1 and native VLAN 1 on SW2. Setting SW2 back to native VLAN 99 fixes it. A mismatch is also a security risk.",
+      "activeNodes": [
+        "sw1",
+        "sw2"
+      ],
+      "activeLinks": [
+        "sw1-sw2"
+      ],
+      "blockedLinks": [],
+      "blockedNodes": [],
+      "tone": "danger",
+      "animate": true,
+      "output": "SW1# show interfaces trunk\nGig0/1  802.1q  trunking  Native vlan 99\n\nSW2# show interfaces trunk\nGig0/1  802.1q  trunking  Native vlan 1"
+    },
+    {
+      "title": "Drill 4: VLAN 20 deleted on SW2",
+      "detail": "VLAN 20 is deleted on SW2. VLAN 10 passes and the VLAN 99 SVI still passes, but VLAN 20 fails. show vlan brief on SW2 has no VLAN 20, the trunk active VLAN list lacks 20, and Fa0/2 goes inactive. Recreating VLAN 20 and reassigning Fa0/2 fixes it.",
+      "activeNodes": [
+        "pc1",
+        "sw1",
+        "sw2",
+        "pc3"
+      ],
+      "activeLinks": [
+        "pc1-sw1",
+        "pc3-sw2"
+      ],
+      "blockedLinks": [
+        "sw1-sw2"
+      ],
+      "blockedNodes": [],
+      "tone": "danger",
+      "animate": true,
+      "output": "SW2# show vlan brief\n10  SALES        active  Fa0/1\n99  NATIVE-MGMT  active\n(VLAN 20 is missing; Fa0/2 is inactive)\n\nSW2# show interfaces trunk\nVlans allowed and active in management domain: 10,99"
+    },
+    {
+      "title": "Combined challenge fixed",
+      "detail": "VLAN 20 removed from SW1's allowed list and SW2's native VLAN set to 1 are applied at the same time. VLAN 10 passes, VLAN 20 fails, and the VLAN 99 SVI ping fails. Split the scope: one VLAN points at the allowed list or local VLAN, all VLANs point at the trunk, and only native traffic points at a native VLAN mismatch. Both faults are fixed and the baseline passes again.",
+      "activeNodes": [
+        "pc0",
+        "sw1",
+        "sw2",
+        "pc2"
+      ],
+      "activeLinks": [
+        "pc0-sw1",
+        "sw1-sw2",
+        "pc2-sw2"
+      ],
+      "blockedLinks": [],
+      "blockedNodes": [],
+      "tone": "success",
+      "animate": true,
+      "output": "PC0> ping 192.168.10.20\nReply from 192.168.10.20: bytes=32 time<1ms TTL=128\n\nPC1> ping 192.168.20.20\nReply from 192.168.20.20: bytes=32 time<1ms TTL=128\n\nSW1> ping 192.168.99.2\nReply from 192.168.99.2: bytes=32 time<1ms TTL=255"
+    }
+  ]
+}

@@ -30,6 +30,7 @@ const labMetaSchema = z.object({
   featuredRank: z.number().optional(),
   order: z.number(),
   date: z.string(),
+  dateISO: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   tools: z.array(z.string()),
   tags: z.array(z.string()),
   githubPath: z.string(),
@@ -126,6 +127,13 @@ function readLab(slug: string): Lab {
   content = content.replace(
     /\]\((?:\.\/)?(topology\.png|configs\.txt|lab\.pkt)\)/g,
     `](/labs/${slug}/$1)`,
+  );
+
+  // Sibling-lab links like ../ssh-remote-management/ are relative to the
+  // archive folder on GitHub; point them at the site routes instead.
+  content = content.replace(
+    /\]\(\.\.\/([a-z0-9-]+)\/?\)/g,
+    "](/labs/$1)",
   );
 
   return {

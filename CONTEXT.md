@@ -1,11 +1,11 @@
 # Gabriel Reyes Portfolio - Project Context
 
-Last updated: 2026-12-12
+Last updated: 2026-12-27
 Repository: `/home/yel/Documents/portfolio-site`
 Remote: `https://github.com/gabdotcom/portfolio-site.git`
 Live site: `https://gabriel-reyes.vercel.app`
 Branch: `main`, tracking `origin/main`
-Dev server: not running
+Dev server: local review server on `http://localhost:3000` (`npm run start -- -p 3000`), served from the revision 4 build
 Stack: Next.js 16.5.1 (Turbopack, Cache Components), React 19.3.1, Tailwind CSS 4, Motion, React Flow, MDX, PDFKit
 
 ## What this is
@@ -41,8 +41,8 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
 | CV PDF | `/resume/gabriel-reyes-resume.pdf` (ATS-friendly, generated with PDFKit) |
 | CV page | `/cv` |
 | Target resume | `/cv/target` (noindex planning draft for 2027) |
-| Availability | Open to entry-level NOC and network operations roles |
-| Certification | CCNA 200-301 in progress, target early 2027 |
+| Availability | Open to entry-level NOC and network operations roles; open to shifting and night schedules |
+| Certification | CCNA 200-301 in progress. Plan: sit v1.1 by its last test day, Feb 2, 2027; fall back to v2.0 from Feb 3, 2027. |
 | Education | BS Information Technology, Divine Word College of Legazpi, graduated June 2026 |
 
 ## Routes
@@ -147,6 +147,70 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
     - Independent Network Study is now `Oct 2026 - present`. The CV PDF was regenerated and verified as one A4 page.
     - Scroll reveal verified on Home, About, Labs, Contact, and a lab detail page at 1440px and 390px. Each wrapper animates again after scrolling down, up, and down again. No horizontal overflow and no console errors.
 
+## Revision 4 status
+
+### Done
+
+1. Four new labs added in dependency order
+   - `vtp-server-client-transparent` (order 4, Intermediate, Dec 15, 2026)
+   - `vlan-troubleshooting` (order 5, Intermediate, Dec 16, 2026)
+   - `stp-fundamentals` (order 6, Intermediate, Dec 18, 2026)
+   - `stp-tuning` (order 7, Advanced, Dec 26, 2026)
+   - Full order: 1 `department-vlan-build`, 2 `router-on-a-stick`, 3 `enterprise-multiswitch-trunking`, 4 `vtp-server-client-transparent`, 5 `vlan-troubleshooting`, 6 `stp-fundamentals`, 7 `stp-tuning`, 8 `svi-vty-management`, 9 `ssh-remote-management`.
+   - Each new lab has `content/labs/<slug>/` with `README.md`, `lab.json` and `topology.json`, plus `public/labs/<slug>/` with `topology.png`, `configs.txt` and `lab.pkt` copied from `/home/yel/pt/saves/`.
+   - The five existing lab READMEs were re-synced from the cleaned archive at `c9fed5e`.
+
+2. Featured labs and metadata
+   - Featured: 1 `vlan-troubleshooting`, 2 `router-on-a-stick`, 3 `ssh-remote-management`.
+   - `enterprise-multiswitch-trunking` is no longer featured.
+   - `lab.json` now requires `dateISO`; `src/app/labs/[slug]/page.tsx` uses it for JSON-LD `datePublished`.
+   - Oct 2026 labs: 2026-10-17 (department, router), 2026-10-21 (enterprise), 2026-10-22 (svi), 2026-10-26 (ssh).
+
+3. Interactive topologies and README rendering
+   - Custom `topology.json` for VTP (3 nodes, 5 steps), VLAN troubleshooting (6 nodes, 6 steps), STP Fundamentals (7 nodes, 6 steps), STP Tuning (8 nodes, 7 steps).
+   - STP Tuning includes temporary SW4, connected only during the BPDU Guard steps; it is dimmed in other steps.
+   - Node sublabels were shortened to fit the 178px device card without ellipsis.
+   - `src/lib/labs.ts` rewrites README `topology.png`, `configs.txt` and `lab.pkt` links to `/labs/<slug>/...`, and rewrites sibling `../<slug>/` links to `/labs/<slug>`.
+   - `src/components/mdx/mdx-components.tsx` renders `.txt`, `.pkt`, `.png` and `.pdf` links as plain anchors with `target="_blank"` so static files bypass client routing.
+   - The `.pkt` downloads live under `public/labs/`; the archive does not store binary saves.
+
+4. Experience sticky layout
+   - `ExperienceSection` now keeps `SectionHeading` inside the left sticky wrapper above the Based in card. Heading and card stay pinned below the 72px header while the timeline scrolls.
+   - No scroll locking. Mobile stays stacked and nothing sticks.
+   - Sticky column is 370px tall, fits 1366x768 and 1440x900.
+
+5. Copy and content refresh
+   - Home: Toolbox Switching tags include STP/PVST+, VTP, PortFast/BPDU Guard, trunk troubleshooting. `next_in_queue` no longer lists STP and adds EtherChannel. Lab method mentions spanning-tree output. Roadmap link now points to the archive README and reads `Browse the lab index`.
+   - `/labs`: metadata description includes VTP, STP and trunk troubleshooting. Source card wording changed to archive READMEs/configs/topology with `.pkt` saves hosted on this site. Button now `Browse lab index` to archive README.
+   - `/about`: coverage map now 11 rows (VTP, VLAN and trunk troubleshooting, STP/PortFast/BPDU Guard Documented; EtherChannel and OSPF Next; ACLs and port security Queued). Process step 03 checks spanning-tree output. Step 04 explains `.pkt` hosting. Link is `Lab index on GitHub` to archive README.
+   - `/contact`: lab blurb points to the VLAN and trunk troubleshooting lab.
+   - `src/lib/profile.ts`: Independent Network Study bullets, tags and Networking skill line include VTP, STP, PortFast/BPDU Guard and troubleshooting.
+   - Metadata keywords, home JSON-LD `knowsAbout`, `/cv` summary and Lab Topics (all nine labs), `README.md`.
+   - All `ROADMAP.md` links removed; the archive has no roadmap file.
+
+6. ATS resume, web CV and target resume
+   - `content/resume/ats.json`: summary adds VTP and STP; skills split into Networking, Troubleshooting, Systems, Data and development, Documentation, with STP, PVST+, PortFast, BPDU Guard, SVI and VTY spelled without slash breaks; projects are now Independent Network Study, VLAN and Trunk Troubleshooting, STP Tuning.
+   - `scripts/generate-resume.mjs` keywords add VTP, STP and trunk troubleshooting. `npm run resume` reports content ending at 792.6pt against the 807.9pt limit. PDF is one A4 page, about 5.8 KB.
+   - `/cv` summary matches the ATS summary and lists all nine labs under Lab Topics.
+   - `/cv/target`: summary and target Networking skills updated; roadmap now says sit CCNA v1.1 by its last test day Feb 2, 2027, fall back to v2.0 (adds AI/operations topics and more troubleshooting), and apply for NOC roles in parallel. Page renders all `experienceEntries`, so Independent Network Study appears under `Current Experience and Study`.
+
+7. Verification
+   - `npm run lint`, `npm run typecheck` and `npm run build` pass. Build generates 22 static pages and all nine `/labs/<slug>` routes.
+   - Static checks: no em dashes in `src`, `content`, `scripts`; no banned copy or lab counts; no `ROADMAP` references; all lab JSON parses.
+   - Local production server: all routes, PDF, `.pkt`, `configs.txt`, `topology.png` and `sitemap.xml` return 200.
+   - Playwright sweep at 1440x900 and 390x844: no horizontal overflow on Home, Labs, nine lab pages, About, Contact, CV and target. No console or page errors.
+   - `/labs` filters: All 9, Switching 6, Routing 1, Management 1, Security 1. Dependency order confirmed.
+   - Lab viewer: new labs show the right step counts (5/6/6/7), no node overlap, nodes inside the canvas, README images load, JSON-LD dates correct, `show` output per step rendered.
+   - Reviewed screenshots for home featured cards, pinned Experience, labs index, new lab viewers, About, CV, target and mobile home/lab.
+
+### Still open
+
+1. Revision 4 is committed locally on `main` only. It has not been pushed. Pushing `main` auto-deploys to Vercel, so push only after user approval.
+2. Rotate the GitHub token used for the first push. It was entered manually and should be replaced with a fresh token or an SSH key.
+3. Optional: attach a custom domain and set `NEXT_PUBLIC_SITE_URL`.
+4. Keep adding labs and update the target page as CCNA and each planned project is completed. Next topics: EtherChannel, OSPF, ACLs and port security.
+5. Decision: keep functional filter counts on `/labs` (`9 LABS SHOWN` and per-category counts). These are UI counts, not marketing claims.
+
 ## Revision 3 status
 
 ### Done
@@ -172,7 +236,7 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
 
 4. Deployment
    - GitHub site repo: `gabdotcom/portfolio-site`, public, default branch `main`.
-   - Lab archive: `gabdotcom/networking-labs-portfolio`, public, `main` at `89d651b`.
+   - Lab archive: `gabdotcom/networking-labs-portfolio`, public, `main` at `c9fed5e` (cleaned, no em dashes).
    - Vercel production: `https://gabriel-reyes.vercel.app`.
    - Vercel auto-deploys pushes to `main`. No environment variables are required.
 
@@ -183,12 +247,9 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
    - `/cv` and `/cv/target` checked at 1440px and 390px with no horizontal overflow and no console errors.
    - `/cv/target` emits `noindex, nofollow`.
 
-### Still open
+### Still open (superseded by revision 4)
 
-1. Rotate the GitHub token used for the first push. It was entered manually and should be replaced with a fresh token or an SSH key.
-2. Optional: attach a custom domain and set `NEXT_PUBLIC_SITE_URL`.
-3. Keep adding labs and update the target page as CCNA and each planned project is completed.
-4. Confirm whether the functional filter count on `/labs` stays. `LabsExplorer` currently shows `5 LABS SHOWN` and per-category counts. These are UI counts, not marketing claims. Decision so far: keep them.
+Token rotation and the optional custom domain remain open. The filter count question was decided in revision 4: keep them.
 
 ## Homepage order
 
@@ -211,6 +272,20 @@ Current order in `src/lib/profile.ts`:
 4. Independent Network Study, Cisco Packet Tracer public archive, Oct 2026 to present
 
 The `timeline` export inserts education between the internship and independent study for Home and About.
+
+## Lab catalog
+
+| Order | Slug | Title | Category | Difficulty | Featured | Date | dateISO |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `department-vlan-build` | Department VLAN Build | Switching | Beginner | No | Oct 2026 | 2026-10-17 |
+| 2 | `router-on-a-stick` | Router-on-a-Stick Inter-VLAN Routing | Routing | Intermediate | 2 | Oct 2026 | 2026-10-17 |
+| 3 | `enterprise-multiswitch-trunking` | Enterprise Multi-Switch Trunking | Switching | Intermediate | No | Oct 2026 | 2026-10-21 |
+| 4 | `vtp-server-client-transparent` | VTP Server, Client, and Transparent Modes | Switching | Intermediate | No | Dec 2026 | 2026-12-15 |
+| 5 | `vlan-troubleshooting` | VLAN and Trunk Troubleshooting | Switching | Intermediate | 1 | Dec 2026 | 2026-12-16 |
+| 6 | `stp-fundamentals` | STP Fundamentals | Switching | Intermediate | No | Dec 2026 | 2026-12-18 |
+| 7 | `stp-tuning` | STP Tuning | Switching | Advanced | No | Dec 2026 | 2026-12-26 |
+| 8 | `svi-vty-management` | In-Band Switch Management | Management | Intermediate | No | Oct 2026 | 2026-10-22 |
+| 9 | `ssh-remote-management` | SSH Remote Management | Security | Intermediate | 3 | Oct 2026 | 2026-10-26 |
 
 ## Key files
 
@@ -236,7 +311,8 @@ The `timeline` export inserts education between the internship and independent s
 | `src/app/labs/[slug]/page.tsx` | Lab detail page |
 | `src/app/globals.css` | Theme, intro, marquee, portrait treatment, CV print styles |
 | `src/app/layout.tsx` | Intro script, global metadata, layout |
-| `content/labs/*` | Lab metadata, README, topology, copied from the source archive |
+| `content/labs/*` | Lab metadata, README, topology (nine labs, synced from the cleaned archive) |
+| `public/labs/<slug>/` | Topology PNG, configs.txt and lab.pkt download per lab |
 | `public/tools/*.svg` | Local tool logos for the marquee |
 | `public/resume/gabriel-reyes-resume.pdf` | Generated one-page ATS PDF |
 | `public/og.png` | Generated social card |
@@ -277,7 +353,7 @@ The `timeline` export inserts education between the internship and independent s
 
 ## Lab content sync note
 
-The copies under `content/labs/` were edited to remove em dashes from rendered README and topology copy. The source archive at `/home/yel/Documents/networking-labs-portfolio` was not touched. Any future sync from that archive must reapply the punctuation and copy rules, or the em dashes will return.
+The source archive at `/home/yel/Documents/networking-labs-portfolio` is clean on `main` (`c9fed5e`); its READMEs no longer contain em dashes. The nine READMEs under `content/labs/` are copied from that archive. When syncing a lab again, copy the README and topology PNG/configs from the archive, copy the `.pkt` from `/home/yel/pt/saves/`, check `lab.json` and `topology.json`, and re-check the punctuation and copy rules. Relative README links are rewritten at load time by `src/lib/labs.ts`; do not hand-edit them.
 
 ## Commands and verification
 
@@ -301,6 +377,7 @@ The OG image is generated from a local 1200x630 HTML card. The current card sour
 
 ## Next move
 
-1. Verify the live routes after the next push.
-2. Rotate the GitHub token and store the replacement.
-3. Add the next lab or complete the first planned project, then update `/cv/target`.
+1. User reviews the local site at `http://localhost:3000`.
+2. After approval, push `main` to origin, which auto-deploys Vercel, and verify the live routes and PDF.
+3. Rotate the GitHub token and store the replacement.
+4. Add the next lab or complete the first planned project, then update `/cv/target`.

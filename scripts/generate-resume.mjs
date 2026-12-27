@@ -24,7 +24,7 @@ const doc = new PDFDocument({
     Author: "Gabriel Cano Reyes",
     Subject: "Entry-Level NOC / Network Operations Resume",
     Keywords:
-      "NOC, network operations, CCNA, VLAN, 802.1Q, inter-VLAN routing, SSH, Packet Tracer, Fedora Linux",
+      "NOC, network operations, CCNA, VLAN, 802.1Q, VTP, STP, trunk troubleshooting, inter-VLAN routing, SSH, Packet Tracer, Fedora Linux",
     Creator: "portfolio-site resume generator",
     Producer: "pdfkit",
   },

@@ -36,9 +36,7 @@ export const metadata: Metadata = {
 };
 
 export default function TargetCvPage() {
-  const workEntries = experienceEntries.filter(
-    (entry) => entry.kind !== "practice",
-  );
+  const currentEntries = experienceEntries;
 
   return (
     <div className="cv-shell px-4 py-10 sm:px-6 sm:py-14">
@@ -212,9 +210,9 @@ export default function TargetCvPage() {
         </section>
 
         <section className="mt-4">
-          <h2 className="cv-section-title">Current Experience</h2>
+          <h2 className="cv-section-title">Current Experience and Study</h2>
           <div className="mt-2.5 space-y-3">
-            {workEntries.map((entry) => (
+            {currentEntries.map((entry) => (
               <div key={entry.org}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                   <h3 className="cv-entry-title">{entry.role}</h3>

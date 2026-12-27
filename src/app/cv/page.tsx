@@ -154,12 +154,12 @@ export default function CvPage() {
               <h2 className="cv-section-title">Professional Summary</h2>
               <p className="mt-2 text-[12.5px] leading-[1.55] text-[#334155]">
                 BSIT graduate (June 2026) with hands-on Cisco Packet Tracer
-                experience in VLANs, 802.1Q trunking, inter-VLAN routing, SVI
-                and VTY management, and SSH hardening. Maintain a public lab
-                archive with topologies, configurations, verification output,
-                and documented fixes. CCNA 200-301 in progress (target early
-                2027). Seeking an entry-level NOC or network operations role.
-                Open to shifting and night schedules.
+                experience in VLANs, 802.1Q trunking, VTP, STP, inter-VLAN
+                routing, SVI and VTY management, and SSH hardening. Maintain a
+                public lab archive with topologies, configurations, verification
+                output, and documented fixes. CCNA 200-301 in progress (target
+                early 2027). Seeking an entry-level NOC or network operations
+                role. Open to shifting and night schedules.
               </p>
             </section>
 
@@ -264,6 +264,10 @@ export default function CvPage() {
               <h2 className="cv-section-title">Lab Topics</h2>
               <ul className="mt-2 space-y-1.5">
                 {[
+                  "VLAN and Trunk Troubleshooting",
+                  "STP Tuning",
+                  "STP Fundamentals",
+                  "VTP Server, Client, and Transparent Modes",
                   "Enterprise Multi-Switch Trunking",
                   "Router-on-a-Stick Inter-VLAN Routing",
                   "SSH Remote Management",

@@ -12,7 +12,11 @@ export const mdxComponents: MDXComponents = {
     </div>
   ),
   a: ({ href = "", children, ...props }) => {
-    if (href.startsWith("http")) {
+    // Static lab files live in /public and must not go through client-side
+    // routing, so open them with a plain anchor.
+    const isStaticFile = /\.(txt|pkt|png|pdf)$/i.test(href);
+
+    if (href.startsWith("http") || isStaticFile) {
       return (
         <a href={href} target="_blank" rel="noreferrer" {...props}>
           {children}

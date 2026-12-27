@@ -1,0 +1,17 @@
+{
+  "slug": "stp-tuning",
+  "title": "STP Tuning",
+  "summary": "Set explicit bridge priorities, added PortFast and BPDU Guard to edge ports, and watched BPDU Guard err-disable a port when a rogue switch connected.",
+  "category": "Switching",
+  "difficulty": "Advanced",
+  "featured": false,
+  "order": 7,
+  "date": "Dec 2026",
+  "dateISO": "2026-12-26",
+  "tools": ["Cisco Packet Tracer", "4 × Cisco 2960"],
+  "tags": ["STP", "PortFast", "BPDU Guard", "Root Bridge", "Err-disable"],
+  "githubPath": "01-Layer2-Switching/stp-tuning",
+  "pktFile": "lab.pkt",
+  "configFile": "configs.txt",
+  "screenshot": "topology.png"
+}

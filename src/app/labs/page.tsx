@@ -9,10 +9,12 @@ import { Reveal } from "@/components/reveal";
 import { getAllLabs } from "@/lib/labs";
 import { site } from "@/lib/site";
 
+const labsDescription =
+  "Cisco Packet Tracer labs covering VLANs, 802.1Q trunking, VTP, STP, trunk troubleshooting, router-on-a-stick, in-band management, and SSH hardening.";
+
 export const metadata: Metadata = {
   title: "Labs",
-  description:
-    "Cisco Packet Tracer labs covering VLANs, 802.1Q trunking, router-on-a-stick, in-band management, and SSH hardening.",
+  description: labsDescription,
   alternates: {
     canonical: "/labs",
   },
@@ -20,15 +22,13 @@ export const metadata: Metadata = {
     type: "website",
     url: "/labs",
     title: `Labs · ${site.name} / Network Portfolio`,
-    description:
-      "Cisco Packet Tracer labs covering VLANs, 802.1Q trunking, router-on-a-stick, in-band management, and SSH hardening.",
+    description: labsDescription,
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "Gabriel Reyes lab archive" }],
   },
   twitter: {
     card: "summary_large_image",
     title: `Labs · ${site.name} / Network Portfolio`,
-    description:
-      "Cisco Packet Tracer labs covering VLANs, 802.1Q trunking, router-on-a-stick, in-band management, and SSH hardening.",
+    description: labsDescription,
     images: ["/og.png"],
   },
 };
@@ -84,9 +84,9 @@ export default function LabsPage() {
                 Every lab maps to a GitHub folder.
               </h2>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-400">
-                Each folder has the original README, configuration file, Packet
-                Tracer file, and commit history. Nothing is staged for the
-                website.
+                Each folder has the lab README, configuration file, topology
+                diagram, and commit history. The Packet Tracer saves are hosted
+                on this site.
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[8px] uppercase tracking-[0.14em] text-slate-600">
                 <span className="flex items-center gap-1.5">
@@ -108,12 +108,12 @@ export default function LabsPage() {
                 Open the archive
               </ButtonLink>
               <ButtonLink
-                href={`${site.labRepo}/blob/main/ROADMAP.md`}
+                href={`${site.labRepo}/blob/main/README.md`}
                 external
                 variant="secondary"
                 icon={<ArrowUpRight className="size-3.5" />}
               >
-                View roadmap
+                Browse lab index
               </ButtonLink>
             </div>
           </div>

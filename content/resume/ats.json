@@ -22,18 +22,18 @@
       }
     ]
   },
-  "summary": "BSIT graduate (June 2026) with hands-on Cisco Packet Tracer experience in VLANs, 802.1Q trunking, inter-VLAN routing, SVI and VTY management, and SSH hardening. Maintain a public lab archive with topologies, configurations, verification output, and documented fixes. CCNA 200-301 in progress (target early 2027). Seeking an entry-level NOC or network operations role. Open to shifting and night schedules.",
+  "summary": "BSIT graduate (June 2026) with hands-on Cisco Packet Tracer experience in VLANs, 802.1Q trunking, VTP, STP, inter-VLAN routing, SVI and VTY management, and SSH hardening. Maintain a public lab archive with topologies, configurations, verification output, and documented fixes. CCNA 200-301 in progress (target early 2027). Seeking an entry-level NOC or network operations role. Open to shifting and night schedules.",
   "certifications": [
     "CCNA 200-301, Cisco - In progress (target early 2027)"
   ],
   "skills": [
     {
       "label": "Networking",
-      "value": "TCP/IP, subnetting, VLANs, 802.1Q trunking, router-on-a-stick, SVI/VTY, SSH, ACLs, DHCP, DNS, Cisco IOS, Cisco Packet Tracer"
+      "value": "TCP/IP, subnetting, VLANs, 802.1Q trunking, VTP, STP, PVST+, PortFast, BPDU Guard, router-on-a-stick, SVI and VTY, SSH, ACLs, DHCP, DNS, Cisco IOS, Cisco Packet Tracer"
     },
     {
       "label": "Troubleshooting",
-      "value": "ping, traceroute, show commands, connectivity verification, root-cause analysis, documentation"
+      "value": "ping, traceroute, show commands, trunk and VLAN troubleshooting, spanning-tree verification, connectivity testing, root-cause analysis"
     },
     {
       "label": "Systems",
@@ -54,27 +54,27 @@
       "subtitle": "Cisco Packet Tracer | Public lab archive",
       "period": "Oct 2026 - Present",
       "bullets": [
-        "Built a public lab archive covering department VLANs, 802.1Q trunking, router-on-a-stick inter-VLAN routing, in-band switch management with SVI and VTY, and SSHv2 remote management.",
+        "Built a public lab archive covering VLANs, 802.1Q trunking, VTP, router-on-a-stick, STP, PortFast and BPDU Guard, in-band management, and SSHv2.",
         "Verified each design with show commands and ping tests, then documented what failed, why it failed, and how it was fixed.",
         "Published topologies, configurations, and verification output at github.com/gabdotcom/networking-labs-portfolio."
       ]
     },
     {
-      "title": "Enterprise Multi-Switch Trunking and Inter-VLAN Routing",
+      "title": "VLAN and Trunk Troubleshooting",
       "subtitle": "Cisco Packet Tracer",
       "period": "2026",
       "bullets": [
-        "Configured 802.1Q trunks between two switches and router subinterfaces to route between VLAN 10 (Sales) and VLAN 20 (Engineering).",
-        "Verified trunk status, subinterface state, and end-to-end inter-VLAN connectivity with show commands and ping tests."
+        "Injected four faults one at a time: a trunk set to access, VLAN 20 removed from the allowed list, a native VLAN mismatch, and VLAN 20 deleted on one switch.",
+        "Isolated each fault with show interfaces trunk, show vlan brief, and ping, fixed it, and verified connectivity returned to baseline."
       ]
     },
     {
-      "title": "SSH Remote Management and In-Band Switch Access",
+      "title": "STP Tuning",
       "subtitle": "Cisco Packet Tracer",
       "period": "2026",
       "bullets": [
-        "Configured management SVIs, default gateways, local user accounts, RSA keys, and SSHv2-only VTY lines on two switches.",
-        "Verified encrypted login from a VLAN 10 host and confirmed Telnet access was rejected."
+        "Set explicit per-VLAN bridge priorities (4096 and 8192) on a three-switch triangle and confirmed the planned root bridge and blocked port for each VLAN with show spanning-tree.",
+        "Enabled PortFast and BPDU Guard on access ports; connecting an unconfigured test switch triggered BPDU Guard err-disable, and I recovered the port with shutdown and no shutdown."
       ]
     }
   ],

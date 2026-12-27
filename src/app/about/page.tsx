@@ -102,24 +102,27 @@ const documentation = [
     icon: Terminal,
     title: "Verify with output",
     description:
-      "Ping and TTL checks, show interfaces trunk, show vlan brief, show ip route. The output goes in the README.",
+      "Ping and TTL checks, show interfaces trunk, show vlan brief, show spanning-tree. The output goes in the README.",
   },
   {
     number: "04",
     icon: GitBranch,
     title: "Publish the artifact",
     description:
-      "README, configs, topology image, and the .pkt file land in the public archive as a single reviewable unit.",
+      "README, configs, and topology diagram land in the public archive. The .pkt file is posted on this site so it can be downloaded directly.",
   },
 ];
 
 const coverage = [
   { label: "VLANs & broadcast domains", status: "Documented" },
   { label: "802.1Q trunking", status: "Documented" },
+  { label: "VTP", status: "Documented" },
   { label: "Router-on-a-stick", status: "Documented" },
+  { label: "VLAN & trunk troubleshooting", status: "Documented" },
+  { label: "STP, PortFast & BPDU Guard", status: "Documented" },
   { label: "SVI & VTY management", status: "Documented" },
   { label: "SSH hardening", status: "Documented" },
-  { label: "STP & EtherChannel", status: "Next" },
+  { label: "EtherChannel", status: "Next" },
   { label: "OSPF & dynamic routing", status: "Next" },
   { label: "ACLs & port security", status: "Queued" },
 ];
@@ -471,12 +474,12 @@ export default function AboutPage() {
               </ul>
               <div className="border-t border-white/[0.07] px-5 py-4">
                 <Link
-                  href={`${site.labRepo}/blob/main/ROADMAP.md`}
+                  href={`${site.labRepo}/blob/main/README.md`}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-slate-500 transition-colors hover:text-sky-300"
                 >
-                  Public roadmap
+                  Lab index on GitHub
                   <ArrowUpRight className="size-3" />
                 </Link>
               </div>

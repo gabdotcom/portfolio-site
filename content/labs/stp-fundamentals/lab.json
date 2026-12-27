@@ -1,0 +1,17 @@
+{
+  "slug": "stp-fundamentals",
+  "title": "STP Fundamentals",
+  "summary": "Built a redundant three-switch triangle, set a different root bridge per VLAN, and watched traffic fail over when a trunk went down.",
+  "category": "Switching",
+  "difficulty": "Intermediate",
+  "featured": false,
+  "order": 6,
+  "date": "Dec 2026",
+  "dateISO": "2026-12-18",
+  "tools": ["Cisco Packet Tracer", "3 × Cisco 2960"],
+  "tags": ["STP", "PVST+", "Root Bridge", "Failover"],
+  "githubPath": "01-Layer2-Switching/stp-fundamentals",
+  "pktFile": "lab.pkt",
+  "configFile": "configs.txt",
+  "screenshot": "topology.png"
+}
