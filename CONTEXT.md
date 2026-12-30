@@ -1,11 +1,11 @@
 # Gabriel Reyes Portfolio - Project Context
 
-Last updated: 2026-12-27
+Last updated: 2026-12-31
 Repository: `/home/yel/Documents/portfolio-site`
 Remote: `https://github.com/gabdotcom/portfolio-site.git`
 Live site: `https://gabriel-reyes.vercel.app`
 Branch: `main`, tracking `origin/main`
-Dev server: local review server on `http://localhost:3000` (`npm run start -- -p 3000`), served from the revision 5 build
+Dev server: not running
 Stack: Next.js 16.5.1 (Turbopack, Cache Components), React 19.3.1, Tailwind CSS 4, Motion, React Flow, MDX, PDFKit
 
 ## What this is
@@ -38,7 +38,7 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
 | GitHub | https://github.com/gabdotcom |
 | Lab archive | https://github.com/gabdotcom/networking-labs-portfolio |
 | Live site | https://gabriel-reyes.vercel.app |
-| CV PDF | `/resume/gabriel-reyes-resume.pdf` (ATS-friendly, generated with PDFKit) |
+| CV PDF | `/resume/gabriel-reyes-resume.pdf` (one-page Google Docs export, current resume) |
 | CV page | `/cv` |
 | Target resume | `/cv/target` (noindex planning draft for 2027) |
 | Availability | Open to entry-level NOC and network operations roles; open to shifting and night schedules |
@@ -54,7 +54,7 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
 - `/contact` - contact channels
 - `/cv` - visual CV page with the ATS PDF download
 - `/cv/target` - 2027 target resume and roadmap, `noindex, nofollow`
-- `/resume/gabriel-reyes-resume.pdf` - one-page A4 ATS PDF
+- `/resume/gabriel-reyes-resume.pdf` - one-page A4 resume PDF (current Google Docs export)
 - `/og.png` - 1200x630 social card
 - `/sitemap.xml`, `/robots.txt`
 
@@ -146,6 +146,18 @@ The homepage leads with a portrait, name, positioning, and CV download. The docu
     - `Reveal` tracks every wrapper with one passive scroll and resize listener. Content is visible by default, wrappers visible on load stay settled, below-the-fold wrappers arm after mount, and a wrapper re-arms once it has fully left the viewport so the fade and rise replays on the next entry in either scroll direction.
     - Independent Network Study is now `Oct 2026 - present`. The CV PDF was regenerated and verified as one A4 page.
     - Scroll reveal verified on Home, About, Labs, Contact, and a lab detail page at 1440px and 390px. Each wrapper animates again after scrolling down, up, and down again. No horizontal overflow and no console errors.
+
+## Revision 6 status
+
+### Done
+
+1. Live resume swapped to the Google Docs export
+   - Source file: `/home/yel/Downloads/main-resume.pdf` (one page, A4, 104,798 bytes, SHA-256 `19d953e145e04c42a86909577a4f3e68e792b74a3d382caf789272bd63b1028b`).
+   - Copied over `public/resume/gabriel-reyes-resume.pdf`. Every Download CV button uses `site.resumeUrl`, so header, hero, About, Contact, footer, CV page and target CV all serve the new file.
+   - Current resume content: title `Entry-Level Networking & IT Operations`, Legazpi City (willing to relocate), Dean's Lister, LAN cabling and connectivity testing, CCNA 200-301 in progress (target Q1 2027), open to 24/7 shifting, graveyard and night schedules, VLAN/VTP/STP/SSH labs, Barangay E-Serve capstone.
+   - The PDFKit generator (`scripts/generate-resume.mjs`, `content/resume/ats.json`, `npm run resume`) is now legacy. Do not run `npm run resume` unless intentionally reverting to the old generated resume; it overwrites the live PDF.
+   - Site copy and `/cv` visual page were not rewritten; only the downloadable PDF was swapped.
+   - Verified locally and live after deploy: `/resume/gabriel-reyes-resume.pdf` returns 200 with a matching SHA-256, one A4 page, extracted text contains Legazpi City and the new headline, and every Download CV link resolves to it.
 
 ## Revision 5 status
 
@@ -307,8 +319,8 @@ The `timeline` export inserts education between the internship and independent s
 | `src/lib/site.ts` | Identity, contact, availability, nav, CV URL |
 | `src/lib/profile.ts` | Experience, education, skills, certifications, timeline |
 | `src/lib/career.ts` | 2027 target resume, planned projects, roadmap |
-| `content/resume/ats.json` | Source content for the downloadable ATS resume |
-| `scripts/generate-resume.mjs` | PDFKit generator for the one-page ATS PDF |
+| `content/resume/ats.json` | Legacy source for the retired PDFKit generator |
+| `scripts/generate-resume.mjs` | Retired PDFKit generator (do not run; overwrites the live resume) |
 | `src/components/hero.tsx` | Hero, one-line name, portrait card, contact row, tools marquee |
 | `src/components/link-up-intro.tsx` | First-visit opening overlay and exit behavior |
 | `src/components/tool-marquee.tsx` | Right-to-left tools strip |
@@ -327,7 +339,7 @@ The `timeline` export inserts education between the internship and independent s
 | `content/labs/*` | Lab metadata, README, topology (nine labs, synced from the cleaned archive) |
 | `public/labs/<slug>/` | Topology PNG, configs.txt and lab.pkt download per lab |
 | `public/tools/*.svg` | Local tool logos for the marquee |
-| `public/resume/gabriel-reyes-resume.pdf` | Generated one-page ATS PDF |
+| `public/resume/gabriel-reyes-resume.pdf` | Live one-page resume PDF (current Google Docs export) |
 | `public/og.png` | Generated social card |
 
 ## Opening intro behavior
@@ -378,7 +390,7 @@ npm run typecheck
 npm run resume
 ```
 
-The ATS resume PDF is generated with PDFKit from `content/resume/ats.json` by `npm run resume`. Do not edit the PDF by hand. Verify the result with `pdfinfo` and `pdftotext`. The web CV at `/cv` is the visual version. The old headless Chrome print-to-PDF process is retired.
+The live resume PDF is the Google Docs export copied to `public/resume/gabriel-reyes-resume.pdf`. To update it, export the new one-page PDF and copy it over that file, then verify with `pdfinfo` and `pdftotext`. The PDFKit pipeline (`content/resume/ats.json` plus `npm run resume`) is retired and must not be run unless intentionally reverting to the older generated resume. The web CV at `/cv` is the visual version. The old headless Chrome print-to-PDF process is retired.
 
 The OG image is generated from a local 1200x630 HTML card. The current card source and assets live in `/tmp/opencode/og-card.html` and `/tmp/opencode/og-assets/`. If that temp folder is cleared, recreate the card from the current design.
 

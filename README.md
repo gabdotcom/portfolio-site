@@ -29,7 +29,7 @@ Open [http://localhost:3000](http://localhost:3000).
 Useful scripts:
 
 ```bash
-npm run resume      # regenerate the ATS PDF from content/resume/ats.json
+npm run resume      # legacy PDFKit generator; do not run, it overwrites the live resume
 npm run typecheck   # tsc --noEmit
 npm run lint        # eslint
 npm run build       # production build
@@ -40,10 +40,10 @@ npm run start       # serve the production build
 
 ```text
 content/labs/<slug>/       Lab content: lab.json, topology.json, README.md
-content/resume/ats.json    Source content for the ATS resume PDF
+content/resume/ats.json    Legacy source for the retired PDFKit resume generator
 public/labs/<slug>/        Lab artifacts: topology.png, configs, .pkt
-public/resume/             Generated ATS PDF served at /resume/gabriel-reyes-resume.pdf
-scripts/generate-resume.mjs PDFKit generator for the one-page ATS resume
+public/resume/             Live resume PDF served at /resume/gabriel-reyes-resume.pdf
+scripts/generate-resume.mjs Retired PDFKit generator (do not run; overwrites the live resume)
 src/app/                   Routes: /, /labs, /labs/[slug], /about, /contact, /cv, /cv/target
 src/components/            UI, MDX renderer, React Flow viewer and nodes
 src/components/topology/   Interactive topology viewer, device nodes, edges
@@ -66,12 +66,12 @@ The loader in `src/lib/labs.ts` validates each lab with Zod at build time. Addin
 
 ## Resume
 
-The downloadable resume is built for ATS parsing, not for visual design:
+Every Download CV button points to `/resume/gabriel-reyes-resume.pdf` through `site.resumeUrl` in `src/lib/site.ts`, and the file lives at `public/resume/gabriel-reyes-resume.pdf`.
 
-- One A4 page, single column, black text on white.
-- Standard fonts and headings, no photo, icons, tables, columns, or text boxes.
-- Generated from `content/resume/ats.json` with `npm run resume`.
-- The PDF is text-only and should be checked with `pdfinfo` and `pdftotext`.
+- One A4 page, single column, text-based.
+- The current live file is the Google Docs export `main-resume.pdf` (104 KB), copied over `public/resume/gabriel-reyes-resume.pdf`.
+- To swap it again, copy the new export over `public/resume/gabriel-reyes-resume.pdf`, then check it with `pdfinfo` and `pdftotext`.
+- The old PDFKit generator (`scripts/generate-resume.mjs` and `content/resume/ats.json`, run with `npm run resume`) is retired. Do not run `npm run resume` unless you intend to replace the live resume with the older generated version.
 
 The `/cv` page is the visual web version for humans. It has the ATS PDF download and links to `/cv/target`.
 
